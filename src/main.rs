@@ -153,6 +153,12 @@ rust_chess::hints::draw_hints(&mut g.board, g.selected, ORIGIN_X, ORIGIN_Y, CELL
                         g.click(sq);
                     }
                 }
+                if is_key_pressed(KeyCode::N) {
+                    let again = g.level;
+                    game = Some(Game::new(again));
+                    next_frame().await;
+                    continue;
+                }
                 if is_key_pressed(KeyCode::Escape) {
                     game = None;
                 } else {
