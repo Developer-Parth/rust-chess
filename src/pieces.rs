@@ -1,0 +1,42 @@
+use macroquad::prelude::*;
+use std::cell::RefCell;
+use std::collections::HashMap;
+
+thread_local! {
+    static CACHE: RefCell<HashMap<String, Texture2D>> = RefCell::new(HashMap::new());
+}
+
+fn bytes(key: &str) -> &'static [u8] {
+    match key {
+        "wp" => &include_bytes!("../assets/export/wp.png")[..],
+        "wr" => &include_bytes!("../assets/export/wr.png")[..],
+        "wn" => &include_bytes!("../assets/export/wn.png")[..],
+        "wb" => &include_bytes!("../assets/export/wb.png")[..],
+        "wq" => &include_bytes!("../assets/export/wq.png")[..],
+        "wk" => &include_bytes!("../assets/export/wk.png")[..],
+        "bp" => &include_bytes!("../assets/export/bp.png")[..],
+        "br" => &include_bytes!("../assets/export/br.png")[..],
+        "bn" => &include_bytes!("../assets/export/bn.png")[..],
+        "bb" => &include_bytes!("../assets/export/bb.png")[..],
+        "bq" => &include_bytes!("../assets/export/bq.png")[..],
+        _ => &include_bytes!("../assets/export/bk.png")[..],
+    }
+}
+
+pub fn draw_piece(white: bool, kind: char, x: f32, y: f32, size: f32) {
+    let side = if white { 'w' } else { 'b' };
+    let key = format!("{}{}", side, kind.to_ascii_lowercase());
+    CACHE.with(|cache| {
+        let mut cache = cache.borrow_mut();
+        let tex = cache.entry(key.clone()).or_insert_with(|| {
+            let t = Texture2D::from_file_with_format(bytes(&key), Some(ImageFormat::Png));
+            t.set_filter(FilterMode::Linear);
+            t
+        });
+        let params = DrawTextureParams {
+            dest_size: Some(vec2(size, size)),
+            ..Default::default()
+        };
+        draw_texture_ex(tex, x, y, WHITE, params);
+    });
+}

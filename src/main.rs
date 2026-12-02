@@ -1,3 +1,4 @@
+mod pieces;
 use macroquad::prelude::*;
 use rust_chess::board::Board;
 use rust_chess::level::Level;
@@ -92,15 +93,19 @@ fn draw_board(game: &Game) {
         let r = (sq / 8) as f32;
         let x = ORIGIN_X + f * CELL;
         let y = ORIGIN_Y + (7.0 - r) * CELL;
-        let colour = if (sq % 8 + sq / 8) % 2 == 0 { dark } else { light };
+        let colour = if (sq % 8 + sq / 8) % 2 == 0 {
+            dark
+        } else {
+            light
+        };
         draw_rectangle(x, y, CELL, CELL, colour);
         if game.selected == Some(sq) {
             draw_rectangle(x, y, CELL, CELL, Color::from_rgba(255, 210, 80, 140));
         }
         if let Some(p) = game.board.piece_at(sq) {
-            let tint = if p.color == Side::White { WHITE } else { BLACK };
-            let letter = p.kind.to_char().to_ascii_uppercase().to_string();
-            draw_text(&letter, x + 20.0, y + 50.0, 56.0, tint);
+            let white = p.color == Side::White;
+            let letter = p.kind.to_char();
+            crate::pieces::draw_piece(white, letter, x + 5.0, y + 5.0, CELL - 10.0);
         }
     }
 }
@@ -141,7 +146,7 @@ async fn main() {
             }
             Some(g) => {
                 draw_board(g);
-rust_chess::hints::draw_hints(&mut g.board, g.selected, ORIGIN_X, ORIGIN_Y, CELL);
+                rust_chess::hints::draw_hints(&mut g.board, g.selected, ORIGIN_X, ORIGIN_Y, CELL);
                 rust_chess::status::draw_status(g.board.side == g.human, g.result.is_some());
                 if let Some(text) = &g.result {
                     draw_text(text, 120.0, 620.0, 36.0, WHITE);
