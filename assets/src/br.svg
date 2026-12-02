@@ -1,5 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
-<g fill="#26325a" stroke="#0b1230" stroke-width="3" stroke-linejoin="round">
-<path d="M30 85 H70 V75 H66 V45 H72 V25 H62 V32 H55 V25 H45 V32 H38 V25 H28 V45 H34 V75 H30 Z"/>
-</g>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="210mm"
+   height="297mm"
+   viewBox="0 0 210 297"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   sodipodi:docname="br.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     inkscape:zoom="0.68862935"
+     inkscape:cx="396.43968"
+     inkscape:cy="561.25984"
+     inkscape:window-width="1920"
+     inkscape:window-height="991"
+     inkscape:window-x="-9"
+     inkscape:window-y="-9"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1" />
+  <defs
+     id="defs1" />
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1">
+    <path
+       id="rect1"
+       style="fill:#26325a;stroke:#000000;stroke-width:0.264583"
+       d="M 68.77513 102.20203 L 68.77513 133.32365 L 71.848844 133.32365 L 71.848844 145.6185 L 77.996273 145.6185 L 77.996273 257.04116 L 65.701416 257.04116 L 65.701416 269.33653 L 53.406042 269.33653 L 53.406042 284.7051 L 158.29731 284.7051 L 158.29731 269.33653 L 146.00246 269.33653 L 146.00246 257.04116 L 133.7076 257.04116 L 133.7076 145.6185 L 139.85503 145.6185 L 139.85503 133.32365 L 142.92874 133.32365 L 142.92874 102.20203 L 130.63389 102.20203 L 130.63389 117.95456 L 115.26532 117.95456 L 115.26532 102.20203 L 99.512272 102.20203 L 99.512272 117.95456 L 84.143701 117.95456 L 84.143701 102.20203 L 68.77513 102.20203 z " />
+  </g>
 </svg>

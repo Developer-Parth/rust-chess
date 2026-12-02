@@ -1,5 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
-<g fill="#f4f1e8" stroke="#1c2a4a" stroke-width="3" stroke-linejoin="round">
-<circle cx="50" cy="18" r="5"/><ellipse cx="50" cy="38" rx="11" ry="16"/><path d="M38 85 Q40 62 50 56 Q60 62 62 85 Z"/><rect x="30" y="82" width="40" height="7" rx="3"/>
-</g>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="210mm"
+   height="297mm"
+   viewBox="0 0 210 297"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   sodipodi:docname="wb.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     inkscape:zoom="0.68862935"
+     inkscape:cx="396.43968"
+     inkscape:cy="561.25984"
+     inkscape:window-width="1920"
+     inkscape:window-height="991"
+     inkscape:window-x="-9"
+     inkscape:window-y="-9"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1" />
+  <defs
+     id="defs1" />
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1">
+    <path
+       id="rect1"
+       style="fill:#ececec;stroke:#000000;stroke-width:0.264583"
+       d="M 186.1535 68.390658 A 9.4133244 9.2212162 0 0 0 176.74012 77.6118 A 9.4133244 9.2212162 0 0 0 186.1535 86.832943 A 9.4133244 9.2212162 0 0 0 195.56687 77.6118 A 9.4133244 9.2212162 0 0 0 186.1535 68.390658 z M 186.1535 92.980371 A 30.929495 30.929495 0 0 0 155.2236 123.91027 A 30.929495 30.929495 0 0 0 167.64713 148.69222 L 158.29731 148.69222 L 158.29731 164.06079 L 168.0347 164.06079 L 163.29236 195.1824 L 149.07617 253.96744 L 130.63389 253.96744 L 130.63389 272.41025 L 241.67259 272.41025 L 241.67259 253.96744 L 223.2303 253.96744 L 209.01412 195.1824 L 204.27177 164.06079 L 214.00916 164.06079 L 214.00916 148.69222 L 204.65986 148.69222 A 30.929495 30.929495 0 0 0 217.08287 123.91027 A 30.929495 30.929495 0 0 0 206.32332 100.46157 L 191.72421 116.03374 L 186.72969 109.88632 L 200.77276 96.653532 A 30.929495 30.929495 0 0 0 186.1535 92.980371 z " />
+  </g>
 </svg>

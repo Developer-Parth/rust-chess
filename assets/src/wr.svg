@@ -1,5 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
-<g fill="#f4f1e8" stroke="#1c2a4a" stroke-width="3" stroke-linejoin="round">
-<path d="M30 85 H70 V75 H66 V45 H72 V25 H62 V32 H55 V25 H45 V32 H38 V25 H28 V45 H34 V75 H30 Z"/>
-</g>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="210mm"
+   height="297mm"
+   viewBox="0 0 210 297"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   sodipodi:docname="wr.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     inkscape:zoom="0.68862935"
+     inkscape:cx="396.43968"
+     inkscape:cy="561.25984"
+     inkscape:window-width="1920"
+     inkscape:window-height="991"
+     inkscape:window-x="-9"
+     inkscape:window-y="-9"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1" />
+  <defs
+     id="defs1" />
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1">
+    <path
+       id="rect1"
+       style="fill:#ececec;stroke:#000000;stroke-width:0.264583"
+       d="M 65.701416 74.538086 L 65.701416 111.0387 L 65.701416 128.3286 L 74.922559 128.3286 L 74.922559 238.21492 L 56.479757 238.21492 L 56.479757 263.1891 L 155.2236 263.1891 L 155.2236 238.21492 L 136.78132 238.21492 L 136.78132 128.3286 L 146.00246 128.3286 L 146.00246 109.88632 L 146.00246 74.538086 L 128.71256 74.538086 L 128.71256 109.88632 L 118.72299 109.88632 L 118.72299 74.538086 L 92.980371 74.538086 L 92.980371 109.88632 L 82.9908 109.88632 L 82.9908 74.538086 L 65.701416 74.538086 z " />
+  </g>
 </svg>
