@@ -1,3 +1,163 @@
-fn main() {
-    println!("Hello, world!");
+use macroquad::prelude::*;
+use rust_chess::board::Board;
+use rust_chess::level::Level;
+use rust_chess::types::{Color as Side, PieceKind};
+
+const CELL: f32 = 70.0;
+const ORIGIN_X: f32 = 120.0;
+const ORIGIN_Y: f32 = 40.0;
+
+fn window_conf() -> Conf {
+    Conf {
+        window_title: "rust-chess".to_owned(),
+        window_width: 800,
+        window_height: 640,
+        ..Default::default()
+    }
+}
+
+struct Game {
+    board: Board,
+    level: Level,
+    human: Side,
+    selected: Option<u8>,
+    result: Option<String>,
+}
+
+impl Game {
+    fn new(level: Level) -> Game {
+        Game {
+            board: Board::startpos(),
+            level,
+            human: Side::White,
+            selected: None,
+            result: None,
+        }
+    }
+    fn refresh_result(&mut self) {
+        if self.board.legal_moves().is_empty() {
+            self.result = Some(if self.board.in_check() {
+                "Checkmate".to_owned()
+            } else {
+                "Stalemate".to_owned()
+            });
+        }
+    }
+
+    fn click(&mut self, sq: u8) {
+        if self.result.is_some() || self.board.side != self.human {
+            return;
+        }
+        if let Some(from) = self.selected {
+            let moves = self.board.legal_moves();
+            let found = moves.iter().find(|m| {
+                m.from == from && m.to == sq && m.promotion.is_none_or(|p| p == PieceKind::Queen)
+            });
+            if let Some(m) = found {
+                self.board.make_move(*m);
+                self.selected = None;
+                self.refresh_result();
+                return;
+            }
+        }
+        match self.board.piece_at(sq) {
+            Some(p) if p.color == self.human => self.selected = Some(sq),
+            _ => self.selected = None,
+        }
+    }
+    fn engine_turn(&mut self) {
+        if self.result.is_none() && self.board.side != self.human {
+            if let Some(m) = self.board.choose_move(self.level) {
+                self.board.make_move(m);
+            }
+            self.refresh_result();
+        }
+    }
+}
+
+fn square_at(x: f32, y: f32) -> Option<u8> {
+    let f = ((x - ORIGIN_X) / CELL).floor();
+    let r = ((y - ORIGIN_Y) / CELL).floor();
+    if !(0.0..8.0).contains(&f) || !(0.0..8.0).contains(&r) {
+        return None;
+    }
+    Some(((7 - r as i32) * 8 + f as i32) as u8)
+}
+
+fn draw_board(game: &Game) {
+    let light = Color::from_rgba(226, 232, 245, 255);
+    let dark = Color::from_rgba(70, 100, 160, 255);
+    for sq in 0..64u8 {
+        let f = (sq % 8) as f32;
+        let r = (sq / 8) as f32;
+        let x = ORIGIN_X + f * CELL;
+        let y = ORIGIN_Y + (7.0 - r) * CELL;
+        let colour = if (sq % 8 + sq / 8) % 2 == 0 { dark } else { light };
+        draw_rectangle(x, y, CELL, CELL, colour);
+        if game.selected == Some(sq) {
+            draw_rectangle(x, y, CELL, CELL, Color::from_rgba(255, 210, 80, 140));
+        }
+        if let Some(p) = game.board.piece_at(sq) {
+            let tint = if p.color == Side::White { WHITE } else { BLACK };
+            let letter = p.kind.to_char().to_ascii_uppercase().to_string();
+            draw_text(&letter, x + 20.0, y + 50.0, 56.0, tint);
+        }
+    }
+}
+fn draw_menu() -> Option<Level> {
+    let levels = [Level::Easy, Level::Medium, Level::Hard, Level::Expert];
+    draw_text("rust-chess", 250.0, 140.0, 80.0, WHITE);
+    let (mx, my) = mouse_position();
+    let mut chosen = None;
+    for (i, level) in levels.iter().enumerate() {
+        let x = 280.0;
+        let y = 220.0 + i as f32 * 80.0;
+        let hot = mx >= x && mx <= x + 240.0 && my >= y && my <= y + 60.0;
+        let fill = if hot {
+            Color::from_rgba(70, 100, 160, 255)
+        } else {
+            Color::from_rgba(36, 56, 110, 255)
+        };
+        draw_rectangle(x, y, 240.0, 60.0, fill);
+        draw_text(level.name(), x + 70.0, y + 40.0, 36.0, WHITE);
+        if hot && is_mouse_button_pressed(MouseButton::Left) {
+            chosen = Some(*level);
+        }
+    }
+    chosen
+}
+
+#[macroquad::main(window_conf)]
+async fn main() {
+    let navy = Color::from_rgba(12, 24, 56, 255);
+    let mut game: Option<Game> = None;
+    loop {
+        clear_background(navy);
+        match game.as_mut() {
+            None => {
+                if let Some(level) = draw_menu() {
+                    game = Some(Game::new(level));
+                }
+            }
+            Some(g) => {
+                draw_board(g);
+                if let Some(text) = &g.result {
+                    draw_text(text, 120.0, 620.0, 36.0, WHITE);
+                    draw_text("Press Esc for menu", 420.0, 620.0, 28.0, WHITE);
+                }
+                if is_mouse_button_pressed(MouseButton::Left) {
+                    let (mx, my) = mouse_position();
+                    if let Some(sq) = square_at(mx, my) {
+                        g.click(sq);
+                    }
+                }
+                if is_key_pressed(KeyCode::Escape) {
+                    game = None;
+                } else {
+                    g.engine_turn();
+                }
+            }
+        }
+        next_frame().await;
+    }
 }
