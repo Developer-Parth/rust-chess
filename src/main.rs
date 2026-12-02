@@ -141,6 +141,7 @@ async fn main() {
             }
             Some(g) => {
                 draw_board(g);
+rust_chess::hints::draw_hints(&mut g.board, g.selected, ORIGIN_X, ORIGIN_Y, CELL);
                 if let Some(text) = &g.result {
                     draw_text(text, 120.0, 620.0, 36.0, WHITE);
                     draw_text("Press Esc for menu", 420.0, 620.0, 28.0, WHITE);
