@@ -6,3 +6,4 @@ pub mod perft;
 pub mod eval;
 pub mod search;
 pub mod level;
+pub mod hints;
