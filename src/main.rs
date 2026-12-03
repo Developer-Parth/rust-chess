@@ -118,6 +118,7 @@ fn is_corner(sq: u8) -> bool { is_edge(sq) && (rank_of(sq) == 0 || rank_of(sq) =
 fn is_center(sq: u8) -> bool { (2..6).contains(&file_of(sq)) && (2..6).contains(&rank_of(sq)) }
 fn rank_of(sq: u8) -> u8 { sq / 8 }
 fn is_edge(sq: u8) -> bool { file_of(sq) == 0 || file_of(sq) == 7 }
+fn is_dark_square(sq: u8) -> bool { !is_light_square(sq) }
 fn draw_menu() -> Option<Level> {
     let levels = [Level::Easy, Level::Medium, Level::Hard, Level::Expert];
     draw_text("rust-chess", 250.0, 140.0, 80.0, WHITE);
