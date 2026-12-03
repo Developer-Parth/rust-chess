@@ -139,6 +139,15 @@ fn is_file_d(sq: u8) -> bool { file_of(sq) == 3 }
 fn is_rank_four(sq: u8) -> bool { rank_of(sq) == 3 }
 fn is_file_e(sq: u8) -> bool { file_of(sq) == 4 }
 fn is_rank_five(sq: u8) -> bool { rank_of(sq) == 4 }
+fn is_center_file(sq: u8) -> bool { file_of(sq) == 3 || file_of(sq) == 4 }
+fn is_center_rank(sq: u8) -> bool { rank_of(sq) == 3 || rank_of(sq) == 4 }
+fn is_pawn_start(sq: u8) -> bool { rank_of(sq) == 1 || rank_of(sq) == 6 }
+fn is_queen_file(sq: u8) -> bool { file_of(sq) == 3 }
+fn is_king_file(sq: u8) -> bool { file_of(sq) == 4 }
+fn is_first_file(sq: u8) -> bool { file_of(sq) == 0 }
+fn is_last_file(sq: u8) -> bool { file_of(sq) == 7 }
+fn is_first_rank(sq: u8) -> bool { rank_of(sq) == 0 }
+fn is_last_rank(sq: u8) -> bool { rank_of(sq) == 7 }
 fn draw_menu() -> Option<Level> {
     let levels = [Level::Easy, Level::Medium, Level::Hard, Level::Expert];
     draw_text("rust-chess", 250.0, 140.0, 80.0, WHITE);
