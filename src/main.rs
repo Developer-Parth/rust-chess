@@ -147,6 +147,12 @@ fn is_king_file(sq: u8) -> bool { file_of(sq) == 4 }
 fn is_first_file(sq: u8) -> bool { file_of(sq) == 0 }
 fn is_last_file(sq: u8) -> bool { file_of(sq) == 7 }
 fn is_first_rank(sq: u8) -> bool { rank_of(sq) == 0 }
+fn is_second_file(sq: u8) -> bool { file_of(sq) == 1 }
+fn is_second_rank(sq: u8) -> bool { rank_of(sq) == 1 }
+fn is_third_file(sq: u8) -> bool { file_of(sq) == 2 }
+fn is_third_rank(sq: u8) -> bool { rank_of(sq) == 2 }
+fn is_fourth_file(sq: u8) -> bool { file_of(sq) == 3 }
+fn is_fourth_rank(sq: u8) -> bool { rank_of(sq) == 3 }
 fn is_last_rank(sq: u8) -> bool { rank_of(sq) == 7 }
 fn draw_menu() -> Option<Level> {
     let levels = [Level::Easy, Level::Medium, Level::Hard, Level::Expert];
