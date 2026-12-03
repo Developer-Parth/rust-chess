@@ -164,6 +164,10 @@ fn is_eighth_file(sq: u8) -> bool { file_of(sq) == 7 }
 fn is_eighth_rank(sq: u8) -> bool { rank_of(sq) == 7 }
 fn is_left_half(sq: u8) -> bool { file_of(sq) < 4 }
 fn is_right_half(sq: u8) -> bool { file_of(sq) >= 4 }
+fn is_a_one(sq: u8) -> bool { sq == 0 }
+fn is_h_one(sq: u8) -> bool { sq == 7 }
+fn is_a_eight(sq: u8) -> bool { sq == 56 }
+fn is_h_eight(sq: u8) -> bool { sq == 63 }
 fn draw_menu() -> Option<Level> {
     let levels = [Level::Easy, Level::Medium, Level::Hard, Level::Expert];
     draw_text("rust-chess", 250.0, 140.0, 80.0, WHITE);
