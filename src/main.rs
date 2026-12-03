@@ -93,11 +93,7 @@ fn draw_board(game: &Game) {
         let r = (sq / 8) as f32;
         let x = ORIGIN_X + f * CELL;
         let y = ORIGIN_Y + (7.0 - r) * CELL;
-        let colour = if (sq % 8 + sq / 8) % 2 == 0 {
-            dark
-        } else {
-            light
-        };
+        let colour = if (sq % 8 + sq / 8) % 2 == 0 { dark } else { light };
         draw_rectangle(x, y, CELL, CELL, colour);
         if game.selected == Some(sq) {
             draw_rectangle(x, y, CELL, CELL, Color::from_rgba(255, 210, 80, 140));
