@@ -123,6 +123,7 @@ fn is_edge_square(sq: u8) -> bool { file_of(sq) == 0 || file_of(sq) == 7 || rank
 fn square_of(file: u8, rank: u8) -> u8 { rank * 8 + file }
 fn is_back_rank(sq: u8) -> bool { rank_of(sq) == 0 || rank_of(sq) == 7 }
 fn is_file_a(sq: u8) -> bool { file_of(sq) == 0 }
+fn is_file_h(sq: u8) -> bool { file_of(sq) == 7 }
 fn draw_menu() -> Option<Level> {
     let levels = [Level::Easy, Level::Medium, Level::Hard, Level::Expert];
     draw_text("rust-chess", 250.0, 140.0, 80.0, WHITE);
