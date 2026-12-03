@@ -131,6 +131,14 @@ fn is_file_b(sq: u8) -> bool { file_of(sq) == 1 }
 fn is_rank_two(sq: u8) -> bool { rank_of(sq) == 1 }
 fn is_file_g(sq: u8) -> bool { file_of(sq) == 6 }
 fn is_rank_seven(sq: u8) -> bool { rank_of(sq) == 6 }
+fn is_file_c(sq: u8) -> bool { file_of(sq) == 2 }
+fn is_rank_three(sq: u8) -> bool { rank_of(sq) == 2 }
+fn is_file_f(sq: u8) -> bool { file_of(sq) == 5 }
+fn is_rank_six(sq: u8) -> bool { rank_of(sq) == 5 }
+fn is_file_d(sq: u8) -> bool { file_of(sq) == 3 }
+fn is_rank_four(sq: u8) -> bool { rank_of(sq) == 3 }
+fn is_file_e(sq: u8) -> bool { file_of(sq) == 4 }
+fn is_rank_five(sq: u8) -> bool { rank_of(sq) == 4 }
 fn draw_menu() -> Option<Level> {
     let levels = [Level::Easy, Level::Medium, Level::Hard, Level::Expert];
     draw_text("rust-chess", 250.0, 140.0, 80.0, WHITE);
