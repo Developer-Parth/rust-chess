@@ -111,6 +111,8 @@ fn draw_board(game: &Game) {
 fn square_name(sq: u8) -> String { format!("{}{}", (b'a' + sq % 8) as char, sq / 8 + 1) }
 fn is_white(side: Side) -> bool { side == Side::White }
 fn is_black(side: Side) -> bool { side == Side::Black }
+fn opponent(side: Side) -> Side { if side == Side::White { Side::Black } else { Side::White } }
+fn is_light_square(sq: u8) -> bool { (sq % 8 + sq / 8) % 2 == 1 }
 fn draw_menu() -> Option<Level> {
     let levels = [Level::Easy, Level::Medium, Level::Hard, Level::Expert];
     draw_text("rust-chess", 250.0, 140.0, 80.0, WHITE);
