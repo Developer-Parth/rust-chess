@@ -7,6 +7,7 @@ use rust_chess::types::{Color as Side, PieceKind};
 const CELL: f32 = 70.0;
 const ORIGIN_X: f32 = 120.0;
 const ORIGIN_Y: f32 = 40.0;
+const SELECT_TINT: Color = Color::new(1.0, 0.82, 0.31, 0.55);
 
 fn window_conf() -> Conf {
     Conf {
@@ -96,7 +97,7 @@ fn draw_board(game: &Game) {
         let colour = if (sq % 8 + sq / 8) % 2 == 0 { dark } else { light };
         draw_rectangle(x, y, CELL, CELL, colour);
         if game.selected == Some(sq) {
-            draw_rectangle(x, y, CELL, CELL, Color::from_rgba(255, 210, 80, 140));
+            draw_rectangle(x, y, CELL, CELL, SELECT_TINT))s 
         }
         if let Some(p) = game.board.piece_at(sq) {
             let white = p.color == Side::White;
