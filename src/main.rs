@@ -97,7 +97,7 @@ fn draw_board(game: &Game) {
         let colour = if (sq % 8 + sq / 8) % 2 == 0 { dark } else { light };
         draw_rectangle(x, y, CELL, CELL, colour);
         if game.selected == Some(sq) {
-            draw_rectangle(x, y, CELL, CELL, SELECT_TINT))s 
+            draw_rectangle(x, y, CELL, CELL, SELECT_TINT);
         }
         if let Some(p) = game.board.piece_at(sq) {
             let white = p.color == Side::White;
