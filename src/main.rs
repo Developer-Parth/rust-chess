@@ -154,6 +154,10 @@ fn is_third_rank(sq: u8) -> bool { rank_of(sq) == 2 }
 fn is_fourth_file(sq: u8) -> bool { file_of(sq) == 3 }
 fn is_fourth_rank(sq: u8) -> bool { rank_of(sq) == 3 }
 fn is_last_rank(sq: u8) -> bool { rank_of(sq) == 7 }
+fn is_fifth_file(sq: u8) -> bool { file_of(sq) == 4 }
+fn is_sixth_file(sq: u8) -> bool { file_of(sq) == 5 }
+fn is_fifth_rank(sq: u8) -> bool { rank_of(sq) == 4 }
+fn is_sixth_rank(sq: u8) -> bool { rank_of(sq) == 5 }
 fn draw_menu() -> Option<Level> {
     let levels = [Level::Easy, Level::Medium, Level::Hard, Level::Expert];
     draw_text("rust-chess", 250.0, 140.0, 80.0, WHITE);
