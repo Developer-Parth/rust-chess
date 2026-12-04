@@ -241,3 +241,12 @@ fn position_five_perft_depth_two() {
 let mut b = Board::from_fen("rnbq1k1r/pp1Pbppp/2p5/8/2B5/8/PPP1NnPP/RNBQK2R w KQ - 1 8").unwrap();
 assert_eq!(b.perft(2), 1486);
 }
+
+#[test]
+fn position_five_depth_three_total_is_62379() { let mut b = Board::from_fen("rnbq1k1r/pp1Pbppp/2p5/8/2B5/8/PPP1NnPP/RNBQK2R w KQ - 1 8").unwrap(); assert_eq!(b.perft(3), 62379); }
+
+#[test]
+fn black_to_move_startpos_perft_three_is_8902() { let mut b = Board::from_fen("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 0 1").unwrap(); assert_eq!(b.perft(3), 8902); }
+
+#[test]
+fn startpos_perft_depth_four_is_197281() { let mut b = Board::startpos(); assert_eq!(b.perft(4), 197281); }
