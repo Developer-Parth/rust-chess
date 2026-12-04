@@ -17,7 +17,7 @@ impl Level {
             Level::Easy => 1,
             Level::Medium => 2,
             Level::Hard => 3,
-            Level::Expert => 4,
+            Level::Expert => 5,
         }
     }
     pub fn pool(self) -> usize {
@@ -78,4 +78,4 @@ impl Board {
         let pool = level.pool().min(ranked.len());
         Some(ranked[random_below(pool)].0)
     }
-}
+} #[test] fn expert_searches_deeper_than_every_other_level() { for l in [Level::Easy, Level::Medium, Level::Hard] { assert!(Level::Expert.depth() > l.depth()); } }

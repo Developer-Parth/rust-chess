@@ -30,7 +30,7 @@ fn depth_grows_with_level() {
 assert_eq!(Level::Easy.depth(), 1);
 assert_eq!(Level::Medium.depth(), 2);
 assert_eq!(Level::Hard.depth(), 3);
-assert_eq!(Level::Expert.depth(), 4);
+assert_eq!(Level::Expert.depth(), 5);
 }
 
 #[test]
