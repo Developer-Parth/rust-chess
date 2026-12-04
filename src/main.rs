@@ -663,8 +663,8 @@ async fn main() {
                         "Vs computer (T to switch)"
                     },
                     250.0,
-                    150.0,
-                    28.0,
+                    165.0,
+                28.0,
                     WHITE,
                 );
                 if let Some(level) = draw_menu() {
