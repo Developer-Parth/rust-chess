@@ -27,6 +27,7 @@ struct Game {
     keys: Vec<String>,
     pending: Option<(u8, u8)>,
     last: Option<(u8, u8)>,
+log: Vec<(String, Option<char>)>,
 }
 
 impl Game {
@@ -40,6 +41,7 @@ impl Game {
             keys: vec![rust_chess::draw::position_key(&Board::startpos())],
             pending: None,
             last: None,
+log: Vec::new(),
         }
     }
     fn undo(&mut self, plies: usize) {
@@ -48,6 +50,7 @@ impl Game {
             if !self.board.history.is_empty() {
                 self.board.unmake_move();
                 self.keys.pop();
+self.log.pop();
             }
         }
         self.result = None;
@@ -104,9 +107,9 @@ impl Game {
                 m.from == from && m.to == sq && m.promotion.is_none_or(|p| p == PieceKind::Queen)
             });
             if let Some(m) = found {
-                self.last = Some((m.from, m.to));
-                self.board.make_move(*m);
-                self.selected = None;
+              
+              self.note_move(*m);
+              self.selected = None;
                 self.refresh_result();
                 return;
             }
@@ -118,16 +121,16 @@ impl Game {
     }
     fn promote(&mut self, piece: PieceKind) {
         if let Some((from, to)) = self.pending.take() {
-            self.last = Some((from, to));
-            self.board.make_move(Move::with_promotion(from, to, piece));
+           
+           self.note_move(Move::with_promotion(from, to, piece));
             self.refresh_result();
         }
     }
-    fn engine_turn(&mut self) {
+fn note_move(&mut self, m: Move) { let note = square_name(m.from) + &square_name(m.to); let cap = self.board.piece_at(m.to).map(|p| p.kind.to_char()); self.last = Some((m.from, m.to)); self.board.make_move(m); self.log.push((note, cap)); }    fn engine_turn(&mut self) {
         if self.result.is_none() && self.board.side != self.human {
             if let Some(m) = self.board.choose_move(self.level) {
-                self.last = Some((m.from, m.to));
-                self.board.make_move(m);
+              self.note_move(m);
+              
             }
             self.refresh_result();
         }
@@ -684,6 +687,7 @@ async fn main() {
                     g.human = g.board.side;
                 }
                 draw_board(g);
+draw_panel(g);
                 rust_chess::hints::draw_hints(
                     &mut g.board,
                     g.selected,
@@ -741,3 +745,4 @@ async fn main() {
         next_frame().await;
     }
 }
+fn draw_panel(g: &Game) { let px = ORIGIN_X + CELL * 8.0 + 16.0; let pw = screen_width() - px - 12.0; draw_rectangle(px, ORIGIN_Y, pw, CELL * 8.0, Color::from_rgba(38, 36, 33, 255)); draw_text("Moves", px + 12.0, ORIGIN_Y + 28.0, 28.0, Color::from_rgba(186, 186, 186, 255)); let rows = rust_chess::status::move_rows(&g.log); let fit = ((CELL * 8.0 - 150.0) / 24.0) as usize; for (i, row) in rows.iter().skip(rows.len().saturating_sub(fit)).enumerate() { draw_text(row, px + 12.0, ORIGIN_Y + 58.0 + 24.0 * i as f32, 22.0, Color::from_rgba(222, 222, 222, 255)); } let wy = ORIGIN_Y + CELL * 8.0 - 72.0; let mut wt = Vec::new(); let mut bt = Vec::new(); for (j, e) in g.log.iter().enumerate() { if let Some(k) = e.1 { if j % 2 == 0 { bt.push(k); } else { wt.push(k); } } } for (i, k) in rust_chess::status::captured_summary(&bt).chars().enumerate() { pieces::draw_piece(false, k, px + 12.0 + i as f32 * 26.0, wy, 24.0); } for (i, k) in rust_chess::status::captured_summary(&wt).chars().enumerate() { pieces::draw_piece(true, k, px + 12.0 + i as f32 * 26.0, wy + 34.0, 24.0); } }
