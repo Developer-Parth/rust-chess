@@ -60,3 +60,18 @@ assert_eq!(from_square("4k3/8/8/8/3R4/8/8/7K w - - 0 1", "d4"), 14);
 assert_eq!(from_square("4k3/8/8/8/3Q4/8/8/7K w - - 0 1", "d4"), 27);
 assert_eq!(from_square("4k3/8/8/8/8/8/P7/R6K w - - 0 1", "a1"), 6);
 }
+
+#[test]
+fn corner_bishop_has_seven_diagonal_moves() {
+assert_eq!(from_square("4k3/8/8/8/8/8/8/B6K w - - 0 1", "a1"), 7);
+}
+
+#[test]
+fn queen_is_boxed_in_by_own_pawns_and_king() {
+assert_eq!(from_square("4k3/8/8/8/8/8/PPPPPPPP/3Q3K w - - 0 1", "d1"), 6);
+}
+
+#[test]
+fn rook_counts_capture_as_last_square_on_line() {
+assert_eq!(from_square("4k3/8/8/8/8/8/7K/R3r3 w - - 0 1", "a1"), 11);
+}
