@@ -1,0 +1,36 @@
+use rust_chess::board::Board;
+
+fn mate(fen: &str) -> bool {
+let mut b = Board::from_fen(fen).unwrap();
+b.in_check() && b.legal_moves().is_empty()
+}
+
+#[test]
+fn fools_mate_is_checkmate() {
+assert!(mate("rnb1kbnr/pppp1ppp/8/4p3/6Pq/5P2/PPPPP2P/RNBQKBNR w KQkq - 1 3"));
+}
+
+#[test]
+fn scholars_mate_is_checkmate() {
+assert!(mate("r1bqkb1r/pppp1Qpp/2n2n2/4p3/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 0 4"));
+}
+
+#[test]
+fn back_rank_mate_is_checkmate() {
+assert!(mate("R5k1/5ppp/8/8/8/8/8/6K1 b - - 0 1"));
+}
+
+#[test]
+fn stalemate_is_not_checkmate() {
+let mut b = Board::from_fen("k7/8/1Q6/8/8/8/8/K7 b - - 0 1").unwrap();
+assert!(!b.in_check());
+assert!(b.legal_moves().is_empty());
+assert!(!mate("k7/8/1Q6/8/8/8/8/K7 b - - 0 1"));
+}
+
+#[test]
+fn lone_king_check_has_escapes() {
+let mut b = Board::from_fen("R5k1/8/8/8/8/8/8/6K1 b - - 0 1").unwrap();
+assert!(b.in_check());
+assert!(!b.legal_moves().is_empty());
+}
