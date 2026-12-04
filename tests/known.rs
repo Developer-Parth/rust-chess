@@ -66,3 +66,10 @@ assert_eq!(count(f, 1), 48);
 assert_eq!(count(f, 2), 2039);
 assert_eq!(count(f, 3), 97862);
 }
+
+
+#[test]
+fn position_four_color_flipped_matches_reference_counts() { let f = "r2q1rk1/pP1p2pp/Q4n2/bbp1p3/Np6/1B3NBn/pPPP1PPP/R3K2R b KQ - 0 1"; assert_eq!(count(f, 1), 6); assert_eq!(count(f, 2), 264); assert_eq!(count(f, 3), 9467); }
+
+#[test]
+fn startpos_matches_reference_depth_four() { assert_eq!(count("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1", 4), 197281); }
