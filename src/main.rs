@@ -154,7 +154,7 @@ fn draw_board(game: &Game) {
                 250.0,
                 360.0,
                 110.0,
-                Color::new(0.08, 0.08, 0.1, 0.95),
+                Color::from_rgba(38, 36, 33, 245),
             );
             draw_text("Promote to:", 240.0, 285.0, 30.0, WHITE);
             draw_text("Q   R   B   N", 240.0, 330.0, 40.0, SELECT_TINT);
