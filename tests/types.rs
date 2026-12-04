@@ -98,3 +98,9 @@ fn parse_square_corner_squares_map_to_extremes() { assert_eq!(parse_square("a8")
 fn parse_square_rejects_out_of_range_files_and_ranks() { for s in ["a0", "a9", "i1", "`1", "z3"] { assert!(parse_square(s).is_none()); } }
 #[test]
 fn promotion_uci_uses_from_and_to_squares() { assert_eq!(Move::with_promotion(49, 57, PieceKind::Queen).to_uci(), "b7b8q"); assert_eq!(Move::with_promotion(50, 58, PieceKind::Rook).to_uci(), "c7c8r"); }
+
+#[test]
+fn color_indices_are_zero_for_white_and_one_for_black() { assert_eq!(Color::White.index(), 0); assert_eq!(Color::Black.index(), 1); }
+
+#[test]
+fn piece_kind_indices_follow_piece_order() { let kinds = [PieceKind::Pawn, PieceKind::Knight, PieceKind::Bishop, PieceKind::Rook, PieceKind::Queen, PieceKind::King]; for (i, kind) in kinds.iter().enumerate() { assert_eq!(kind.index(), i); } }
