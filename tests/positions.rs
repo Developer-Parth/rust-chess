@@ -27,3 +27,27 @@ assert_eq!(count(fen, 1), 44);
 assert_eq!(count(fen, 2), 1486);
 assert_eq!(count(fen, 3), 62379);
 }
+
+#[test]
+fn promotion_race_position() {
+let fen = "n1n5/PPPk4/8/8/8/8/4Kppp/5N1N b - - 0 1";
+assert_eq!(count(fen, 1), 24);
+assert_eq!(count(fen, 2), 496);
+assert_eq!(count(fen, 3), 9483);
+}
+
+#[test]
+fn en_passant_gives_check_position() {
+let fen = "8/8/1k6/2b5/2pP4/8/5K2/8 b - d3 0 1";
+assert_eq!(count(fen, 1), 15);
+assert_eq!(count(fen, 2), 126);
+assert_eq!(count(fen, 3), 1928);
+}
+
+#[test]
+fn en_passant_pin_position() {
+let fen = "3k4/3p4/8/K1P4r/8/8/8/8 b - - 0 1";
+assert_eq!(count(fen, 1), 18);
+assert_eq!(count(fen, 2), 92);
+assert_eq!(count(fen, 3), 1670);
+}
