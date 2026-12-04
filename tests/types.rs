@@ -77,3 +77,9 @@ for (kind, uci) in cases {
 assert_eq!(Move::with_promotion(48, 56, kind).to_uci(), uci);
 }
 }
+
+#[test]
+fn fen_char_rejects_unknown_letter() { assert!(Piece::from_fen_char(char::from(120)).is_none()); assert!(Piece::from_fen_char(char::from(57)).is_none()); }
+
+#[test]
+fn fen_char_maps_every_white_letter_to_kind() { for (code, kind) in [(80u8, PieceKind::Pawn), (78u8, PieceKind::Knight), (66u8, PieceKind::Bishop), (82u8, PieceKind::Rook), (81u8, PieceKind::Queen), (75u8, PieceKind::King)] { let p = Piece::from_fen_char(char::from(code)).unwrap(); assert_eq!(p.kind, kind); assert_eq!(p.color, Color::White); } }
