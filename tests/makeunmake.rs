@@ -71,3 +71,18 @@ assert!(b.to_fen().contains(" b "));
 b.unmake_move();
 assert!(b.to_fen().contains(" w "));
 }
+
+#[test]
+fn capturing_promotion_on_corner_restores() { restores("r3k3/1P6/8/8/8/8/8/4K3 w q - 0 1"); }
+
+#[test]
+fn pinned_piece_position_restores() { restores("4k3/4r3/8/8/8/8/4B3/4K3 w - - 0 1"); }
+
+#[test]
+fn rook_capture_clears_castling_right_and_restores() { restores("r3k2r/8/8/8/8/8/6b1/R3K2R b KQkq - 0 1"); }
+
+#[test]
+fn endgame_pawn_race_restores() { restores("8/P6k/8/8/8/8/p6K/8 w - - 0 1"); }
+
+#[test]
+fn black_en_passant_capture_restores() { restores("4k3/8/8/8/pP6/8/8/4K3 b - b3 0 1"); }
