@@ -56,3 +56,18 @@ fn capture_restores() {
     restores("4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1");
     restores("4k3/8/8/8/8/1p6/P7/4K3 w - - 0 1");
 }
+
+#[test]
+fn black_castling_both_sides_restores() {
+restores("r3k2r/8/8/8/8/8/8/4K3 b kq - 0 1");
+}
+
+#[test]
+fn make_move_flips_side_to_move_and_unmake_flips_back() {
+let mut b = Board::startpos();
+let m = b.parse_move("e2e4").unwrap();
+b.make_move(m);
+assert!(b.to_fen().contains(" b "));
+b.unmake_move();
+assert!(b.to_fen().contains(" w "));
+}
