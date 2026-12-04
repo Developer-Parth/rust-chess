@@ -50,3 +50,29 @@ fn checkmated_side_has_no_best_move() {
 let mut b = Board::from_fen("R5k1/5ppp/8/8/8/8/8/6K1 b - - 0 1").unwrap();
 assert!(b.search(2).best.is_none());
 }
+
+
+#[test]
+fn captures_free_rook() {
+let mut b = Board::from_fen("4k3/8/8/3r4/8/8/3Q4/4K3 w - - 0 1").unwrap();
+let r = b.search(3);
+assert_eq!(r.best.unwrap().to_uci(), "d2d5");
+}
+
+#[test]
+fn winning_side_scores_positive() {
+let mut b = Board::from_fen("4k3/8/8/8/8/8/8/R3K2R w - - 0 1").unwrap();
+assert!(b.search(2).score > 300);
+}
+
+#[test]
+fn losing_side_scores_negative() {
+let mut b = Board::from_fen("r3k2r/8/8/8/8/8/8/4K3 w - - 0 1").unwrap();
+assert!(b.search(2).score < -300);
+}
+
+#[test]
+fn search_depth_one_returns_a_move() {
+let mut b = Board::startpos();
+assert!(b.search(1).best.is_some());
+}
