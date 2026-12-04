@@ -124,3 +124,6 @@ fn white_capture_promotion_clears_castling_and_restores() { restores("r3k3/1P6/8
 
 #[test]
 fn black_capture_promotion_clears_castling_and_restores() { restores("4k3/8/8/8/8/8/1p6/R3K3 b Q - 0 1"); }
+
+#[test]
+fn undo_of_two_plies_restores_start_position() { let fen = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"; let mut b = Board::from_fen(fen).unwrap(); for first in b.legal_moves() { b.make_move(first); for reply in b.legal_moves() { b.make_move(reply); b.unmake_move(); b.unmake_move(); b.make_move(first); } b.unmake_move(); assert_eq!(b.to_fen(), fen); } }
