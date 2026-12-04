@@ -1,0 +1,45 @@
+use rust_chess::board::Board;
+
+fn has(fen: &str, uci: &str) -> bool {
+let mut b = Board::from_fen(fen).unwrap();
+b.legal_moves().iter().any(|m| m.to_uci() == uci)
+}
+
+#[test]
+fn both_castles_are_generated() {
+let f = "4k3/8/8/8/8/8/8/R3K2R w KQ - 0 1";
+assert!(has(f, "e1g1"));
+assert!(has(f, "e1c1"));
+}
+
+#[test]
+fn castling_blocked_by_attacked_transit_square() {
+let f = "4kr2/8/8/8/8/8/8/4K2R w K - 0 1";
+assert!(!has(f, "e1g1"));
+}
+
+#[test]
+fn castling_not_allowed_without_rights() {
+let f = "4k3/8/8/8/8/8/8/R3K2R w - - 0 1";
+assert!(!has(f, "e1g1"));
+assert!(!has(f, "e1c1"));
+}
+
+#[test]
+fn en_passant_capture_is_generated() {
+let f = "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1";
+assert!(has(f, "e5d6"));
+}
+
+#[test]
+fn pinned_piece_cannot_leave_the_line() {
+let f = "4r1k1/8/8/8/8/8/4N3/4K3 w - - 0 1";
+assert!(!has(f, "e2c3"));
+}
+
+#[test]
+fn check_must_be_answered() {
+let mut b = Board::from_fen("4k3/8/8/8/8/8/4r3/R3K3 w - - 0 1").unwrap();
+assert!(b.in_check());
+assert!(b.legal_moves().iter().all(|m| { let u = m.to_uci(); u.starts_with("e1") || u == "a1a2" }));
+}
