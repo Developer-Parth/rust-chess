@@ -113,3 +113,50 @@ fn lone_kings_are_not_in_check() {
 let b = Board::from_fen("4k3/8/8/8/8/8/8/4K3 w - - 0 1").unwrap();
 assert!(!b.in_check());
 }
+
+#[test]
+fn both_sides_castle_both_ways_with_rooks_only() {
+assert_eq!(count("r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1"), 26);
+assert_eq!(count("r3k2r/8/8/8/8/8/8/R3K2R b KQkq - 0 1"), 26);
+}
+
+#[test]
+fn kingside_castle_is_generated() {
+assert_eq!(count("4k3/8/8/8/8/8/8/4K2R w K - 0 1"), 15);
+}
+
+#[test]
+fn promotion_race_position_has_twenty_four_moves() {
+assert_eq!(count("n1n5/PPPk4/8/8/8/8/4Kppp/5N1N b - - 0 1"), 24);
+}
+
+#[test]
+fn pinned_pawn_blocks_en_passant_discovery() {
+assert_eq!(count("3k4/3p4/8/K1P4r/8/8/8/8 b - - 0 1"), 18);
+}
+
+#[test]
+fn castling_rights_survive_make_unmake() {
+let mut b = Board::from_fen("r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1").unwrap();
+let before = b.to_fen();
+for m in b.legal_moves() {
+b.make_move(m);
+for r in b.legal_moves() {
+b.make_move(r);
+b.unmake_move();
+}
+b.unmake_move();
+assert_eq!(b.to_fen(), before);
+}
+}
+
+#[test]
+fn promotions_restore_after_unmake() {
+let mut b = Board::from_fen("n1n5/PPPk4/8/8/8/8/4Kppp/5N1N b - - 0 1").unwrap();
+let before = b.to_fen();
+for m in b.legal_moves() {
+b.make_move(m);
+b.unmake_move();
+assert_eq!(b.to_fen(), before);
+}
+}
