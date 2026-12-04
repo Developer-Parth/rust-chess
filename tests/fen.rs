@@ -77,3 +77,19 @@ fn halfmove_clock_resets_on_pawn_move() {
     }
     assert!(b.to_fen().contains(" b KQkq e3 0 3"));
 }
+
+#[test]
+fn startpos_fen_matches_standard_string() {
+assert_eq!(Board::startpos().to_fen(), "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1");
+}
+
+#[test]
+fn black_to_move_round_trips() {
+let f = "r3k2r/8/8/8/8/8/8/R3K2R b KQkq - 5 20";
+assert_eq!(Board::from_fen(f).unwrap().to_fen(), f);
+}
+
+#[test]
+fn oversized_rank_is_rejected() {
+assert!(Board::from_fen("rnbqkbnrr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1").is_err());
+}
