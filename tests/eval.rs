@@ -39,3 +39,26 @@ fn extra_bishop_beats_extra_pawn() {
     let pawn = Board::from_fen("4k3/8/8/8/8/8/8/P3K3 w - - 0 1").unwrap();
     assert!(bishop.evaluate() > pawn.evaluate());
 }
+
+#[test]
+fn score_flips_sign_with_side_to_move() {
+let w = Board::from_fen("4k3/8/8/8/8/8/8/3QK3 w - - 0 1").unwrap();
+let b = Board::from_fen("4k3/8/8/8/8/8/8/3QK3 b - - 0 1").unwrap();
+assert_eq!(w.evaluate(), -b.evaluate());
+}
+
+#[test]
+fn queen_outweighs_rook_and_bishop_pair_gap() {
+let queen = Board::from_fen("4k3/8/8/8/8/8/8/3QK3 w - - 0 1").unwrap();
+let rook = Board::from_fen("4k3/8/8/8/8/8/8/3RK3 w - - 0 1").unwrap();
+assert!(queen.evaluate() > rook.evaluate());
+assert!(rook.evaluate() > 0);
+}
+
+#[test]
+fn extra_pawn_favors_owner() {
+let white = Board::from_fen("4k3/8/8/8/8/8/P7/4K3 w - - 0 1").unwrap();
+let black = Board::from_fen("4k3/p7/8/8/8/8/8/4K3 w - - 0 1").unwrap();
+assert!(white.evaluate() > 0);
+assert!(black.evaluate() < 0);
+}
