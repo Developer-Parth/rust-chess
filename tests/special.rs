@@ -84,3 +84,15 @@ fn double_pawn_push_sets_en_passant_square() {
 let after = play("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1", "e2e4");
 assert_eq!(after, "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1");
 }
+
+#[test]
+fn kingside_castling_moves_the_rook() { let after = play("r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1", "e1g1"); assert_eq!(after, "r3k2r/8/8/8/8/8/8/R4RK1 b kq - 1 1"); }
+
+#[test]
+fn black_kingside_castling_moves_the_rook() { let after = play("r3k2r/8/8/8/8/8/8/R3K2R b KQkq - 0 1", "e8g8"); assert_eq!(after, "r4rk1/8/8/8/8/8/8/R3K2R w KQ - 1 2"); }
+
+#[test]
+fn rook_move_loses_one_castling_right() { let after = play("r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1", "h1h2"); assert_eq!(after, "r3k2r/8/8/8/8/8/7R/R3K3 b Qkq - 1 1"); }
+
+#[test]
+fn black_double_push_sets_en_passant_square() { let after = play("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 0 1", "e7e5"); assert_eq!(after, "rnbqkbnr/pppp1ppp/8/4p3/8/8/PPPPPPPP/RNBQKBNR w KQkq e6 0 2"); }
