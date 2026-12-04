@@ -170,3 +170,9 @@ fn pinned_rook_moves_only_along_the_pin() { let f = "4r1k1/8/8/8/8/8/4R3/4K3 w -
 
 #[test]
 fn pawn_promotes_by_capture_and_by_push() { let f = "1r2k3/P7/8/8/8/8/8/4K3 w - - 0 1"; assert!(has(f, "a7b8q")); assert!(has(f, "a7a8q")); assert!(has(f, "a7a8n")); }
+
+#[test]
+fn castling_through_attacked_square_is_not_generated() { let attacked = "4k3/8/8/8/8/5r2/8/4K2R w K - 0 1"; let safe = "4k3/8/8/8/8/r7/8/4K2R w K - 0 1"; assert!(!has(attacked, "e1g1")); assert!(has(safe, "e1g1")); }
+
+#[test]
+fn castling_out_of_check_is_not_generated() { let f = "4k3/8/8/8/8/8/4r3/R3K2R w KQ - 0 1"; assert!(!has(f, "e1g1")); assert!(!has(f, "e1c1")); }
