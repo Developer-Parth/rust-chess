@@ -216,3 +216,16 @@ fn position_four_perft_depth_two() {
     let mut b = Board::from_fen("r3k2r/Pppp1ppp/1b3nbN/nP6/BBP1P3/q4N2/Pp1P2PP/R2Q1RK1 w kq - 0 1").unwrap();
     assert_eq!(b.perft(2), 264);
 }
+
+#[test]
+fn position_four_perft_depth_three() {
+    let mut b = Board::from_fen("r3k2r/Pppp1ppp/1b3nbN/nP6/BBP1P3/q4N2/Pp1P2PP/R2Q1RK1 w kq - 0 1").unwrap();
+    assert_eq!(b.perft(3), 9467);
+}
+
+#[test]
+fn divide_counts_sum_to_perft() {
+    let mut b = Board::from_fen("r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1").unwrap();
+    let total: u64 = b.divide(2).into_iter().map(|pair| pair.1).sum();
+    assert_eq!(total, 2039);
+}
