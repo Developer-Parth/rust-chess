@@ -616,13 +616,13 @@ fn draw_menu() -> Option<Level> {
     let (mx, my) = mouse_position();
     let mut chosen = None;
     for (i, level) in levels.iter().enumerate() {
-        let x = 280.0;
+        let x = (screen_width() - 240.0) / 2.0;
         let y = 220.0 + i as f32 * 80.0;
         let hot = mx >= x && mx <= x + 240.0 && my >= y && my <= y + 60.0;
         let fill = if hot {
-            Color::from_rgba(70, 100, 160, 255)
+            Color::from_rgba(98, 153, 36, 255)
         } else {
-            Color::from_rgba(36, 56, 110, 255)
+            Color::from_rgba(38, 36, 33, 255)
         };
         draw_rectangle(x, y, 240.0, 60.0, fill);
         draw_text(level.name(), x + 70.0, y + 40.0, 36.0, WHITE);
