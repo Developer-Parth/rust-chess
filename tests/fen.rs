@@ -45,8 +45,9 @@ fn fen_after_moves_updates_side_and_counters() {
     assert_eq!(b.to_fen(), "rnbqkbnr/pppppppp/8/8/8/4P3/PPPP1PPP/RNBQKBNR b KQkq - 0 1");
     let m = b.parse_move("e7e6").unwrap();
     b.make_move(m);
-assert_eq!(b.to_fen(), "rnbqkbnr/pppp1ppp/4p3/8/8/4P3/PPPP1PPP/RNBQKBNR w KQkq - 0 2");
+    assert_eq!(b.to_fen(), "rnbqkbnr/pppp1ppp/4p3/8/8/4P3/PPPP1PPP/RNBQKBNR w KQkq - 0 2");
 }
+
 #[test]
 fn castling_right_subsets_round_trip() {
     let fens = ["r3k2r/8/8/8/8/8/8/R3K2R w Kq - 0 1", "r3k2r/8/8/8/8/8/8/R3K2R b Q - 0 1", "r3k2r/8/8/8/8/8/8/R3K2R w k - 0 1"];
@@ -59,4 +60,20 @@ fn castling_right_subsets_round_trip() {
 fn malformed_fens_rejected() {
     assert!(Board::from_fen("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR").is_err());
     assert!(Board::from_fen("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR x KQkq - 0 1").is_err());
+}
+
+#[test]
+fn en_passant_square_round_trips() {
+    let f = "rnbqkbnr/ppp1pppp/8/8/3pP3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 3";
+    assert_eq!(Board::from_fen(f).unwrap().to_fen(), f);
+}
+
+#[test]
+fn halfmove_clock_resets_on_pawn_move() {
+    let mut b = Board::startpos();
+    for u in ["g1f3", "g8f6", "f3g1", "f6g8", "e2e4"] {
+        let m = b.parse_move(u).unwrap();
+        b.make_move(m);
+    }
+    assert!(b.to_fen().contains(" b KQkq e3 0 3"));
 }
