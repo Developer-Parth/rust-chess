@@ -78,3 +78,26 @@ let mut b = board("4k3/8/8/8/8/8/p7/4K3 b - - 0 1");
 assert_eq!(b.parse_move("a2a1n").unwrap().to_uci(), "a2a1n");
 assert_eq!(b.parse_move("a2a1q").unwrap().to_uci(), "a2a1q");
 }
+
+#[test]
+fn parse_rejects_illegal_move() {
+let mut b = Board::startpos();
+assert!(b.parse_move("e2e5").is_none());
+assert!(b.parse_move("e7e5").is_none());
+}
+
+#[test]
+fn parse_white_promotion_choices() {
+let mut b = board("4k3/P7/8/8/8/8/8/4K3 w - - 0 1");
+for s in ["a7a8q", "a7a8r", "a7a8b", "a7a8n"] {
+assert_eq!(b.parse_move(s).unwrap().to_uci(), s);
+}
+}
+
+#[test]
+fn parse_castling_and_apply() {
+let mut b = board("4k3/8/8/8/8/8/8/4K2R w K - 0 1");
+let m = b.parse_move("e1g1").unwrap();
+b.make_move(m);
+assert_eq!(b.to_fen(), "4k3/8/8/8/8/8/8/5RK1 b - - 1 1");
+}
