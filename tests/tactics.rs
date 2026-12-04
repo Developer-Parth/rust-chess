@@ -101,3 +101,25 @@ fn king_attacked_by_loose_rook_can_capture_it() { let mut b = board("4k3/8/8/8/8
 
 #[test]
 fn startpos_search_returns_a_move() { let mut b = Board::startpos(); let r = b.search(2); assert!(r.best.is_some()); }
+
+
+#[test]
+fn white_back_rank_mate_is_found() {
+let mut b = board("6k1/5ppp/8/8/8/8/8/R3K3 w - - 0 1");
+let r = b.search(2);
+assert_eq!(r.best.unwrap().to_uci(), "a1a8");
+}
+
+#[test]
+fn undefended_queen_is_captured_by_rook() {
+let mut b = board("4k3/8/8/3q4/8/8/8/3RK3 w - - 0 1");
+let r = b.search(2);
+assert_eq!(r.best.unwrap().to_uci(), "d1d5");
+}
+
+#[test]
+fn bare_kings_are_not_in_check_and_can_move() {
+let mut b = board("8/8/8/8/8/8/8/K6k w - - 0 1");
+assert!(!b.in_check());
+assert_eq!(b.legal_moves().len(), 3);
+}
