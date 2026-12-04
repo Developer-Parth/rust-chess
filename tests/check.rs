@@ -110,3 +110,12 @@ assert_eq!(moves.len(), 3);
 assert!(!moves.contains(&"e1d1".to_string()));
 assert!(!moves.contains(&"e1d2".to_string()));
 }
+
+#[test]
+fn rook_gives_check_along_open_file() { let b = Board::from_fen("k3r3/8/8/8/8/8/8/4K3 w - - 0 1").unwrap(); assert!(b.in_check()); }
+
+#[test]
+fn pinned_knight_cannot_move_off_pin_line() { let mut b = Board::from_fen("k3r3/8/8/8/8/8/4N3/4K3 w - - 0 1").unwrap(); assert!(!b.in_check()); let moves: Vec<String> = b.legal_moves().iter().map(|m| m.to_uci()).collect(); assert!(!moves.iter().any(|m| m.starts_with("e2"))); }
+
+#[test]
+fn queen_gives_check_along_open_file() { let b = Board::from_fen("k3q3/8/8/8/8/8/8/4K3 w - - 0 1").unwrap(); assert!(b.in_check()); }
