@@ -73,3 +73,12 @@ let rook = eval("4k3/8/8/8/8/8/8/R3K3 w - - 0 1");
 let knight = eval("4k3/8/8/8/8/8/8/1N2K3 w - - 0 1");
 assert!(rook > knight);
 }
+
+#[test]
+fn queen_outvalues_rook_in_symmetry_eval() { let queen = eval("4k3/8/8/8/8/8/8/Q3K3 w - - 0 1"); let rook = eval("4k3/8/8/8/8/8/8/R3K3 w - - 0 1"); assert!(queen > rook); }
+
+#[test]
+fn extra_pawn_beats_bare_kings_for_side_to_move() { let pawn = eval("4k3/8/8/8/8/8/4P3/4K3 w - - 0 1"); let bare = eval("4k3/8/8/8/8/8/8/4K3 w - - 0 1"); assert!(pawn > bare); }
+
+#[test]
+fn mirrored_lone_pawn_scores_equal_for_each_side() { let white = eval("4k3/8/8/8/8/8/4P3/4K3 w - - 0 1"); let black = eval("4k3/4p3/8/8/8/8/8/4K3 b - - 0 1"); assert_eq!(white, black); }
