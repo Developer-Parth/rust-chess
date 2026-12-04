@@ -44,3 +44,15 @@ b.unmake_move();
 }
 assert_eq!(b.to_fen(), start);
 }
+
+#[test]
+fn castling_restores() {
+    restores("4k3/8/8/8/8/8/8/4K2R w K - 0 1");
+    restores("r3k3/8/8/8/8/8/8/4K3 b q - 0 1");
+}
+
+#[test]
+fn capture_restores() {
+    restores("4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1");
+    restores("4k3/8/8/8/8/1p6/P7/4K3 w - - 0 1");
+}
