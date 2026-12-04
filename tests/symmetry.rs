@@ -33,3 +33,22 @@ assert!(queen > rook && rook > none);
 fn bare_kings_are_equal() {
 assert_eq!(eval("4k3/8/8/8/8/8/8/4K3 w - - 0 1"), 0);
 }
+
+#[test]
+fn extra_pawn_is_positive_for_its_owner() {
+assert!(eval("4k3/8/8/8/8/8/4P3/4K3 w - - 0 1") > 0);
+}
+
+#[test]
+fn side_to_move_flips_the_sign() {
+let white = eval("4k3/8/8/8/8/8/8/3QK3 w - - 0 1");
+let black = eval("4k3/8/8/8/8/8/8/3QK3 b - - 0 1");
+assert!(white > 0 && black < 0);
+}
+
+#[test]
+fn mirrored_rook_positions_score_the_same() {
+let white = eval("4k3/8/8/8/8/8/8/R3K3 w - - 0 1");
+let black = eval("r3k3/8/8/8/8/8/8/4K3 b - - 0 1");
+assert_eq!(white, black);
+}
