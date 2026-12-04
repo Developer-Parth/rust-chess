@@ -9,3 +9,4 @@ pub fn draw_status(human_turn: bool, over: bool, in_check: bool) {
 
 pub fn status_text(human_turn: bool, in_check: bool) -> &'static str { match (human_turn, in_check) { (true, true) => "Check! Your move", (true, false) => "Your move", (false, true) => "Check! Engine thinking", (false, false) => "Engine thinking" } }
 pub fn end_text(in_check: bool) -> &'static str { if in_check { "Checkmate" } else { "Stalemate" } }
+pub fn is_last_move_square(last: Option<(u8, u8)>, sq: u8) -> bool { matches!(last, Some((a, b)) if a == sq || b == sq) }

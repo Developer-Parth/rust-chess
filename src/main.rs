@@ -186,10 +186,8 @@ fn draw_board(game: &Game) {
         if game.selected == Some(sq) {
             draw_rectangle(x, y, CELL, CELL, SELECT_TINT);
         }
-        if let Some((a, b)) = game.last {
-            if sq == a || sq == b {
-                draw_rectangle(x, y, CELL, CELL, Color::new(0.95, 0.85, 0.2, 0.4));
-            }
+        if rust_chess::status::is_last_move_square(game.last, sq) {
+            draw_rectangle(x, y, CELL, CELL, Color::new(0.95, 0.85, 0.2, 0.4));
         }
         if let Some(p) = game.board.piece_at(sq) {
             let white = p.color == Side::White;
