@@ -95,3 +95,5 @@ fn corner_knight_has_two_moves() { assert_eq!(from_square("4k3/8/8/8/8/8/8/N3K3 
 
 #[test]
 fn central_knight_has_eight_moves() { assert_eq!(from_square("4k3/8/8/8/3N4/8/8/4K3 w - - 0 1", "d4"), 8); }
+
+#[test] fn backdrop_is_light_and_translucent() { use rust_chess::pieces::{backdrop_radius, backdrop_tint}; let tint = backdrop_tint(); assert!(tint.r > 0.8 && tint.g > 0.8 && tint.b > 0.7); assert!(tint.a > 0.2 && tint.a < 0.6); assert!((backdrop_radius(60.0) - 25.2).abs() < 0.01); }

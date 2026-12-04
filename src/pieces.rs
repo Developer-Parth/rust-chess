@@ -22,6 +22,8 @@ fn bytes(key: &str) -> &'static [u8] {
         _ => &include_bytes!("../assets/export/bk.png")[..],
     }
 }
+pub fn backdrop_radius(size: f32) -> f32 { size * 0.42 }
+pub fn backdrop_tint() -> Color { Color::new(0.92, 0.90, 0.86, 0.35) }
 
 pub fn draw_piece(white: bool, kind: char, x: f32, y: f32, size: f32) {
     let side = if white { 'w' } else { 'b' };
@@ -37,6 +39,7 @@ pub fn draw_piece(white: bool, kind: char, x: f32, y: f32, size: f32) {
             dest_size: Some(vec2(size, size)),
             ..Default::default()
         };
+        if !white { draw_circle(x + size / 2.0, y + size / 2.0, backdrop_radius(size), backdrop_tint()); }
         draw_texture_ex(tex, x, y, WHITE, params);
     });
 }

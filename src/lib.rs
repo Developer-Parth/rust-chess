@@ -8,3 +8,4 @@ pub mod search;
 pub mod level;
 pub mod hints;
 pub mod status; pub mod draw;
+pub mod pieces;
