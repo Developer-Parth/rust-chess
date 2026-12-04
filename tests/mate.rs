@@ -50,3 +50,18 @@ fn queen_and_king_mate_is_checkmate() {
 fn arabian_mate_is_checkmate() {
     assert!(mate("7k/7R/5N2/8/8/8/8/K7 b - - 0 1"));
 }
+
+#[test]
+fn fools_mate_position_has_no_legal_moves() {
+let mut b = Board::from_fen("rnb1kbnr/pppp1ppp/8/4p3/6Pq/5P2/PPPPP2P/RNBQKBNR w KQkq - 1 3").unwrap();
+assert!(b.in_check());
+assert!(b.legal_moves().is_empty());
+}
+
+#[test]
+fn blockable_check_is_not_checkmate() {
+let mut b = Board::from_fen("4r1k1/8/8/8/8/8/3P1P2/R2QK3 w - - 0 1").unwrap();
+assert!(b.in_check());
+assert!(!b.legal_moves().is_empty());
+assert!(!mate("4r1k1/8/8/8/8/8/3P1P2/R2QK3 w - - 0 1"));
+}
