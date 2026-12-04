@@ -23,7 +23,7 @@ struct Game {
     level: Level,
     human: Side,
     selected: Option<u8>,
-    result: Option<String>,
+    result: Option<String>, keys: Vec<String>,
 }
 
 impl Game {
@@ -32,10 +32,10 @@ impl Game {
             board: Board::startpos(),
             level, human,
             selected: None,
-            result: None,
+            result: None, keys: vec![rust_chess::draw::position_key(&Board::startpos())],
         }
     }
-    fn refresh_result(&mut self) {
+    fn refresh_result(&mut self) { self.keys.push(rust_chess::draw::position_key(&self.board)); if !self.board.legal_moves().is_empty() { if rust_chess::draw::is_threefold(&self.keys) { self.result = Some("Draw by repetition".to_owned()); return; } if rust_chess::draw::is_fifty_move(&self.board) { self.result = Some("Draw by fifty-move rule".to_owned()); return; } }
         if self.board.legal_moves().is_empty() {
             self.result = Some(if self.board.in_check() {
                 "Checkmate".to_owned()
