@@ -77,11 +77,7 @@ impl Game {
             }
         }
         if self.board.legal_moves().is_empty() {
-            self.result = Some(if self.board.in_check() {
-                "Checkmate".to_owned()
-            } else {
-                "Stalemate".to_owned()
-            });
+            self.result = Some(rust_chess::status::end_text(self.board.in_check()).to_owned());
         }
     }
 
