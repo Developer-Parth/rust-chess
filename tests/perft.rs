@@ -62,3 +62,17 @@ b.unmake_move();
 assert_eq!(b.to_fen(), before);
 }
 }
+
+#[test]
+fn fools_mate_is_checkmate() {
+let mut b = Board::from_fen("rnb1kbnr/pppp1ppp/8/4p3/6Pq/5P2/PPPPP2P/RNBQKBNR w KQkq - 1 3").unwrap();
+assert!(b.in_check());
+assert!(b.legal_moves().is_empty());
+}
+
+#[test]
+fn corner_stalemate_has_no_moves_and_no_check() {
+let mut b = Board::from_fen("7k/5Q2/6K1/8/8/8/8/8 b - - 0 1").unwrap();
+assert!(!b.in_check());
+assert!(b.legal_moves().is_empty());
+}
