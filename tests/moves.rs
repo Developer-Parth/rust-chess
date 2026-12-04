@@ -56,3 +56,34 @@ fn king_cannot_move_into_rook_line() {
     assert!(!has(f, "e1d1"));
     assert!(has(f, "e1f1"));
 }
+
+#[test]
+fn kingside_castling_is_generated() {
+let f = "4k3/8/8/8/8/8/8/4K2R w K - 0 1";
+assert!(has(f, "e1g1"));
+}
+
+#[test]
+fn castling_through_attacked_square_is_illegal() {
+let f = "4k3/8/8/8/8/8/5r2/4K2R w K - 0 1";
+assert!(!has(f, "e1g1"));
+}
+
+#[test]
+fn castling_out_of_check_is_illegal() {
+let f = "4k3/8/8/8/8/8/4r3/4K2R w K - 0 1";
+assert!(!has(f, "e1g1"));
+}
+
+#[test]
+fn blocked_pawn_cannot_advance() {
+let f = "4k3/8/8/8/8/4p3/4P3/4K3 w - - 0 1";
+assert!(!has(f, "e2e3"));
+assert!(!has(f, "e2e4"));
+}
+
+#[test]
+fn pawn_double_push_is_generated() {
+let f = "4k3/8/8/8/8/8/4P3/4K3 w - - 0 1";
+assert!(has(f, "e2e4"));
+}
