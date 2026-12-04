@@ -250,3 +250,19 @@ fn black_to_move_startpos_perft_three_is_8902() { let mut b = Board::from_fen("r
 
 #[test]
 fn startpos_perft_depth_four_is_197281() { let mut b = Board::startpos(); assert_eq!(b.perft(4), 197281); }
+
+
+#[test]
+fn rook_endgame_perft_depth_one_is_14() { let mut b = Board::from_fen("8/2p5/3p4/KP5r/1R3p1k/8/4P1P1/8 w - - 0 1").unwrap(); assert_eq!(b.perft(1), 14); }
+
+#[test]
+fn rook_endgame_perft_depth_two_is_191() { let mut b = Board::from_fen("8/2p5/3p4/KP5r/1R3p1k/8/4P1P1/8 w - - 0 1").unwrap(); assert_eq!(b.perft(2), 191); }
+
+#[test]
+fn rook_endgame_perft_depth_three_is_2812() { let mut b = Board::from_fen("8/2p5/3p4/KP5r/1R3p1k/8/4P1P1/8 w - - 0 1").unwrap(); assert_eq!(b.perft(3), 2812); }
+
+#[test]
+fn startpos_perft_depth_two_is_400_again() { let mut b = Board::startpos(); assert_eq!(b.perft(2), 400); }
+
+#[test]
+fn position_four_perft_depth_one_is_six() { let mut b = Board::from_fen("r3k2r/Pppp1ppp/1b3nbN/nP6/BBP1P3/q4N2/Pp1P2PP/R2Q1RK1 w kq - 0 1").unwrap(); assert_eq!(b.perft(1), 6); }
