@@ -160,3 +160,22 @@ b.unmake_move();
 assert_eq!(b.to_fen(), before);
 }
 }
+
+
+#[test]
+fn startpos_perft_depth_one() {
+let mut b = Board::from_fen("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1").unwrap();
+assert_eq!(b.perft(1), 20);
+}
+
+#[test]
+fn startpos_perft_depth_two() {
+let mut b = Board::from_fen("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1").unwrap();
+assert_eq!(b.perft(2), 400);
+}
+
+#[test]
+fn startpos_perft_depth_three() {
+let mut b = Board::from_fen("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1").unwrap();
+assert_eq!(b.perft(3), 8902);
+}
