@@ -143,3 +143,6 @@ fn queen_back_rank_mate_in_one() { let mut b = Board::from_fen("6k1/5ppp/8/8/8/8
 
 #[test]
 fn white_rook_captures_hanging_queen() { let mut b = Board::from_fen("6k1/8/8/8/q7/8/8/R5K1 w - - 0 1").unwrap(); let r = b.search(3); assert_eq!(r.best.unwrap().to_uci(), "a1a4"); }
+
+#[test]
+fn scholars_mate_is_found_in_one() { let mut b = Board::from_fen("r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 0 1").unwrap(); let r = b.search(3); assert_eq!(r.best.unwrap().to_uci(), "h5f7"); }
