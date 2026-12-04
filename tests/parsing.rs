@@ -134,3 +134,9 @@ fn parse_knight_move_and_apply_updates_fen() { let mut b = Board::startpos(); le
 fn parse_black_kingside_castling_and_apply() { let mut b = board("4k2r/8/8/8/8/8/8/4K3 b k - 0 1"); let m = b.parse_move("e8g8").unwrap(); b.make_move(m); assert_eq!(b.to_fen(), "5rk1/8/8/8/8/8/8/4K3 w - - 1 2"); }
 #[test]
 fn parse_rejects_castling_without_rights() { let mut b = board("4k2r/8/8/8/8/8/8/4K3 b - - 0 1"); assert!(b.parse_move("e8g8").is_none()); }
+
+#[test]
+fn parse_white_en_passant_and_apply() { let mut b = board("4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1"); let m = b.parse_move("e5d6").unwrap(); b.make_move(m); assert_eq!(b.to_fen(), "4k3/8/3P4/8/8/8/8/4K3 b - - 0 1"); }
+
+#[test]
+fn parse_white_queenside_castling_and_apply() { let mut b = board("4k3/8/8/8/8/8/8/R3K3 w Q - 0 1"); let m = b.parse_move("e1c1").unwrap(); b.make_move(m); assert_eq!(b.to_fen(), "4k3/8/8/8/8/8/8/2KR4 b - - 1 1"); }
