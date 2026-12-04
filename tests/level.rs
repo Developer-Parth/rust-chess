@@ -63,3 +63,20 @@ let mut b = Board::startpos();
 assert!(b.choose_move(level).is_some());
 }
 }
+
+#[test]
+fn no_level_moves_when_checkmated() {
+for level in [Level::Easy, Level::Medium, Level::Hard] {
+let mut b = Board::from_fen("R5k1/5ppp/8/8/8/8/8/6K1 b - - 0 1").unwrap();
+assert!(b.choose_move(level).is_none());
+}
+}
+
+#[test]
+fn chosen_move_is_always_legal() {
+for level in [Level::Easy, Level::Medium, Level::Hard] {
+let mut b = Board::from_fen("r3k2r/Pppp1ppp/1b3nbN/nP6/BBP1P3/q4N2/Pp1P2PP/R2Q1RK1 w kq - 0 1").unwrap();
+let u = b.choose_move(level).unwrap().to_uci();
+assert!(b.legal_moves().iter().any(|m| m.to_uci() == u));
+}
+}
