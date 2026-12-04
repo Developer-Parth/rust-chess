@@ -62,3 +62,24 @@ assert!(piece_value(PieceKind::Queen) > piece_value(PieceKind::Rook));
 assert!(piece_value(PieceKind::Rook) > piece_value(PieceKind::Bishop));
 assert!(piece_value(PieceKind::Knight) > piece_value(PieceKind::Pawn));
 }
+
+#[test]
+fn startpos_has_twenty_legal_moves_and_no_check() {
+let mut b = Board::startpos();
+assert!(!b.in_check());
+assert_eq!(b.legal_moves().len(), 20);
+}
+
+#[test]
+fn fen_round_trip_keeps_position() {
+let fen = "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1";
+let b = Board::from_fen(fen).unwrap();
+assert_eq!(b.to_fen(), fen);
+}
+
+#[test]
+fn black_king_attacked_by_rook_on_file() {
+let b = Board::from_fen("4k3/8/8/8/8/8/8/4RK2 b - - 0 1").unwrap();
+assert!(b.king_attacked(Color::Black));
+assert!(!b.king_attacked(Color::White));
+}
