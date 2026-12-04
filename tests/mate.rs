@@ -80,3 +80,13 @@ fn quiet_position_is_not_mate() { assert!(!mate("4k3/8/8/8/8/8/8/4K3 w - - 0 1")
 
 #[test]
 fn startpos_is_not_mate() { assert!(!mate("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1")); }
+
+
+#[test]
+fn stalemate_position_is_not_checkmate_by_mate_helper() { assert!(!mate("7k/5Q2/6K1/8/8/8/8/8 b - - 0 1")); }
+
+#[test]
+fn smothered_knight_mate_is_checkmate() { assert!(mate("6rk/5Npp/8/8/8/8/8/K7 b - - 0 1")); }
+
+#[test]
+fn protected_queen_mate_in_corner_is_checkmate() { assert!(mate("7k/6Q1/6K1/8/8/8/8/8 b - - 0 1")); }
