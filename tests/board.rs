@@ -83,3 +83,18 @@ let b = Board::from_fen("4k3/8/8/8/8/8/8/4RK2 b - - 0 1").unwrap();
 assert!(b.king_attacked(Color::Black));
 assert!(!b.king_attacked(Color::White));
 }
+
+#[test]
+fn knight_check_is_detected_for_white_king() {
+let b = Board::from_fen("7k/8/8/8/8/5n2/8/4K3 w - - 0 1").unwrap();
+assert!(b.king_attacked(Color::White));
+assert!(!b.king_attacked(Color::Black));
+}
+
+#[test]
+fn blocked_rook_does_not_attack_king() {
+let b = Board::from_fen("4k3/4r3/8/8/8/4P3/8/4K3 w - - 0 1").unwrap();
+assert!(!b.king_attacked(Color::White));
+let c = Board::from_fen("4k3/8/8/8/8/8/8/r3K3 w - - 0 1").unwrap();
+assert!(c.king_attacked(Color::White));
+}
