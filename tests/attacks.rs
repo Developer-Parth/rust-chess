@@ -68,3 +68,36 @@ assert_eq!(offset(63, 1, 0), None);
 assert_eq!(offset(63, 0, 1), None);
 assert_eq!(offset(28, -1, -1), Some(19));
 }
+
+#[test]
+fn rook_attacks_rank_and_file_not_diagonals() {
+    let b = board("4k3/8/8/8/8/8/4R3/4K3 w - - 0 1");
+    assert!(b.is_attacked(60, Color::White));
+    assert!(b.is_attacked(8, Color::White));
+    assert!(!b.is_attacked(19, Color::White));
+}
+
+#[test]
+fn bishop_attacks_up_to_and_including_first_piece() {
+    let b = board("4k3/8/8/8/8/4p3/8/2B1K3 w - - 0 1");
+    assert!(b.is_attacked(11, Color::White));
+    assert!(b.is_attacked(20, Color::White));
+    assert!(!b.is_attacked(29, Color::White));
+}
+
+#[test]
+fn knight_on_corner_attacks_two_squares() {
+    let b = board("4k3/8/8/8/8/8/8/N3K3 w - - 0 1");
+    assert!(b.is_attacked(10, Color::White));
+    assert!(b.is_attacked(17, Color::White));
+    assert!(!b.is_attacked(8, Color::White));
+    assert!(!b.is_attacked(1, Color::White));
+}
+
+#[test]
+fn black_pawn_attacks_diagonally_downward() {
+    let b = board("4k3/8/8/8/3p4/8/8/4K3 w - - 0 1");
+    assert!(b.is_attacked(18, Color::Black));
+    assert!(b.is_attacked(20, Color::Black));
+    assert!(!b.is_attacked(19, Color::Black));
+}
