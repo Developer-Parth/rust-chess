@@ -88,3 +88,25 @@ fn blocked_rook_line_gives_no_check() { let b = Board::from_fen("4r2k/8/8/8/4P3/
 
 #[test]
 fn queen_gives_check_on_long_diagonal() { let b = Board::from_fen("7k/8/8/8/8/8/8/Q3K3 b - - 0 1").unwrap(); assert!(b.in_check()); }
+
+
+#[test]
+fn rook_gives_check_along_open_rank() {
+let b = Board::from_fen("4k2R/8/8/8/8/8/8/4K3 b - - 0 1").unwrap();
+assert!(b.in_check());
+}
+
+#[test]
+fn black_pawn_gives_check_to_white_king() {
+let b = Board::from_fen("8/8/8/8/8/3p4/4K3/7k w - - 0 1").unwrap();
+assert!(b.in_check());
+}
+
+#[test]
+fn king_cannot_step_onto_attacked_file() {
+let mut b = Board::from_fen("3rk3/8/8/8/8/8/8/4K3 w - - 0 1").unwrap();
+let moves: Vec<String> = b.legal_moves().iter().map(|m| m.to_uci()).collect();
+assert_eq!(moves.len(), 3);
+assert!(!moves.contains(&"e1d1".to_string()));
+assert!(!moves.contains(&"e1d2".to_string()));
+}
