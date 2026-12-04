@@ -137,3 +137,9 @@ let best = b.search(1).best.unwrap().to_uci();
 let legal: Vec<String> = b.legal_moves().iter().map(|m| m.to_uci()).collect();
 assert!(legal.contains(&best));
 }
+
+#[test]
+fn queen_back_rank_mate_in_one() { let mut b = Board::from_fen("6k1/5ppp/8/8/8/8/8/4Q1K1 w - - 0 1").unwrap(); let r = b.search(3); assert_eq!(r.best.unwrap().to_uci(), "e1e8"); }
+
+#[test]
+fn white_rook_captures_hanging_queen() { let mut b = Board::from_fen("6k1/8/8/8/q7/8/8/R5K1 w - - 0 1").unwrap(); let r = b.search(3); assert_eq!(r.best.unwrap().to_uci(), "a1a4"); }
