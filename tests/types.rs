@@ -53,3 +53,27 @@ assert_eq!(push.to_uci(), "e2e4");
 let promo = Move::with_promotion(48, 56, PieceKind::Queen);
 assert_eq!(promo.to_uci(), "a7a8q");
 }
+
+#[test]
+fn parse_square_known_values() {
+assert_eq!(parse_square("e4"), Some(28));
+assert_eq!(parse_square("a1"), Some(0));
+assert_eq!(parse_square("h8"), Some(63));
+}
+
+#[test]
+fn square_name_matches_file_and_rank() {
+for sq in 0..64u8 {
+let name = square_name(sq);
+let expected = format!("{}{}", (b'a' + sq % 8) as char, sq / 8 + 1);
+assert_eq!(name, expected);
+}
+}
+
+#[test]
+fn promotion_suffix_matches_piece() {
+let cases = [(PieceKind::Queen, "a7a8q"), (PieceKind::Rook, "a7a8r"), (PieceKind::Bishop, "a7a8b"), (PieceKind::Knight, "a7a8n")];
+for (kind, uci) in cases {
+assert_eq!(Move::with_promotion(48, 56, kind).to_uci(), uci);
+}
+}
