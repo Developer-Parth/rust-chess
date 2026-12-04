@@ -108,3 +108,18 @@ let f = "4r1k1/8/8/8/8/8/4R3/4K3 w - - 0 1";
 assert!(has(f, "e2e5"));
 assert!(!has(f, "e2a2"));
 }
+
+#[test]
+fn king_cannot_step_onto_rook_controlled_rank() {
+let f = "7k/8/8/8/8/8/r7/4K3 w - - 0 1";
+assert!(!has(f, "e1e2"));
+assert!(has(f, "e1d1"));
+}
+
+#[test]
+fn promotion_generates_queen_and_knight_choices() {
+let f = "8/P7/8/8/8/8/8/k6K w - - 0 1";
+assert!(has(f, "a7a8q"));
+assert!(has(f, "a7a8n"));
+assert!(!has(f, "a7a8"));
+}
