@@ -27,11 +27,10 @@ struct Game {
 }
 
 impl Game {
-    fn new(level: Level) -> Game {
+    fn new(level: Level, human: Side) -> Game {
         Game {
             board: Board::startpos(),
-            level,
-            human: Side::White,
+            level, human,
             selected: None,
             result: None,
         }
@@ -270,12 +269,15 @@ fn draw_menu() -> Option<Level> {
 async fn main() {
     let navy = Color::from_rgba(12, 24, 56, 255);
     let mut game: Option<Game> = None;
+let mut human_side = Side::White;
     loop {
         clear_background(navy);
         match game.as_mut() {
             None => {
+if is_key_pressed(KeyCode::S) { human_side = if human_side == Side::White { Side::Black } else { Side::White }; }
+draw_text(if human_side == Side::White { "Play as White (S to switch)" } else { "Play as Black (S to switch)" }, 250.0, 190.0, 28.0, WHITE);
                 if let Some(level) = draw_menu() {
-                    game = Some(Game::new(level));
+                    game = Some(Game::new(level, human_side));
                 }
             }
             Some(g) => {
@@ -295,7 +297,7 @@ async fn main() {
                 }
                 if is_key_pressed(KeyCode::N) {
                     let again = g.level;
-                    game = Some(Game::new(again));
+                    game = Some(Game::new(again, g.human));
                     next_frame().await;
                     continue;
                 }
