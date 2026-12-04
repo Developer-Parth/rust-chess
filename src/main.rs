@@ -26,6 +26,7 @@ struct Game {
     result: Option<String>,
     keys: Vec<String>,
     pending: Option<(u8, u8)>,
+    last: Option<(u8, u8)>,
 }
 
 impl Game {
@@ -38,6 +39,7 @@ impl Game {
             result: None,
             keys: vec![rust_chess::draw::position_key(&Board::startpos())],
             pending: None,
+            last: None,
         }
     }
     fn undo(&mut self, plies: usize) {
@@ -49,6 +51,7 @@ impl Game {
             }
         }
         self.result = None;
+        self.last = None;
         self.selected = None;
         if plies == 1 {
             self.human = self.board.side;
@@ -101,6 +104,7 @@ impl Game {
                 m.from == from && m.to == sq && m.promotion.is_none_or(|p| p == PieceKind::Queen)
             });
             if let Some(m) = found {
+                self.last = Some((m.from, m.to));
                 self.board.make_move(*m);
                 self.selected = None;
                 self.refresh_result();
@@ -114,6 +118,7 @@ impl Game {
     }
     fn promote(&mut self, piece: PieceKind) {
         if let Some((from, to)) = self.pending.take() {
+            self.last = Some((from, to));
             self.board.make_move(Move::with_promotion(from, to, piece));
             self.refresh_result();
         }
@@ -121,6 +126,7 @@ impl Game {
     fn engine_turn(&mut self) {
         if self.result.is_none() && self.board.side != self.human {
             if let Some(m) = self.board.choose_move(self.level) {
+                self.last = Some((m.from, m.to));
                 self.board.make_move(m);
             }
             self.refresh_result();
@@ -179,6 +185,11 @@ fn draw_board(game: &Game) {
         draw_rectangle(x, y, CELL, CELL, colour);
         if game.selected == Some(sq) {
             draw_rectangle(x, y, CELL, CELL, SELECT_TINT);
+        }
+        if let Some((a, b)) = game.last {
+            if sq == a || sq == b {
+                draw_rectangle(x, y, CELL, CELL, Color::new(0.95, 0.85, 0.2, 0.4));
+            }
         }
         if let Some(p) = game.board.piece_at(sq) {
             let white = p.color == Side::White;
