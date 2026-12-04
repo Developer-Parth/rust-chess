@@ -76,13 +76,13 @@ impl Game {
     }
 }
 
-fn square_at(x: f32, y: f32) -> Option<u8> {
+fn square_at(x: f32, y: f32, human: Side) -> Option<u8> {
     let f = ((x - ORIGIN_X) / CELL).floor();
     let r = ((y - ORIGIN_Y) / CELL).floor();
     if !(0.0..8.0).contains(&f) || !(0.0..8.0).contains(&r) {
         return None;
     }
-    Some(((7 - r as i32) * 8 + f as i32) as u8)
+    Some(if human == Side::White { ((7 - r as i32) * 8 + f as i32) as u8 } else { (r as i32 * 8 + (7 - f as i32)) as u8 })
 }
 
 fn draw_board(game: &Game) {
@@ -91,8 +91,8 @@ fn draw_board(game: &Game) {
     for sq in 0..64u8 {
         let f = (sq % 8) as f32;
         let r = (sq / 8) as f32;
-        let x = ORIGIN_X + f * CELL;
-        let y = ORIGIN_Y + (7.0 - r) * CELL;
+        let x = ORIGIN_X + (if game.human == Side::White { f } else { 7.0 - f }) * CELL;
+        let y = ORIGIN_Y + (if game.human == Side::White { 7.0 - r } else { r }) * CELL;
         let colour = if (sq % 8 + sq / 8) % 2 == 0 { dark } else { light };
         draw_rectangle(x, y, CELL, CELL, colour);
         if game.selected == Some(sq) {
@@ -282,7 +282,7 @@ draw_text(if human_side == Side::White { "Play as White (S to switch)" } else { 
             }
             Some(g) => {
                 draw_board(g);
-                rust_chess::hints::draw_hints(&mut g.board, g.selected, ORIGIN_X, ORIGIN_Y, CELL);
+                rust_chess::hints::draw_hints(&mut g.board, g.selected, ORIGIN_X, ORIGIN_Y, CELL, g.human == Side::Black);
                 rust_chess::status::draw_status(g.board.side == g.human, g.result.is_some());
                 if let Some(text) = &g.result {
                     draw_text(text, 120.0, 620.0, 36.0, WHITE);
@@ -291,7 +291,7 @@ draw_text(if human_side == Side::White { "Play as White (S to switch)" } else { 
                 }
                 if is_mouse_button_pressed(MouseButton::Left) {
                     let (mx, my) = mouse_position();
-                    if let Some(sq) = square_at(mx, my) {
+                    if let Some(sq) = square_at(mx, my, g.human) {
                         g.click(sq);
                     }
                 }
