@@ -103,3 +103,8 @@ fn knight_and_bishop_are_both_positive_in_symmetry_eval() { let bare = eval("4k3
 fn mirrored_lone_rook_scores_equal_for_each_side() { let white = eval("4k3/8/8/8/8/8/1R6/4K3 w - - 0 1"); let black = eval("4k3/1r6/8/8/8/8/8/4K3 b - - 0 1"); assert_eq!(white, black); }
 #[test]
 fn mirrored_lone_queen_scores_equal_for_each_side() { let white = eval("4k3/8/8/8/8/8/1Q6/4K3 w - - 0 1"); let black = eval("4k3/1q6/8/8/8/8/8/4K3 b - - 0 1"); assert_eq!(white, black); }
+
+fn bishop_and_knight_outvalue_a_pawn_in_symmetry_eval() { let pawn = eval("4k3/8/8/8/8/8/4P3/4K3 w - - 0 1"); let bishop = eval("4k3/8/8/8/8/8/8/3BK3 w - - 0 1"); let knight = eval("4k3/8/8/8/8/8/8/3NK3 w - - 0 1"); assert!(bishop > pawn); assert!(knight > pawn); }
+
+#[test]
+fn rook_outvalues_bishop_and_knight_in_symmetry_eval() { let rook = eval("4k3/8/8/8/8/8/8/3RK3 w - - 0 1"); let bishop = eval("4k3/8/8/8/8/8/8/3BK3 w - - 0 1"); let knight = eval("4k3/8/8/8/8/8/8/3NK3 w - - 0 1"); assert!(rook > bishop); assert!(rook > knight); }
