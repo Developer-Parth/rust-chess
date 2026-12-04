@@ -99,3 +99,7 @@ fn rook_and_king_stalemate_is_not_mate() { assert!(!mate("k7/1R6/K7/8/8/8/8/8 b 
 
 #[test]
 fn supported_queen_mate_on_g7_is_checkmate() { assert!(mate("7k/6Q1/5K2/8/8/8/8/8 b - - 0 1")); }
+#[test]
+fn anastasias_mate_is_checkmate() { assert!(mate("7k/4N1p1/8/7R/8/8/8/6K1 b - - 0 1")); }
+#[test]
+fn capturable_pawn_check_is_not_mate() { assert!(!mate("4k3/8/8/3p4/4K3/8/8/8 w - - 0 1")); }
