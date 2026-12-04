@@ -82,3 +82,19 @@ fn extra_pawn_beats_bare_kings_for_side_to_move() { let pawn = eval("4k3/8/8/8/8
 
 #[test]
 fn mirrored_lone_pawn_scores_equal_for_each_side() { let white = eval("4k3/8/8/8/8/8/4P3/4K3 w - - 0 1"); let black = eval("4k3/4p3/8/8/8/8/8/4K3 b - - 0 1"); assert_eq!(white, black); }
+
+
+#[test]
+fn mirrored_lone_knight_scores_equal_for_each_side() { let white = eval("4k3/8/8/8/8/8/4N3/4K3 w - - 0 1"); let black = eval("4k3/4n3/8/8/8/8/8/4K3 b - - 0 1"); assert_eq!(white, black); }
+
+#[test]
+fn mirrored_lone_bishop_scores_equal_for_each_side() { let white = eval("4k3/8/8/8/8/8/3B4/4K3 w - - 0 1"); let black = eval("4k3/3b4/8/8/8/8/8/4K3 b - - 0 1"); assert_eq!(white, black); }
+
+#[test]
+fn queen_outvalues_bishop_and_knight_in_symmetry_eval() { let queen = eval("4k3/8/8/8/8/8/8/Q3K3 w - - 0 1"); let bishop = eval("4k3/8/8/8/8/8/8/B3K3 w - - 0 1"); let knight = eval("4k3/8/8/8/8/8/8/N3K3 w - - 0 1"); assert!(queen > bishop); assert!(queen > knight); }
+
+#[test]
+fn two_rooks_outvalue_one_rook_in_symmetry_eval() { let two = eval("4k3/8/8/8/8/8/8/R3K2R w - - 0 1"); let one = eval("4k3/8/8/8/8/8/8/R3K3 w - - 0 1"); assert!(two > one); }
+
+#[test]
+fn knight_and_bishop_are_both_positive_in_symmetry_eval() { let bare = eval("4k3/8/8/8/8/8/8/4K3 w - - 0 1"); let knight = eval("4k3/8/8/8/8/8/8/N3K3 w - - 0 1"); let bishop = eval("4k3/8/8/8/8/8/8/B3K3 w - - 0 1"); assert!(knight > bare); assert!(bishop > bare); }
