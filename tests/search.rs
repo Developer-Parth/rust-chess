@@ -146,3 +146,5 @@ fn white_rook_captures_hanging_queen() { let mut b = Board::from_fen("6k1/8/8/8/
 
 #[test]
 fn scholars_mate_is_found_in_one() { let mut b = Board::from_fen("r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 0 1").unwrap(); let r = b.search(3); assert_eq!(r.best.unwrap().to_uci(), "h5f7"); }
+
+#[test] fn declines_pawn_grab_that_loses_the_queen() { let mut b = Board::from_fen("4k3/8/4p3/3p4/8/8/8/3QK3 w - - 0 1").unwrap(); let r = b.search(1); assert_ne!(r.best.unwrap().to_uci(), "d1d5"); }
