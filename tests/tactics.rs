@@ -123,3 +123,14 @@ let mut b = board("8/8/8/8/8/8/8/K6k w - - 0 1");
 assert!(!b.in_check());
 assert_eq!(b.legal_moves().len(), 3);
 }
+
+
+
+#[test]
+fn pawn_between_rook_and_king_blocks_check() { let mut b = board("4r3/8/8/8/8/8/4P3/4K3 w - - 0 1"); assert!(!b.in_check()); }
+
+#[test]
+fn knight_gives_check_to_nearby_king() { let mut b = board("4k3/8/8/8/8/5n2/8/4K3 w - - 0 1"); assert!(b.in_check()); }
+
+#[test]
+fn search_wins_hanging_knight() { let mut b = board("4k3/8/8/8/8/n7/8/R3K3 w - - 0 1"); let r = b.search(2); assert_eq!(r.best.unwrap().to_uci(), "a1a3"); }
