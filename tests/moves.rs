@@ -137,3 +137,12 @@ fn queenside_castling_blocked_by_piece_on_b_file() { let blocked = "4k3/8/8/8/8/
 fn king_cannot_capture_defended_checker() { assert!(!has("4k1b1/8/8/3p4/4K3/8/8/8 w - - 0 1", "e4d5")); }
 #[test]
 fn en_passant_into_pin_is_not_generated() { assert!(!has("4k3/8/8/r4pPK/8/8/8/8 w - f6 0 1", "g5f6")); }
+
+#[test]
+fn knight_moves_generated_from_corner() { let f = "4k3/8/8/8/8/8/8/N3K3 w - - 0 1"; assert!(has(f, "a1b3")); assert!(has(f, "a1c2")); assert!(!has(f, "a1a2")); }
+
+#[test]
+fn bishop_blocked_by_own_pawn() { let f = "4k3/8/8/8/8/2P5/1B6/4K3 w - - 0 1"; assert!(has(f, "b2a3")); assert!(!has(f, "b2c3")); }
+
+#[test]
+fn pawn_blocked_by_piece_ahead_cannot_advance() { let f = "4k3/8/8/4p3/4P3/8/8/4K3 w - - 0 1"; assert!(!has(f, "e4e5")); assert!(!has(f, "e4d5")); }
