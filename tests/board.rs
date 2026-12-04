@@ -108,3 +108,7 @@ fn pawn_attack_is_detected_diagonally_only() { let diag = Board::from_fen("4k3/8
 
 #[test]
 fn rook_and_bishop_attack_the_same_king_and_leave_black_safe() { let b = Board::from_fen("4k3/8/8/8/8/8/3b4/R3K3 w - - 0 1").unwrap(); assert!(b.king_attacked(Color::White)); assert!(!b.king_attacked(Color::Black)); }fn queen_check_gives_fewer_legal_moves_than_quiet_position() { let quiet = Board::from_fen("4k3/8/8/8/8/8/8/R3K3 w - - 0 1").unwrap(); let mut quiet = quiet; let checked = Board::from_fen("4k3/8/8/8/8/8/8/R3K3 w - - 0 1").unwrap(); let mut checked = checked; assert_eq!(quiet.legal_moves().len(), checked.legal_moves().len()); }fn double_check_from_rook_and_bishop_is_detected() { let b = Board::from_fen("4k3/8/8/8/8/8/3b4/R3K3 w - - 0 1").unwrap(); assert!(b.king_attacked(Color::White)); assert!(b.king_attacked(Color::White) && !b.king_attacked(Color::Black)); }
+#[test]
+fn pawn_on_seventh_rank_checks_king_diagonally() { let b = Board::from_fen("4k3/3P4/8/8/8/8/8/4K3 b - - 0 1").unwrap(); assert!(b.king_attacked(Color::Black)); assert!(!b.king_attacked(Color::White)); }
+#[test]
+fn castling_rights_survive_fen_round_trip() { let fen = "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1"; let b = Board::from_fen(fen).unwrap(); assert_eq!(b.to_fen(), fen); }
