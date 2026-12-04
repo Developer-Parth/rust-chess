@@ -25,3 +25,17 @@ let white = Board::from_fen("4k3/8/8/8/8/8/PP6/R3K3 w - - 0 1").unwrap();
 let black = Board::from_fen("r3k3/pp6/8/8/8/8/8/4K3 w - - 0 1").unwrap();
 assert_eq!(white.evaluate(), -black.evaluate());
 }
+
+#[test]
+fn extra_rook_beats_extra_knight() {
+    let rook = Board::from_fen("4k3/8/8/8/8/8/8/R3K3 w - - 0 1").unwrap();
+    let knight = Board::from_fen("4k3/8/8/8/8/8/8/N3K3 w - - 0 1").unwrap();
+    assert!(rook.evaluate() > knight.evaluate());
+}
+
+#[test]
+fn extra_bishop_beats_extra_pawn() {
+    let bishop = Board::from_fen("4k3/8/8/8/8/8/8/B3K3 w - - 0 1").unwrap();
+    let pawn = Board::from_fen("4k3/8/8/8/8/8/8/P3K3 w - - 0 1").unwrap();
+    assert!(bishop.evaluate() > pawn.evaluate());
+}
