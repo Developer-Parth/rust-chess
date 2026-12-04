@@ -51,3 +51,18 @@ assert_eq!(count(fen, 1), 18);
 assert_eq!(count(fen, 2), 92);
 assert_eq!(count(fen, 3), 1670);
 }
+
+#[test]
+fn rook_endgame_pins_position() {
+let fen = "8/2p5/3p4/KP5r/1R3p1k/8/4P1P1/8 w - - 0 1";
+assert_eq!(count(fen, 1), 14);
+assert_eq!(count(fen, 2), 191);
+assert_eq!(count(fen, 3), 2812);
+}
+
+#[test]
+fn mirrored_development_position() {
+let fen = "r4rk1/1pp1qppp/p1np1n2/2b1p1B1/2B1P1b1/P1NP1N2/1PP1QPPP/R4RK1 w - - 0 10";
+assert_eq!(count(fen, 1), 46);
+assert_eq!(count(fen, 2), 2079);
+}
