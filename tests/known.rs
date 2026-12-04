@@ -42,3 +42,9 @@ fn endgame_and_promotion_depth_four() {
 assert_eq!(count(ENDGAME, 4), 43238);
 assert_eq!(count(PROMOS, 4), 422333);
 }
+
+#[test]
+fn position_five_matches_reference_counts() { let f = "rnbq1k1r/pp1Pbppp/2p5/8/2B5/8/PPP1NnPP/RNBQK2R w KQ - 1 8"; assert_eq!(count(f, 1), 44); assert_eq!(count(f, 2), 1486); assert_eq!(count(f, 3), 62379); }
+
+#[test]
+fn position_six_matches_reference_counts() { let f = "r4rk1/1pp1qppp/p1np1n2/2b1p1B1/2B1P1b1/P1NP1N2/1PP1QPPP/R4RK1 w - - 0 10"; assert_eq!(count(f, 1), 46); assert_eq!(count(f, 2), 2079); assert_eq!(count(f, 3), 89890); }
