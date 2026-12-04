@@ -1,0 +1,38 @@
+use rust_chess::board::Board;
+
+#[test]
+fn startpos_fen_round_trips() {
+let b = Board::startpos();
+let again = Board::from_fen(&b.to_fen()).unwrap();
+assert_eq!(b.to_fen(), again.to_fen());
+}
+
+#[test]
+fn startpos_fen_text() {
+assert_eq!(Board::startpos().to_fen(), "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1");
+}
+
+#[test]
+fn custom_fens_round_trip() {
+let fens = ["r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1", "8/8/8/4k3/8/8/4P3/4K3 b - - 3 40", "4k3/8/8/8/8/8/8/4K2R w K - 0 1"];
+for f in fens {
+assert_eq!(Board::from_fen(f).unwrap().to_fen(), f);
+}
+}
+
+#[test]
+fn garbage_fen_is_rejected() {
+assert!(Board::from_fen("not a fen").is_err());
+assert!(Board::from_fen("").is_err());
+}
+
+#[test]
+fn startpos_has_twenty_moves() {
+let mut b = Board::startpos();
+assert_eq!(b.legal_moves().len(), 20);
+}
+
+#[test]
+fn startpos_is_not_check() {
+assert!(!Board::startpos().in_check());
+}
