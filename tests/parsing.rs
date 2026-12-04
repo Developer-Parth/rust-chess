@@ -117,3 +117,16 @@ assert!(b.parse_move("").is_none());
 assert!(b.parse_move("e2").is_none());
 assert!(b.parse_move("zz99").is_none());
 }
+
+
+#[test]
+fn parse_rejects_move_of_opponent_piece() { let mut b = Board::startpos(); assert!(b.parse_move("e7e5").is_none()); assert!(b.parse_move("e2e4").is_some()); }
+
+#[test]
+fn parse_rejects_move_of_pinned_bishop() { let mut b = board("4r1k1/8/8/8/8/8/4B3/4K3 w - - 0 1"); assert!(b.parse_move("e2d3").is_none()); assert!(b.parse_move("e1d1").is_some()); }
+
+#[test]
+fn parse_requires_promotion_suffix() { let mut b = board("8/P7/8/8/8/8/8/k6K w - - 0 1"); assert!(b.parse_move("a7a8").is_none()); assert!(b.parse_move("a7a8q").is_some()); }
+
+#[test]
+fn parse_knight_move_and_apply_updates_fen() { let mut b = Board::startpos(); let m = b.parse_move("g1f3").unwrap(); b.make_move(m); assert_eq!(b.to_fen(), "rnbqkbnr/pppppppp/8/8/8/5N2/PPPPPPPP/RNBQKB1R b KQkq - 1 1"); }
