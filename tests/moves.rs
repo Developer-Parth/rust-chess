@@ -158,3 +158,9 @@ fn rook_slides_stop_before_own_king() { let f = "4k3/8/8/8/8/8/8/R3K3 w - - 0 1"
 
 #[test]
 fn queen_captures_blocker_but_cannot_slide_past() { let f = "4k3/8/8/8/8/8/1p6/Q3K3 w - - 0 1"; assert!(has(f, "a1b2")); assert!(has(f, "a1a8")); assert!(!has(f, "a1c3")); }
+
+#[test]
+fn king_cannot_step_along_rook_attacked_rank() { let f = "4k3/8/8/8/8/8/r7/4K3 w - - 0 1"; assert!(!has(f, "e1e2")); assert!(!has(f, "e1d2")); assert!(has(f, "e1d1")); assert!(has(f, "e1f1")); }
+
+#[test]
+fn king_captures_undefended_adjacent_rook() { let f = "4k3/8/8/8/8/8/4r3/4K3 w - - 0 1"; assert!(has(f, "e1e2")); assert!(has(f, "e1d1")); }
