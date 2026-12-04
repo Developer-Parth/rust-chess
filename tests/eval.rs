@@ -77,3 +77,19 @@ fn mirrored_material_scores_equal() { let w = Board::from_fen("4k3/8/8/8/8/8/8/3
 
 #[test]
 fn down_a_queen_is_negative_for_mover() { let b = Board::from_fen("3qk3/8/8/8/8/8/8/4K3 w - - 0 1").unwrap(); assert!(b.evaluate() < 0); }
+
+
+#[test]
+fn side_to_move_flips_sign_of_same_material_score() {
+let white_turn = Board::from_fen("4k3/8/8/8/8/8/8/R3K3 w - - 0 1").unwrap();
+let black_turn = Board::from_fen("4k3/8/8/8/8/8/8/R3K3 b - - 0 1").unwrap();
+assert!(white_turn.evaluate() > 0);
+assert!(black_turn.evaluate() < 0);
+}
+
+#[test]
+fn adding_a_bishop_raises_the_score() {
+let rook = Board::from_fen("4k3/8/8/8/8/8/8/R3K3 w - - 0 1").unwrap();
+let both = Board::from_fen("4k3/8/8/8/8/8/8/R1B1K3 w - - 0 1").unwrap();
+assert!(both.evaluate() > rook.evaluate());
+}
