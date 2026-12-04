@@ -66,3 +66,21 @@ for p in ["b7a8q", "b7a8r", "b7a8b", "b7a8n"] {
 assert!(ucis.iter().any(|u| u == p));
 }
 }
+
+#[test]
+fn queenside_castling_moves_the_rook() {
+let after = play("r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1", "e1c1");
+assert_eq!(after, "r3k2r/8/8/8/8/8/8/2KR3R b kq - 1 1");
+}
+
+#[test]
+fn king_move_loses_castling_rights() {
+let after = play("r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1", "e1e2");
+assert_eq!(after, "r3k2r/8/8/8/8/8/4K3/R6R b kq - 1 1");
+}
+
+#[test]
+fn double_pawn_push_sets_en_passant_square() {
+let after = play("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1", "e2e4");
+assert_eq!(after, "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1");
+}
