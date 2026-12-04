@@ -87,3 +87,24 @@ fn pawn_double_push_is_generated() {
 let f = "4k3/8/8/8/8/8/4P3/4K3 w - - 0 1";
 assert!(has(f, "e2e4"));
 }
+
+
+#[test]
+fn queenside_castling_is_generated() {
+let f = "4k3/8/8/8/8/8/8/R3K3 w Q - 0 1";
+assert!(has(f, "e1c1"));
+}
+
+#[test]
+fn castling_without_rights_is_not_generated() {
+let f = "4k3/8/8/8/8/8/8/R3K2R w - - 0 1";
+assert!(!has(f, "e1g1"));
+assert!(!has(f, "e1c1"));
+}
+
+#[test]
+fn pinned_rook_cannot_leave_file() {
+let f = "4r1k1/8/8/8/8/8/4R3/4K3 w - - 0 1";
+assert!(has(f, "e2e5"));
+assert!(!has(f, "e2a2"));
+}
