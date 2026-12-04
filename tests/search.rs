@@ -20,3 +20,33 @@ fn stalemate_scores_zero() {
     let r = b.search(2);
     assert!(r.best.is_none());
 }
+
+#[test]
+fn search_restores_the_board() {
+let mut b = Board::startpos();
+let before = b.to_fen();
+b.search(3);
+assert_eq!(b.to_fen(), before);
+}
+
+#[test]
+fn best_move_is_legal() {
+let mut b = Board::startpos();
+let r = b.search(3);
+let best = r.best.unwrap().to_uci();
+assert!(b.legal_moves().iter().any(|m| m.to_uci() == best));
+}
+
+#[test]
+fn deeper_search_visits_more_nodes() {
+let mut b = Board::startpos();
+let shallow = b.search(2).nodes;
+let deep = b.search(3).nodes;
+assert!(deep > shallow);
+}
+
+#[test]
+fn checkmated_side_has_no_best_move() {
+let mut b = Board::from_fen("R5k1/5ppp/8/8/8/8/8/6K1 b - - 0 1").unwrap();
+assert!(b.search(2).best.is_none());
+}
