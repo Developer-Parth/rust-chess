@@ -80,3 +80,20 @@ let u = b.choose_move(level).unwrap().to_uci();
 assert!(b.legal_moves().iter().any(|m| m.to_uci() == u));
 }
 }
+
+#[test]
+fn no_level_moves_when_stalemated() {
+for level in [Level::Easy, Level::Medium, Level::Hard] {
+let mut b = Board::from_fen("7k/5Q2/6K1/8/8/8/8/8 b - - 0 1").unwrap();
+assert!(b.choose_move(level).is_none());
+}
+}
+
+#[test]
+fn chosen_move_is_legal_in_kiwipete() {
+for level in [Level::Easy, Level::Medium, Level::Hard] {
+let mut b = Board::from_fen("r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1").unwrap();
+let u = b.choose_move(level).unwrap().to_uci();
+assert!(b.legal_moves().iter().any(|m| m.to_uci() == u));
+}
+}
