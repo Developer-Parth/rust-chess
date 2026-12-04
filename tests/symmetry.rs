@@ -1,0 +1,35 @@
+use rust_chess::board::Board;
+
+fn eval(fen: &str) -> i32 {
+Board::from_fen(fen).unwrap().evaluate()
+}
+
+#[test]
+fn startpos_is_balanced() {
+assert_eq!(eval("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"), 0);
+}
+
+#[test]
+fn extra_queen_is_positive_for_its_owner() {
+assert!(eval("4k3/8/8/8/8/8/8/3QK3 w - - 0 1") > 500);
+}
+
+#[test]
+fn mirrored_positions_score_the_same() {
+let white = eval("4k3/8/8/8/8/8/8/3QK3 w - - 0 1");
+let black = eval("3qk3/8/8/8/8/8/8/4K3 b - - 0 1");
+assert_eq!(white, black);
+}
+
+#[test]
+fn more_material_scores_higher() {
+let rook = eval("4k3/8/8/8/8/8/8/R3K3 w - - 0 1");
+let queen = eval("4k3/8/8/8/8/8/8/Q3K3 w - - 0 1");
+let none = eval("4k3/8/8/8/8/8/8/4K3 w - - 0 1");
+assert!(queen > rook && rook > none);
+}
+
+#[test]
+fn bare_kings_are_equal() {
+assert_eq!(eval("4k3/8/8/8/8/8/8/4K3 w - - 0 1"), 0);
+}
