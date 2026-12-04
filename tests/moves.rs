@@ -164,3 +164,9 @@ fn king_cannot_step_along_rook_attacked_rank() { let f = "4k3/8/8/8/8/8/r7/4K3 w
 
 #[test]
 fn king_captures_undefended_adjacent_rook() { let f = "4k3/8/8/8/8/8/4r3/4K3 w - - 0 1"; assert!(has(f, "e1e2")); assert!(has(f, "e1d1")); }
+
+#[test]
+fn pinned_rook_moves_only_along_the_pin() { let f = "4r1k1/8/8/8/8/8/4R3/4K3 w - - 0 1"; assert!(has(f, "e2e5")); assert!(has(f, "e2e8")); assert!(!has(f, "e2a2")); }
+
+#[test]
+fn pawn_promotes_by_capture_and_by_push() { let f = "1r2k3/P7/8/8/8/8/8/4K3 w - - 0 1"; assert!(has(f, "a7b8q")); assert!(has(f, "a7a8q")); assert!(has(f, "a7a8n")); }
