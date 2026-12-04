@@ -101,3 +101,30 @@ fn black_pawn_attacks_diagonally_downward() {
     assert!(b.is_attacked(20, Color::Black));
     assert!(!b.is_attacked(19, Color::Black));
 }
+
+#[test]
+fn queen_attacks_file_and_both_diagonals() {
+let b = board("4k3/8/8/8/8/8/8/3QK3 w - - 0 1");
+assert!(b.is_attacked(59, Color::White));
+assert!(b.is_attacked(24, Color::White));
+assert!(b.is_attacked(30, Color::White));
+assert!(!b.is_attacked(20, Color::White));
+assert!(!b.is_attacked(9, Color::White));
+}
+
+#[test]
+fn king_covers_only_adjacent_squares() {
+let b = board("4k3/8/8/8/8/8/8/4K3 w - - 0 1");
+assert!(b.is_attacked(12, Color::White));
+assert!(b.is_attacked(3, Color::White));
+assert!(b.is_attacked(13, Color::White));
+assert!(!b.is_attacked(20, Color::White));
+}
+
+#[test]
+fn white_pawn_on_d2_covers_c3_and_e3() {
+let b = board("4k3/8/8/8/8/8/3P4/4K3 w - - 0 1");
+assert!(b.is_attacked(18, Color::White));
+assert!(b.is_attacked(20, Color::White));
+assert!(!b.is_attacked(19, Color::White));
+}
