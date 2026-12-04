@@ -65,3 +65,18 @@ assert!(b.in_check());
 assert!(!b.legal_moves().is_empty());
 assert!(!mate("4r1k1/8/8/8/8/8/3P1P2/R2QK3 w - - 0 1"));
 }
+
+#[test]
+fn two_rook_ladder_is_checkmate() { assert!(mate("R5k1/1R6/8/8/8/8/8/6K1 b - - 0 1")); }
+
+#[test]
+fn white_back_rank_is_checkmate_when_pawns_block() { assert!(mate("6k1/8/8/8/8/8/5PPP/r5K1 w - - 0 1")); }
+
+#[test]
+fn undefended_checker_can_be_captured_so_no_mate() { assert!(!mate("4k3/8/8/8/8/8/4r3/4K3 w - - 0 1")); }
+
+#[test]
+fn quiet_position_is_not_mate() { assert!(!mate("4k3/8/8/8/8/8/8/4K3 w - - 0 1")); }
+
+#[test]
+fn startpos_is_not_mate() { assert!(!mate("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1")); }
