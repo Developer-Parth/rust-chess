@@ -109,3 +109,12 @@ fn white_castling_both_sides_restores() { restores("r3k2r/8/8/8/8/8/8/R3K2R w KQ
 
 #[test]
 fn quiet_pawn_promotion_restores() { restores("4k3/P7/8/8/8/8/8/4K3 w - - 0 1"); }
+
+#[test]
+fn italian_game_middlegame_restores() { restores("r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 4 4"); }
+
+#[test]
+fn knight_ending_position_restores() { restores("4k3/8/8/3n4/8/2N5/8/4K3 w - - 0 1"); }
+
+#[test]
+fn queens_on_open_board_restore() { restores("4k3/8/8/8/2q5/8/3Q4/4K3 w - - 0 1"); }
