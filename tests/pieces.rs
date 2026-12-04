@@ -85,3 +85,7 @@ fn king_with_both_castling_rights_has_seven_moves() { assert_eq!(from_square("4k
 
 #[test]
 fn black_pawn_on_seventh_has_single_and_double_push() { assert_eq!(from_square("4k3/p7/8/8/8/8/8/4K3 b - - 0 1", "a7"), 2); assert_eq!(from_square("4k3/p7/8/8/8/8/8/4K3 b - - 0 1", "a6"), 0); }
+#[test]
+fn pawn_on_seventh_rank_has_four_promotion_moves() { assert_eq!(from_square("4k3/1P6/8/8/8/8/8/4K3 w - - 0 1", "b7"), 4); }
+#[test]
+fn en_passant_capture_adds_a_pawn_move() { assert_eq!(from_square("4k3/8/8/2pP4/8/8/8/4K3 w - c6 0 1", "d5"), 2); }
