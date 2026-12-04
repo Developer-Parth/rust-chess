@@ -152,3 +152,9 @@ fn black_both_castles_are_generated() { let f = "r3k2r/8/8/8/8/8/8/4K3 b kq - 0 
 
 #[test]
 fn black_kingside_only_rights_exclude_queenside() { let f = "4k2r/8/8/8/8/8/8/4K3 b k - 0 1"; assert!(has(f, "e8g8")); assert!(!has(f, "e8c8")); }
+
+#[test]
+fn rook_slides_stop_before_own_king() { let f = "4k3/8/8/8/8/8/8/R3K3 w - - 0 1"; assert!(has(f, "a1d1")); assert!(has(f, "a1a8")); assert!(!has(f, "a1e1")); }
+
+#[test]
+fn queen_captures_blocker_but_cannot_slide_past() { let f = "4k3/8/8/8/8/8/1p6/Q3K3 w - - 0 1"; assert!(has(f, "a1b2")); assert!(has(f, "a1a8")); assert!(!has(f, "a1c3")); }
