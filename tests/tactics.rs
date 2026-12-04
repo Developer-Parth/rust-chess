@@ -134,3 +134,9 @@ fn knight_gives_check_to_nearby_king() { let mut b = board("4k3/8/8/8/8/5n2/8/4K
 
 #[test]
 fn search_wins_hanging_knight() { let mut b = board("4k3/8/8/8/8/n7/8/R3K3 w - - 0 1"); let r = b.search(2); assert_eq!(r.best.unwrap().to_uci(), "a1a3"); }
+
+#[test]
+fn search_wins_hanging_rook() { let mut b = board("r3k3/8/8/8/8/8/8/R3K3 w - - 0 1"); let r = b.search(2); assert_eq!(r.best.unwrap().to_uci(), "a1a8"); }
+
+#[test]
+fn black_search_wins_hanging_rook() { let mut b = board("r3k3/8/8/8/8/8/8/R3K3 b - - 0 1"); let r = b.search(2); assert_eq!(r.best.unwrap().to_uci(), "a8a1"); }
