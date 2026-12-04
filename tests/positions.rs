@@ -90,3 +90,9 @@ fn position_four_counts_through_depth_three_in_positions() { let fen = "r3k2r/Pp
 
 #[test]
 fn kiwipete_counts_to_depth_three_in_positions() { let fen = "r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1"; assert_eq!(count(fen, 3), 97862); }
+
+#[test]
+fn both_sides_castling_counts_through_depth_three_in_positions() { let fen = "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1"; assert_eq!(count(fen, 1), 26); assert_eq!(count(fen, 2), 568); assert_eq!(count(fen, 3), 13744); }
+
+#[test]
+fn underpromotion_race_counts_through_depth_three_in_positions() { let fen = "n1n5/PPPk4/8/8/8/8/4Kppp/5N1N b - - 0 1"; assert_eq!(count(fen, 1), 24); assert_eq!(count(fen, 2), 496); assert_eq!(count(fen, 3), 9483); }
