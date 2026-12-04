@@ -269,19 +269,19 @@ fn draw_menu() -> Option<Level> {
 async fn main() {
     let navy = Color::from_rgba(12, 24, 56, 255);
     let mut game: Option<Game> = None;
-let mut human_side = Side::White;
+let mut human_side = Side::White; let mut two_player = false;
     loop {
         clear_background(navy);
         match game.as_mut() {
             None => {
-if is_key_pressed(KeyCode::S) { human_side = if human_side == Side::White { Side::Black } else { Side::White }; }
-draw_text(if human_side == Side::White { "Play as White (S to switch)" } else { "Play as Black (S to switch)" }, 250.0, 190.0, 28.0, WHITE);
+if is_key_pressed(KeyCode::S) { human_side = if human_side == Side::White { Side::Black } else { Side::White }; } if is_key_pressed(KeyCode::T) { two_player = !two_player; }
+draw_text(if human_side == Side::White { "Play as White (S to switch)" } else { "Play as Black (S to switch)" }, 250.0, 190.0, 28.0, WHITE); draw_text(if two_player { "Two players (T to switch)" } else { "Vs computer (T to switch)" }, 250.0, 150.0, 28.0, WHITE);
                 if let Some(level) = draw_menu() {
                     game = Some(Game::new(level, human_side));
                 }
             }
             Some(g) => {
-                draw_board(g);
+                if two_player { g.human = g.board.side; } draw_board(g);
                 rust_chess::hints::draw_hints(&mut g.board, g.selected, ORIGIN_X, ORIGIN_Y, CELL, g.human == Side::Black);
                 rust_chess::status::draw_status(g.board.side == g.human, g.result.is_some());
                 if let Some(text) = &g.result {
@@ -304,7 +304,7 @@ draw_text(if human_side == Side::White { "Play as White (S to switch)" } else { 
                 if is_key_pressed(KeyCode::Escape) {
                     game = None;
                 } else {
-                    g.engine_turn();
+                    if !two_player { g.engine_turn(); }
                 }
             }
         }
