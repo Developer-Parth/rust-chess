@@ -48,3 +48,21 @@ fn position_five_matches_reference_counts() { let f = "rnbq1k1r/pp1Pbppp/2p5/8/2
 
 #[test]
 fn position_six_matches_reference_counts() { let f = "r4rk1/1pp1qppp/p1np1n2/2b1p1B1/2B1P1b1/P1NP1N2/1PP1QPPP/R4RK1 w - - 0 10"; assert_eq!(count(f, 1), 46); assert_eq!(count(f, 2), 2079); assert_eq!(count(f, 3), 89890); }
+
+
+#[test]
+fn color_flipped_endgame_matches_reference_depths() {
+let f = "8/4p1p1/8/1r3P1K/kp5R/3P4/2P5/8 b - - 0 1";
+assert_eq!(count(f, 1), 14);
+assert_eq!(count(f, 2), 191);
+assert_eq!(count(f, 3), 2812);
+assert_eq!(count(f, 4), 43238);
+}
+
+#[test]
+fn color_flipped_kiwipete_matches_reference_depths() {
+let f = "r3k2r/pppbbppp/2n2q1P/1P2p3/3pn3/BN2PNP1/P1PPQPB1/R3K2R b KQkq - 0 1";
+assert_eq!(count(f, 1), 48);
+assert_eq!(count(f, 2), 2039);
+assert_eq!(count(f, 3), 97862);
+}
