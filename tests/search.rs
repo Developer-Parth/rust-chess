@@ -89,3 +89,20 @@ fn captures_hanging_queen() {
     let r = b.search(3);
     assert_eq!(r.best.unwrap().to_uci(), "e2e5");
 }
+
+#[test]
+fn finds_back_rank_mate_in_one() {
+let mut b = Board::from_fen("6k1/5ppp/8/8/8/8/8/R3K3 w - - 0 1").unwrap();
+
+let r = b.search(2);
+assert_eq!(r.best.unwrap().to_uci(), "a1a8");
+}
+
+#[test]
+fn search_leaves_board_unchanged_and_counts_nodes() {
+let mut b = Board::startpos();
+let before = b.to_fen();
+let r = b.search(3);
+assert!(r.nodes > 0);
+assert_eq!(b.to_fen(), before);
+}
