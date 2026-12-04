@@ -1,0 +1,38 @@
+use rust_chess::board::Board;
+
+fn count(fen: &str, depth: u32) -> u64 {
+Board::from_fen(fen).unwrap().perft(depth)
+}
+
+const KIWIPETE: &str = "r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1";
+const ENDGAME: &str = "8/2p5/3p4/KP5r/1R3p1k/8/4P1P1/8 w - - 0 1";
+const PROMOS: &str = "r3k2r/Pppp1ppp/1b3nbN/nP6/BBP1P3/q4N2/Pp1P2PP/R2Q1RK1 w kq - 0 1";
+
+#[test]
+fn kiwipete_depth_one() {
+assert_eq!(count(KIWIPETE, 1), 48);
+}
+
+#[test]
+fn kiwipete_depth_two() {
+assert_eq!(count(KIWIPETE, 2), 2039);
+}
+
+#[test]
+fn kiwipete_depth_three() {
+assert_eq!(count(KIWIPETE, 3), 97862);
+}
+
+#[test]
+fn endgame_depths() {
+assert_eq!(count(ENDGAME, 1), 14);
+assert_eq!(count(ENDGAME, 2), 191);
+assert_eq!(count(ENDGAME, 3), 2812);
+}
+
+#[test]
+fn promotion_position_depths() {
+assert_eq!(count(PROMOS, 1), 6);
+assert_eq!(count(PROMOS, 2), 264);
+assert_eq!(count(PROMOS, 3), 9467);
+}
