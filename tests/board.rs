@@ -112,3 +112,12 @@ fn rook_and_bishop_attack_the_same_king_and_leave_black_safe() { let b = Board::
 fn pawn_on_seventh_rank_checks_king_diagonally() { let b = Board::from_fen("4k3/3P4/8/8/8/8/8/4K3 b - - 0 1").unwrap(); assert!(b.king_attacked(Color::Black)); assert!(!b.king_attacked(Color::White)); }
 #[test]
 fn castling_rights_survive_fen_round_trip() { let fen = "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1"; let b = Board::from_fen(fen).unwrap(); assert_eq!(b.to_fen(), fen); }
+
+#[test]
+fn black_pawn_attacks_diagonally_downward() { let b = Board::from_fen("4k3/8/8/8/3p4/8/8/4K3 w - - 0 1").unwrap(); let sq = |s: &str| rust_chess::types::parse_square(s).unwrap(); assert!(b.is_attacked(sq("c3"), Color::Black)); assert!(b.is_attacked(sq("e3"), Color::Black)); assert!(!b.is_attacked(sq("d3"), Color::Black)); assert!(!b.is_attacked(sq("c5"), Color::Black)); }
+
+#[test]
+fn knight_check_is_not_blocked_by_adjacent_pawns() { let b = Board::from_fen("4k3/8/8/8/8/3n4/3PPP2/4K3 w - - 0 1").unwrap(); assert!(b.in_check()); }
+
+#[test]
+fn rook_check_along_rank_is_blocked_by_knight() { let blocked = Board::from_fen("4k3/8/8/8/8/8/8/r2NK3 w - - 0 1").unwrap(); let open = Board::from_fen("4k3/8/8/8/8/8/8/r3K3 w - - 0 1").unwrap(); assert!(!blocked.in_check()); assert!(open.in_check()); }
