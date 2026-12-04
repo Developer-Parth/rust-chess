@@ -54,3 +54,24 @@ let shallow = b.search(1).nodes;
 let deep = b.search(3).nodes;
 assert!(deep > shallow);
 }
+
+#[test]
+fn back_rank_mate_move_is_found() {
+let mut b = board("6k1/5ppp/8/8/8/8/8/R5K1 w - - 0 1");
+let r = b.search(2);
+assert_eq!(r.best.unwrap().to_uci(), "a1a8");
+}
+
+#[test]
+fn hanging_queen_is_captured() {
+let mut b = board("4k3/8/8/3q4/8/8/8/3QK3 w - - 0 1");
+let r = b.search(2);
+assert_eq!(r.best.unwrap().to_uci(), "d1d5");
+}
+
+#[test]
+fn stalemate_position_is_not_check() {
+let mut b = board("7k/5Q2/6K1/8/8/8/8/8 b - - 0 1");
+assert!(b.legal_moves().is_empty());
+assert!(!b.in_check());
+}
