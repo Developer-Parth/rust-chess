@@ -694,10 +694,10 @@ async fn main() {
                 );
                 rust_chess::status::draw_status(g.board.side == g.human, g.result.is_some(), g.board.in_check());
                 if let Some(text) = &g.result {
-                    draw_rectangle(100.0, 556.0, 600.0, 96.0, Color::new(0.0, 0.0, 0.0, 0.75));
-                    draw_text(text, 120.0, 620.0, 36.0, WHITE);
-                    draw_text("Press Esc for menu", 420.0, 620.0, 28.0, WHITE);
-                    draw_text("N for a new game", 420.0, 590.0, 28.0, WHITE);
+                    draw_rectangle(100.0, 556.0, 600.0, 96.0, Color::from_rgba(38, 36, 33, 240));
+                    draw_text(text, 120.0, 590.0, 34.0, WHITE);
+                    draw_text("Press Esc for menu", 120.0, 632.0, 24.0, Color::from_rgba(186, 186, 186, 255));
+                    draw_text("N for a new game", 420.0, 632.0, 24.0, Color::from_rgba(186, 186, 186, 255));
                 }
                 if is_mouse_button_pressed(MouseButton::Left) {
                     let (mx, my) = mouse_position();
