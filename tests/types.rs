@@ -83,3 +83,13 @@ fn fen_char_rejects_unknown_letter() { assert!(Piece::from_fen_char(char::from(1
 
 #[test]
 fn fen_char_maps_every_white_letter_to_kind() { for (code, kind) in [(80u8, PieceKind::Pawn), (78u8, PieceKind::Knight), (66u8, PieceKind::Bishop), (82u8, PieceKind::Rook), (81u8, PieceKind::Queen), (75u8, PieceKind::King)] { let p = Piece::from_fen_char(char::from(code)).unwrap(); assert_eq!(p.kind, kind); assert_eq!(p.color, Color::White); } }
+
+
+#[test]
+fn fen_char_maps_every_black_letter_to_kind_and_color() { for (code, kind) in [(112u8, PieceKind::Pawn), (110u8, PieceKind::Knight), (98u8, PieceKind::Bishop), (114u8, PieceKind::Rook), (113u8, PieceKind::Queen), (107u8, PieceKind::King)] { let p = Piece::from_fen_char(char::from(code)).unwrap(); assert_eq!(p.kind, kind); assert_eq!(p.color, Color::Black); } }
+
+#[test]
+fn fen_char_rejects_digits_and_punctuation() { for code in [48u8, 49u8, 56u8, 47u8, 32u8, 45u8] { assert!(Piece::from_fen_char(char::from(code)).is_none()); } }
+
+#[test]
+fn parse_square_corner_squares_map_to_extremes() { assert_eq!(parse_square("a8"), Some(56)); assert_eq!(parse_square("h1"), Some(7)); assert_eq!(square_name(63), "h8"); assert_eq!(square_name(0), "a1"); }
