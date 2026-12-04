@@ -66,3 +66,9 @@ let fen = "r4rk1/1pp1qppp/p1np1n2/2b1p1B1/2B1P1b1/P1NP1N2/1PP1QPPP/R4RK1 w - - 0
 assert_eq!(count(fen, 1), 46);
 assert_eq!(count(fen, 2), 2079);
 }
+
+#[test]
+fn promotion_heavy_white_position_counts_to_depth_three() { let fen = "r3k2r/Pppp1ppp/1b3nbN/nP6/BBP1P3/q4N2/Pp1P2PP/R2Q1RK1 w kq - 0 1"; assert_eq!(count(fen, 1), 6); assert_eq!(count(fen, 2), 264); assert_eq!(count(fen, 3), 9467); }
+
+#[test]
+fn promotion_heavy_black_mirror_matches_white_counts() { let fen = "r2q1rk1/pP1p2pp/Q4n2/bbp1p3/Np6/1B3NBn/pPPP1PPP/R3K2R b KQ - 0 1"; assert_eq!(count(fen, 1), 6); assert_eq!(count(fen, 2), 264); assert_eq!(count(fen, 3), 9467); }
