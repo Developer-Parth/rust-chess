@@ -52,3 +52,24 @@ let white = eval("4k3/8/8/8/8/8/8/R3K3 w - - 0 1");
 let black = eval("r3k3/8/8/8/8/8/8/4K3 b - - 0 1");
 assert_eq!(white, black);
 }
+
+#[test]
+fn mirrored_queen_positions_score_the_same() {
+let white = eval("4k3/8/8/8/8/8/8/3QK3 w - - 0 1");
+let black = eval("3qk3/8/8/8/8/8/8/4K3 b - - 0 1");
+assert_eq!(white, black);
+}
+
+#[test]
+fn mirrored_pawn_positions_score_the_same() {
+let white = eval("4k3/8/8/8/8/8/4P3/4K3 w - - 0 1");
+let black = eval("4k3/4p3/8/8/8/8/8/4K3 b - - 0 1");
+assert_eq!(white, black);
+}
+
+#[test]
+fn rook_is_worth_more_than_knight() {
+let rook = eval("4k3/8/8/8/8/8/8/R3K3 w - - 0 1");
+let knight = eval("4k3/8/8/8/8/8/8/1N2K3 w - - 0 1");
+assert!(rook > knight);
+}
