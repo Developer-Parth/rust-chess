@@ -133,3 +133,7 @@ fn black_promotion_generates_all_four_pieces() { let f = "4k3/8/8/8/8/8/p7/4K3 b
 
 #[test]
 fn queenside_castling_blocked_by_piece_on_b_file() { let blocked = "4k3/8/8/8/8/8/8/RN2K3 w Q - 0 1"; let clear = "4k3/8/8/8/8/8/8/R3K3 w Q - 0 1"; assert!(!has(blocked, "e1c1")); assert!(has(clear, "e1c1")); }
+#[test]
+fn king_cannot_capture_defended_checker() { assert!(!has("4k1b1/8/8/3p4/4K3/8/8/8 w - - 0 1", "e4d5")); }
+#[test]
+fn en_passant_into_pin_is_not_generated() { assert!(!has("4k3/8/8/r4pPK/8/8/8/8 w - f6 0 1", "g5f6")); }
