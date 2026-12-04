@@ -133,3 +133,9 @@ fn black_en_passant_capture_removes_white_pawn() { let after = play("4k3/8/8/8/3
 
 #[test]
 fn capture_resets_halfmove_clock() { let after = play("4k3/8/8/3p4/4P3/8/8/4K3 w - - 5 10", "e4d5"); assert_eq!(after, "4k3/8/8/3P4/8/8/8/4K3 b - - 0 10"); }
+
+#[test]
+fn black_queenside_castling_moves_the_rook() { let after = play("r3k3/8/8/8/8/8/8/4K3 b q - 0 1", "e8c8"); assert_eq!(after, "2kr4/8/8/8/8/8/8/4K3 w - - 1 2"); }
+
+#[test]
+fn black_underpromotion_to_knight_places_knight() { let after = play("4k3/8/8/8/8/8/p7/4K3 b - - 0 1", "a2a1n"); assert_eq!(after, "4k3/8/8/8/8/8/8/n3K3 w - - 0 2"); }
