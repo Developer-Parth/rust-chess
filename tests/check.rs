@@ -119,3 +119,7 @@ fn pinned_knight_cannot_move_off_pin_line() { let mut b = Board::from_fen("k3r3/
 
 #[test]
 fn queen_gives_check_along_open_file() { let b = Board::from_fen("k3q3/8/8/8/8/8/8/4K3 w - - 0 1").unwrap(); assert!(b.in_check()); }
+#[test]
+fn queen_checks_along_open_rank() { let b = Board::from_fen("4k3/8/8/8/8/8/8/q3K3 w - - 0 1").unwrap(); assert!(b.in_check()); }
+#[test]
+fn blocked_queen_rank_gives_no_check() { let b = Board::from_fen("4k3/8/8/8/8/8/8/q1B1K3 w - - 0 1").unwrap(); assert!(!b.in_check()); }
