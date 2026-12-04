@@ -187,7 +187,7 @@ fn draw_board(game: &Game) {
             draw_rectangle(x, y, CELL, CELL, SELECT_TINT);
         }
         if rust_chess::status::is_last_move_square(game.last, sq) {
-            draw_rectangle(x, y, CELL, CELL, Color::new(0.95, 0.85, 0.2, 0.4));
+            draw_rectangle(x, y, CELL, CELL, Color::new(0.608, 0.78, 0.0, 0.41));
         }
         if let Some(p) = game.board.piece_at(sq) {
             let white = p.color == Side::White;
