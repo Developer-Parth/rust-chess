@@ -160,8 +160,8 @@ fn draw_board(game: &Game) {
             draw_text("Q   R   B   N", 240.0, 330.0, 40.0, SELECT_TINT);
         }
     }
-    let light = Color::from_rgba(160, 178, 212, 255);
-    let dark = Color::from_rgba(70, 100, 160, 255);
+    let light = Color::from_rgba(240, 217, 181, 255);
+    let dark = Color::from_rgba(181, 136, 99, 255);
     for sq in 0..64u8 {
         let f = (sq % 8) as f32;
         let r = (sq / 8) as f32;
@@ -189,7 +189,7 @@ fn draw_board(game: &Game) {
         if rust_chess::status::is_last_move_square(game.last, sq) {
             draw_rectangle(x, y, CELL, CELL, Color::new(0.608, 0.78, 0.0, 0.41));
         }
-        let label = if (sq % 8 + sq / 8) % 2 == 0 { Color::from_rgba(160, 178, 212, 255) } else { Color::from_rgba(70, 100, 160, 255) };
+        let label = if (sq % 8 + sq / 8) % 2 == 0 { Color::from_rgba(240, 217, 181, 255) } else { Color::from_rgba(181, 136, 99, 255) };
         if let Some(c) = rust_chess::status::rank_label(sq, game.human == Side::White) { draw_text(&c.to_string(), x + 4.0, y + 16.0, 20.0, label); }
         if let Some(c) = rust_chess::status::file_label(sq, game.human == Side::White) { draw_text(&c.to_string(), x + CELL - 14.0, y + CELL - 6.0, 20.0, label); }
         if let Some(p) = game.board.piece_at(sq) {

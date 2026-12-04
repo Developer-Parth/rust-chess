@@ -39,7 +39,6 @@ pub fn draw_piece(white: bool, kind: char, x: f32, y: f32, size: f32) {
             dest_size: Some(vec2(size, size)),
             ..Default::default()
         };
-        if !white { draw_circle(x + size / 2.0, y + size / 2.0, backdrop_radius(size), backdrop_tint()); }
         draw_texture_ex(tex, x, y, WHITE, params);
     });
 }
