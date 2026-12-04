@@ -127,3 +127,9 @@ fn quiet_king_move_increments_halfmove_clock() { let after = play("4k3/8/8/8/8/8
 
 #[test]
 fn advanced_white_pawn_pushes_forward() { let after = play("4k3/8/8/8/4P3/8/8/4K3 w - - 0 1", "e4e5"); assert_eq!(after, "4k3/8/8/4P3/8/8/8/4K3 b - - 0 1"); }
+
+#[test]
+fn black_en_passant_capture_removes_white_pawn() { let after = play("4k3/8/8/8/3pP3/8/8/4K3 b - e3 0 1", "d4e3"); assert_eq!(after, "4k3/8/8/8/8/4p3/8/4K3 w - - 0 2"); }
+
+#[test]
+fn capture_resets_halfmove_clock() { let after = play("4k3/8/8/3p4/4P3/8/8/4K3 w - - 5 10", "e4d5"); assert_eq!(after, "4k3/8/8/3P4/8/8/8/4K3 b - - 0 10"); }
