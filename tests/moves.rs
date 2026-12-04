@@ -43,3 +43,16 @@ let mut b = Board::from_fen("4k3/8/8/8/8/8/4r3/R3K3 w - - 0 1").unwrap();
 assert!(b.in_check());
 assert!(b.legal_moves().iter().all(|m| { let u = m.to_uci(); u.starts_with("e1") || u == "a1a2" }));
 }
+
+#[test]
+fn promotion_is_generated() {
+    let f = "4k3/P7/8/8/8/8/8/4K3 w - - 0 1";
+    assert!(has(f, "a7a8q"));
+}
+
+#[test]
+fn king_cannot_move_into_rook_line() {
+    let f = "4k3/8/8/8/8/8/3r4/4K3 w - - 0 1";
+    assert!(!has(f, "e1d1"));
+    assert!(has(f, "e1f1"));
+}
