@@ -284,7 +284,7 @@ draw_text(if human_side == Side::White { "Play as White (S to switch)" } else { 
                 if two_player { g.human = g.board.side; } draw_board(g);
                 rust_chess::hints::draw_hints(&mut g.board, g.selected, ORIGIN_X, ORIGIN_Y, CELL, g.human == Side::Black);
                 rust_chess::status::draw_status(g.board.side == g.human, g.result.is_some());
-                if let Some(text) = &g.result {
+                if let Some(text) = &g.result { draw_rectangle(100.0, 556.0, 600.0, 96.0, Color::new(0.0, 0.0, 0.0, 0.75));
                     draw_text(text, 120.0, 620.0, 36.0, WHITE);
                     draw_text("Press Esc for menu", 420.0, 620.0, 28.0, WHITE);
                     draw_text("N for a new game", 420.0, 590.0, 28.0, WHITE);
