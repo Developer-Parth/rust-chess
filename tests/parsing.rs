@@ -101,3 +101,19 @@ let m = b.parse_move("e1g1").unwrap();
 b.make_move(m);
 assert_eq!(b.to_fen(), "4k3/8/8/8/8/8/8/5RK1 b - - 1 1");
 }
+
+#[test]
+fn parse_black_queenside_castling_and_apply() {
+let mut b = board("r3k3/8/8/8/8/8/8/4K3 b q - 0 1");
+let m = b.parse_move("e8c8").unwrap();
+b.make_move(m);
+assert_eq!(b.to_fen(), "2kr4/8/8/8/8/8/8/4K3 w - - 1 2");
+}
+
+#[test]
+fn parse_rejects_malformed_move_strings() {
+let mut b = Board::startpos();
+assert!(b.parse_move("").is_none());
+assert!(b.parse_move("e2").is_none());
+assert!(b.parse_move("zz99").is_none());
+}
