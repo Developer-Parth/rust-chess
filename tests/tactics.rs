@@ -75,3 +75,17 @@ let mut b = board("7k/5Q2/6K1/8/8/8/8/8 b - - 0 1");
 assert!(b.legal_moves().is_empty());
 assert!(!b.in_check());
 }
+
+#[test]
+fn white_pawn_promotes_when_search_finds_it() {
+let mut b = board("7k/P7/8/8/8/8/8/K7 w - - 0 1");
+let r = b.search(3);
+assert!(r.best.unwrap().to_uci().starts_with("a7a8"));
+}
+
+#[test]
+fn black_pawn_promotes_when_search_finds_it() {
+let mut b = board("7k/8/8/8/8/8/p7/4K3 b - - 0 1");
+let r = b.search(3);
+assert!(r.best.unwrap().to_uci().starts_with("a2a1"));
+}
