@@ -89,3 +89,9 @@ fn black_pawn_on_seventh_has_single_and_double_push() { assert_eq!(from_square("
 fn pawn_on_seventh_rank_has_four_promotion_moves() { assert_eq!(from_square("4k3/1P6/8/8/8/8/8/4K3 w - - 0 1", "b7"), 4); }
 #[test]
 fn en_passant_capture_adds_a_pawn_move() { assert_eq!(from_square("4k3/8/8/2pP4/8/8/8/4K3 w - c6 0 1", "d5"), 2); }
+
+#[test]
+fn corner_knight_has_two_moves() { assert_eq!(from_square("4k3/8/8/8/8/8/8/N3K3 w - - 0 1", "a1"), 2); }
+
+#[test]
+fn central_knight_has_eight_moves() { assert_eq!(from_square("4k3/8/8/8/3N4/8/8/4K3 w - - 0 1", "d4"), 8); }
