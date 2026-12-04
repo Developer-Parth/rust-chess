@@ -34,3 +34,35 @@ fn pinned_knight_cannot_move() {
 let mut b = Board::from_fen("4r1k1/8/8/8/8/8/4N3/4K3 w - - 0 1").unwrap();
 assert!(b.legal_moves().iter().all(|m| !m.to_uci().starts_with("e2")));
 }
+
+#[test]
+fn castling_through_attacked_square_is_illegal() {
+let mut b = Board::from_fen("4k3/8/8/8/8/5r2/8/R3K2R w KQ - 0 1").unwrap();
+let ucis: Vec<String> = b.legal_moves().iter().map(|m| m.to_uci()).collect();
+assert!(!ucis.iter().any(|u| u == "e1g1"));
+assert!(ucis.iter().any(|u| u == "e1c1"));
+}
+
+#[test]
+fn castling_out_of_check_is_illegal() {
+let mut b = Board::from_fen("4k3/8/8/8/8/8/4r3/R3K2R w KQ - 0 1").unwrap();
+let ucis: Vec<String> = b.legal_moves().iter().map(|m| m.to_uci()).collect();
+assert!(!ucis.iter().any(|u| u == "e1g1" || u == "e1c1"));
+}
+
+#[test]
+fn en_passant_that_exposes_king_is_illegal() {
+let mut b = Board::from_fen("8/8/8/8/k2pP2R/8/8/4K3 b - e3 0 1").unwrap();
+let ucis: Vec<String> = b.legal_moves().iter().map(|m| m.to_uci()).collect();
+assert!(!ucis.iter().any(|u| u == "d4e3"));
+assert!(ucis.iter().any(|u| u == "d4d3"));
+}
+
+#[test]
+fn promotion_capture_offers_all_four_pieces() {
+let mut b = Board::from_fen("r3k3/1P6/8/8/8/8/8/4K3 w - - 0 1").unwrap();
+let ucis: Vec<String> = b.legal_moves().iter().map(|m| m.to_uci()).collect();
+for p in ["b7a8q", "b7a8r", "b7a8b", "b7a8n"] {
+assert!(ucis.iter().any(|u| u == p));
+}
+}
