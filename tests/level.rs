@@ -23,3 +23,43 @@ fn no_move_when_mated() {
     let mut b = Board::from_fen("R5k1/5ppp/8/8/8/8/8/6K1 b - - 0 1").unwrap();
     assert!(b.choose_move(Level::Expert).is_none());
 }
+
+
+#[test]
+fn depth_grows_with_level() {
+assert_eq!(Level::Easy.depth(), 1);
+assert_eq!(Level::Medium.depth(), 2);
+assert_eq!(Level::Hard.depth(), 3);
+assert_eq!(Level::Expert.depth(), 4);
+}
+
+#[test]
+fn pool_shrinks_with_level() {
+assert_eq!(Level::Easy.pool(), 4);
+assert_eq!(Level::Medium.pool(), 2);
+assert_eq!(Level::Hard.pool(), 1);
+assert_eq!(Level::Expert.pool(), 1);
+}
+
+#[test]
+fn level_names() {
+assert_eq!(Level::Easy.name(), "Easy");
+assert_eq!(Level::Medium.name(), "Medium");
+assert_eq!(Level::Hard.name(), "Hard");
+assert_eq!(Level::Expert.name(), "Expert");
+}
+
+#[test]
+fn ranked_moves_cover_every_legal_move() {
+let mut b = Board::startpos();
+let ranked = b.ranked_moves(1);
+assert_eq!(ranked.len(), b.legal_moves().len());
+}
+
+#[test]
+fn every_level_moves_from_startpos() {
+for level in [Level::Easy, Level::Medium, Level::Hard] {
+let mut b = Board::startpos();
+assert!(b.choose_move(level).is_some());
+}
+}
