@@ -115,3 +115,25 @@ fn search_checkmated_side_has_no_best_move() { let mut b = Board::from_fen("rnb1
 
 #[test]
 fn deeper_search_keeps_fen_unchanged() { let mut b = Board::startpos(); let before = b.to_fen(); b.search(3); assert_eq!(b.to_fen(), before); }
+
+
+#[test]
+fn black_rook_captures_undefended_queen() {
+let mut b = Board::from_fen("3rk3/8/8/8/8/8/3Q4/7K b - - 0 1").unwrap();
+let r = b.search(2);
+assert_eq!(r.best.unwrap().to_uci(), "d8d2");
+}
+
+#[test]
+fn stalemated_side_has_no_best_move() {
+let mut b = Board::from_fen("7k/5Q2/6K1/8/8/8/8/8 b - - 0 1").unwrap();
+assert!(b.search(2).best.is_none());
+}
+
+#[test]
+fn depth_one_best_move_is_legal() {
+let mut b = Board::startpos();
+let best = b.search(1).best.unwrap().to_uci();
+let legal: Vec<String> = b.legal_moves().iter().map(|m| m.to_uci()).collect();
+assert!(legal.contains(&best));
+}
