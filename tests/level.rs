@@ -103,3 +103,29 @@ fn all_four_every_level_moves_from_startpos() { for level in [Level::Easy, Level
 
 #[test]
 fn expert_and_hard_capture_hanging_queen_via_level() { for level in [Level::Hard, Level::Expert] { let mut b = Board::from_fen("4k3/8/8/4q3/8/8/4Q3/4K3 w - - 0 1").unwrap(); assert_eq!(b.choose_move(level).unwrap().to_uci(), "e2e5"); } }
+
+
+#[test]
+fn hard_and_expert_play_back_rank_mate_via_level() {
+for level in [Level::Hard, Level::Expert] {
+let mut b = Board::from_fen("6k1/5ppp/8/8/8/8/8/R3K3 w - - 0 1").unwrap();
+assert_eq!(b.choose_move(level).unwrap().to_uci(), "a1a8");
+}
+}
+
+#[test]
+fn no_level_moves_when_mated_in_fools_mate() {
+for level in [Level::Easy, Level::Medium, Level::Hard, Level::Expert] {
+let mut b = Board::from_fen("rnb1kbnr/pppp1ppp/8/4p3/6Pq/5P2/PPPPP2P/RNBQKBNR w KQkq - 1 3").unwrap();
+assert!(b.choose_move(level).is_none());
+}
+}
+
+#[test]
+fn black_reply_is_legal_at_every_level() {
+for level in [Level::Easy, Level::Medium, Level::Hard, Level::Expert] {
+let mut b = Board::from_fen("rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1").unwrap();
+let u = b.choose_move(level).unwrap().to_uci();
+assert!(b.legal_moves().iter().any(|m| m.to_uci() == u));
+}
+}
