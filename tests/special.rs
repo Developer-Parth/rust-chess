@@ -109,3 +109,21 @@ fn en_passant_capture_removes_pawn_and_clears_square() {
 let after = play("4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1", "e5d6");
 assert_eq!(after, "4k3/8/3P4/8/8/8/8/4K3 b - - 0 1");
 }
+
+
+#[test]
+fn non_capture_promotion_to_rook_places_rook() { let after = play("4k3/P7/8/8/8/8/8/4K3 w - - 0 1", "a7a8r"); assert_eq!(after, "R3k3/8/8/8/8/8/8/4K3 b - - 0 1"); }
+
+#[test]
+fn en_passant_square_clears_when_not_used() { let after = play("4k3/8/8/8/3pP3/8/8/4K3 b - e3 0 1", "d4d3"); assert_eq!(after, "4k3/8/8/8/4P3/3p4/8/4K3 w - - 0 2"); }
+
+#[test]
+fn pawn_move_resets_halfmove_clock() { let after = play("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 5 10", "e2e4"); assert_eq!(after, "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 10"); }
+
+
+#[test]
+fn quiet_king_move_increments_halfmove_clock() { let after = play("4k3/8/8/8/8/8/4P3/4K3 w - - 5 10", "e1d1"); assert_eq!(after, "4k3/8/8/8/8/8/4P3/3K4 b - - 6 10"); }
+
+
+#[test]
+fn advanced_white_pawn_pushes_forward() { let after = play("4k3/8/8/8/4P3/8/8/4K3 w - - 0 1", "e4e5"); assert_eq!(after, "4k3/8/8/4P3/8/8/8/4K3 b - - 0 1"); }
