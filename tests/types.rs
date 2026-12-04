@@ -92,4 +92,9 @@ fn fen_char_maps_every_black_letter_to_kind_and_color() { for (code, kind) in [(
 fn fen_char_rejects_digits_and_punctuation() { for code in [48u8, 49u8, 56u8, 47u8, 32u8, 45u8] { assert!(Piece::from_fen_char(char::from(code)).is_none()); } }
 
 #[test]
+
 fn parse_square_corner_squares_map_to_extremes() { assert_eq!(parse_square("a8"), Some(56)); assert_eq!(parse_square("h1"), Some(7)); assert_eq!(square_name(63), "h8"); assert_eq!(square_name(0), "a1"); }
+#[test]
+fn parse_square_rejects_out_of_range_files_and_ranks() { for s in ["a0", "a9", "i1", "`1", "z3"] { assert!(parse_square(s).is_none()); } }
+#[test]
+fn promotion_uci_uses_from_and_to_squares() { assert_eq!(Move::with_promotion(49, 57, PieceKind::Queen).to_uci(), "b7b8q"); assert_eq!(Move::with_promotion(50, 58, PieceKind::Rook).to_uci(), "c7c8r"); }
