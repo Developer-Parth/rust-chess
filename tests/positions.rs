@@ -72,3 +72,16 @@ fn promotion_heavy_white_position_counts_to_depth_three() { let fen = "r3k2r/Ppp
 
 #[test]
 fn promotion_heavy_black_mirror_matches_white_counts() { let fen = "r2q1rk1/pP1p2pp/Q4n2/bbp1p3/Np6/1B3NBn/pPPP1PPP/R3K2R b KQ - 0 1"; assert_eq!(count(fen, 1), 6); assert_eq!(count(fen, 2), 264); assert_eq!(count(fen, 3), 9467); }
+
+
+#[test]
+fn kiwipete_counts_through_depth_two_in_positions() { let fen = "r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1"; assert_eq!(count(fen, 1), 48); assert_eq!(count(fen, 2), 2039); }
+
+#[test]
+fn rook_endgame_counts_through_depth_three_in_positions() { let fen = "8/2p5/3p4/KP5r/1R3p1k/8/4P1P1/8 w - - 0 1"; assert_eq!(count(fen, 1), 14); assert_eq!(count(fen, 2), 191); assert_eq!(count(fen, 3), 2812); }
+
+#[test]
+fn position_five_counts_through_depth_two_in_positions() { let fen = "rnbq1k1r/pp1Pbppp/2p5/8/2B5/8/PPP1NnPP/RNBQK2R w KQ - 1 8"; assert_eq!(count(fen, 1), 44); assert_eq!(count(fen, 2), 1486); }
+
+#[test]
+fn startpos_counts_through_depth_three_in_positions() { let fen = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"; assert_eq!(count(fen, 1), 20); assert_eq!(count(fen, 2), 400); assert_eq!(count(fen, 3), 8902); }
