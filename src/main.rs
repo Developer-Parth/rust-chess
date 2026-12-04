@@ -684,7 +684,7 @@ async fn main() {
                     CELL,
                     g.human == Side::Black,
                 );
-                rust_chess::status::draw_status(g.board.side == g.human, g.result.is_some());
+                rust_chess::status::draw_status(g.board.side == g.human, g.result.is_some(), g.board.in_check());
                 if let Some(text) = &g.result {
                     draw_rectangle(100.0, 556.0, 600.0, 96.0, Color::new(0.0, 0.0, 0.0, 0.75));
                     draw_text(text, 120.0, 620.0, 36.0, WHITE);
