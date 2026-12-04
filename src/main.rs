@@ -635,7 +635,7 @@ fn draw_menu() -> Option<Level> {
 
 #[macroquad::main(window_conf)]
 async fn main() {
-    let navy = Color::from_rgba(12, 24, 56, 255);
+    let navy = Color::from_rgba(22, 21, 18, 255);
     let mut game: Option<Game> = None;
     let mut human_side = Side::White;
     let mut two_player = false;
