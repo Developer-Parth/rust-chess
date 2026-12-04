@@ -86,3 +86,26 @@ fn endgame_pawn_race_restores() { restores("8/P6k/8/8/8/8/p6K/8 w - - 0 1"); }
 
 #[test]
 fn black_en_passant_capture_restores() { restores("4k3/8/8/8/pP6/8/8/4K3 b - b3 0 1"); }
+
+
+#[test]
+fn two_moves_unmade_in_order_restore_startpos() {
+let mut b = Board::startpos();
+let before = b.to_fen();
+let m1 = b.parse_move("e2e4").unwrap();
+b.make_move(m1);
+let m2 = b.parse_move("e7e5").unwrap();
+b.make_move(m2);
+b.unmake_move();
+b.unmake_move();
+assert_eq!(b.to_fen(), before);
+}
+
+#[test]
+fn white_en_passant_capture_restores() { restores("4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1"); }
+
+#[test]
+fn white_castling_both_sides_restores() { restores("r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1"); }
+
+#[test]
+fn quiet_pawn_promotion_restores() { restores("4k3/P7/8/8/8/8/8/4K3 w - - 0 1"); }
