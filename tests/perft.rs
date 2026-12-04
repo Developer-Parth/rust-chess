@@ -179,3 +179,16 @@ fn startpos_perft_depth_three() {
 let mut b = Board::from_fen("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1").unwrap();
 assert_eq!(b.perft(3), 8902);
 }
+
+
+#[test]
+fn kiwipete_perft_depth_one() {
+    let mut b = Board::from_fen("r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1").unwrap();
+    assert_eq!(b.perft(1), 48);
+}
+
+#[test]
+fn kiwipete_perft_depth_two() {
+    let mut b = Board::from_fen("r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1").unwrap();
+    assert_eq!(b.perft(2), 2039);
+}
