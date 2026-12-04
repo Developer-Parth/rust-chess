@@ -54,3 +54,27 @@ assert_eq!(r.best.unwrap().to_uci(), "a1a8");
 assert!(r.score > 1000);
 assert!(r.nodes > 0);
 }
+
+#[test]
+fn parse_rejects_malformed_strings() {
+let mut b = Board::startpos();
+for s in ["", "e2", "z9z9", "e2e9"] {
+assert!(b.parse_move(s).is_none());
+}
+}
+
+#[test]
+fn parse_en_passant_capture_and_apply() {
+let mut b = board("4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 3");
+let m = b.parse_move("e5d6").unwrap();
+assert_eq!(m.to_uci(), "e5d6");
+b.make_move(m);
+assert_eq!(b.to_fen(), "4k3/8/3P4/8/8/8/8/4K3 b - - 0 3");
+}
+
+#[test]
+fn parse_black_underpromotion() {
+let mut b = board("4k3/8/8/8/8/8/p7/4K3 b - - 0 1");
+assert_eq!(b.parse_move("a2a1n").unwrap().to_uci(), "a2a1n");
+assert_eq!(b.parse_move("a2a1q").unwrap().to_uci(), "a2a1q");
+}
