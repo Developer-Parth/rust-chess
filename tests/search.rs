@@ -76,3 +76,16 @@ fn search_depth_one_returns_a_move() {
 let mut b = Board::startpos();
 assert!(b.search(1).best.is_some());
 }
+
+#[test]
+fn stalemate_side_has_no_best_move() {
+    let mut b = Board::from_fen("k7/8/1Q6/8/8/8/8/K7 b - - 0 1").unwrap();
+    assert!(b.search(2).best.is_none());
+}
+
+#[test]
+fn captures_hanging_queen() {
+    let mut b = Board::from_fen("4k3/8/8/4q3/8/8/4Q3/4K3 w - - 0 1").unwrap();
+    let r = b.search(3);
+    assert_eq!(r.best.unwrap().to_uci(), "e2e5");
+}
