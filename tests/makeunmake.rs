@@ -118,3 +118,9 @@ fn knight_ending_position_restores() { restores("4k3/8/8/3n4/8/2N5/8/4K3 w - - 0
 
 #[test]
 fn queens_on_open_board_restore() { restores("4k3/8/8/8/2q5/8/3Q4/4K3 w - - 0 1"); }
+
+#[test]
+fn white_capture_promotion_clears_castling_and_restores() { restores("r3k3/1P6/8/8/8/8/8/4K3 w q - 0 1"); }
+
+#[test]
+fn black_capture_promotion_clears_castling_and_restores() { restores("4k3/8/8/8/8/8/1p6/R3K3 b Q - 0 1"); }
