@@ -1,0 +1,46 @@
+use rust_chess::board::Board;
+
+fn restores(fen: &str) {
+let mut b = Board::from_fen(fen).unwrap();
+for m in b.legal_moves() {
+b.make_move(m);
+b.unmake_move();
+assert_eq!(b.to_fen(), fen);
+}
+}
+
+#[test]
+fn startpos_restores() {
+restores("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1");
+}
+
+#[test]
+fn kiwipete_restores() {
+restores("r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1");
+}
+
+#[test]
+fn en_passant_restores() {
+restores("rnbqkbnr/ppp1p1pp/8/3pPp2/8/8/PPPP1PPP/RNBQKBNR w KQkq f6 0 3");
+}
+
+#[test]
+fn promotions_restore() {
+restores("r3k3/1P6/8/8/8/8/6p1/4K2R w Kq - 0 1");
+restores("4k3/P7/8/8/8/8/p7/4K3 b - - 0 1");
+}
+
+#[test]
+fn playing_all_first_moves_then_undoing_two_plies_restores() {
+let start = Board::startpos().to_fen();
+let mut b = Board::startpos();
+for m in b.legal_moves() {
+b.make_move(m);
+for r in b.legal_moves() {
+b.make_move(r);
+b.unmake_move();
+}
+b.unmake_move();
+}
+assert_eq!(b.to_fen(), start);
+}
