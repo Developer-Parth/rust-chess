@@ -189,6 +189,9 @@ fn draw_board(game: &Game) {
         if rust_chess::status::is_last_move_square(game.last, sq) {
             draw_rectangle(x, y, CELL, CELL, Color::new(0.608, 0.78, 0.0, 0.41));
         }
+        let label = if (sq % 8 + sq / 8) % 2 == 0 { Color::from_rgba(160, 178, 212, 255) } else { Color::from_rgba(70, 100, 160, 255) };
+        if let Some(c) = rust_chess::status::rank_label(sq, game.human == Side::White) { draw_text(&c.to_string(), x + 4.0, y + 16.0, 20.0, label); }
+        if let Some(c) = rust_chess::status::file_label(sq, game.human == Side::White) { draw_text(&c.to_string(), x + CELL - 14.0, y + CELL - 6.0, 20.0, label); }
         if let Some(p) = game.board.piece_at(sq) {
             let white = p.color == Side::White;
             let letter = p.kind.to_char();
