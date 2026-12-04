@@ -123,3 +123,13 @@ assert!(has(f, "a7a8q"));
 assert!(has(f, "a7a8n"));
 assert!(!has(f, "a7a8"));
 }
+
+
+#[test]
+fn en_passant_needs_the_target_square() { let without = "4k3/8/8/3pP3/8/8/8/4K3 w - - 0 1"; let with = "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1"; assert!(!has(without, "e5d6")); assert!(has(with, "e5d6")); }
+
+#[test]
+fn black_promotion_generates_all_four_pieces() { let f = "4k3/8/8/8/8/8/p7/4K3 b - - 0 1"; assert!(has(f, "a2a1q")); assert!(has(f, "a2a1r")); assert!(has(f, "a2a1b")); assert!(has(f, "a2a1n")); assert!(!has(f, "a2a1")); }
+
+#[test]
+fn queenside_castling_blocked_by_piece_on_b_file() { let blocked = "4k3/8/8/8/8/8/8/RN2K3 w Q - 0 1"; let clear = "4k3/8/8/8/8/8/8/R3K3 w Q - 0 1"; assert!(!has(blocked, "e1c1")); assert!(has(clear, "e1c1")); }
