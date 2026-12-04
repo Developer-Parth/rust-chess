@@ -34,3 +34,19 @@ let mut b = Board::from_fen("R5k1/8/8/8/8/8/8/6K1 b - - 0 1").unwrap();
 assert!(b.in_check());
 assert!(!b.legal_moves().is_empty());
 }
+
+
+#[test]
+fn smothered_mate_is_checkmate() {
+    assert!(mate("6rk/5Npp/8/8/8/8/8/K7 b - - 0 1"));
+}
+
+#[test]
+fn queen_and_king_mate_is_checkmate() {
+    assert!(mate("7k/6Q1/5K2/8/8/8/8/8 b - - 0 1"));
+}
+
+#[test]
+fn arabian_mate_is_checkmate() {
+    assert!(mate("7k/7R/5N2/8/8/8/8/K7 b - - 0 1"));
+}
