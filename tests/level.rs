@@ -97,3 +97,9 @@ let u = b.choose_move(level).unwrap().to_uci();
 assert!(b.legal_moves().iter().any(|m| m.to_uci() == u));
 }
 }
+
+#[test]
+fn all_four_every_level_moves_from_startpos() { for level in [Level::Easy, Level::Medium, Level::Hard, Level::Expert] { let mut b = Board::startpos(); assert!(b.choose_move(level).is_some()); } }
+
+#[test]
+fn expert_and_hard_capture_hanging_queen_via_level() { for level in [Level::Hard, Level::Expert] { let mut b = Board::from_fen("4k3/8/8/4q3/8/8/4Q3/4K3 w - - 0 1").unwrap(); assert_eq!(b.choose_move(level).unwrap().to_uci(), "e2e5"); } }
