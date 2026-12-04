@@ -130,3 +130,7 @@ fn parse_requires_promotion_suffix() { let mut b = board("8/P7/8/8/8/8/8/k6K w -
 
 #[test]
 fn parse_knight_move_and_apply_updates_fen() { let mut b = Board::startpos(); let m = b.parse_move("g1f3").unwrap(); b.make_move(m); assert_eq!(b.to_fen(), "rnbqkbnr/pppppppp/8/8/8/5N2/PPPPPPPP/RNBQKB1R b KQkq - 1 1"); }
+#[test]
+fn parse_black_kingside_castling_and_apply() { let mut b = board("4k2r/8/8/8/8/8/8/4K3 b k - 0 1"); let m = b.parse_move("e8g8").unwrap(); b.make_move(m); assert_eq!(b.to_fen(), "5rk1/8/8/8/8/8/8/4K3 w - - 1 2"); }
+#[test]
+fn parse_rejects_castling_without_rights() { let mut b = board("4k2r/8/8/8/8/8/8/4K3 b - - 0 1"); assert!(b.parse_move("e8g8").is_none()); }
