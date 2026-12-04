@@ -121,3 +121,9 @@ fn knight_check_is_not_blocked_by_adjacent_pawns() { let b = Board::from_fen("4k
 
 #[test]
 fn rook_check_along_rank_is_blocked_by_knight() { let blocked = Board::from_fen("4k3/8/8/8/8/8/8/r2NK3 w - - 0 1").unwrap(); let open = Board::from_fen("4k3/8/8/8/8/8/8/r3K3 w - - 0 1").unwrap(); assert!(!blocked.in_check()); assert!(open.in_check()); }
+
+#[test]
+fn startpos_has_black_king_on_e8() { assert_eq!(Board::startpos().king_square(Color::Black), Some(60)); }
+
+#[test]
+fn king_square_follows_custom_fen_placement() { let b = Board::from_fen("7k/8/8/8/8/8/8/K7 w - - 0 1").unwrap(); assert_eq!(b.king_square(Color::White), Some(0)); assert_eq!(b.king_square(Color::Black), Some(63)); }
