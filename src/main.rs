@@ -23,19 +23,56 @@ struct Game {
     level: Level,
     human: Side,
     selected: Option<u8>,
-    result: Option<String>, keys: Vec<String>,
+    result: Option<String>,
+    keys: Vec<String>,
 }
 
 impl Game {
     fn new(level: Level, human: Side) -> Game {
         Game {
             board: Board::startpos(),
-            level, human,
+            level,
+            human,
             selected: None,
-            result: None, keys: vec![rust_chess::draw::position_key(&Board::startpos())],
+            result: None,
+            keys: vec![rust_chess::draw::position_key(&Board::startpos())],
         }
     }
-    fn refresh_result(&mut self) { self.keys.push(rust_chess::draw::position_key(&self.board)); if !self.board.legal_moves().is_empty() { if rust_chess::draw::is_threefold(&self.keys) { self.result = Some("Draw by repetition".to_owned()); return; } if rust_chess::draw::is_fifty_move(&self.board) { self.result = Some("Draw by fifty-move rule".to_owned()); return; } }
+    fn undo(&mut self, plies: usize) {
+        for _ in 0..plies {
+            if !self.board.history.is_empty() {
+                self.board.unmake_move();
+                self.keys.pop();
+            }
+        }
+        self.result = None;
+        self.selected = None;
+        if plies == 1 {
+            self.human = self.board.side;
+        }
+    }
+    fn resign(&mut self) {
+        if self.result.is_none() {
+            let who = if self.human == Side::White {
+                "White"
+            } else {
+                "Black"
+            };
+            self.result = Some(format!("{} resigns", who));
+        }
+    }
+    fn refresh_result(&mut self) {
+        self.keys.push(rust_chess::draw::position_key(&self.board));
+        if !self.board.legal_moves().is_empty() {
+            if rust_chess::draw::is_threefold(&self.keys) {
+                self.result = Some("Draw by repetition".to_owned());
+                return;
+            }
+            if rust_chess::draw::is_fifty_move(&self.board) {
+                self.result = Some("Draw by fifty-move rule".to_owned());
+                return;
+            }
+        }
         if self.board.legal_moves().is_empty() {
             self.result = Some(if self.board.in_check() {
                 "Checkmate".to_owned()
@@ -82,7 +119,11 @@ fn square_at(x: f32, y: f32, human: Side) -> Option<u8> {
     if !(0.0..8.0).contains(&f) || !(0.0..8.0).contains(&r) {
         return None;
     }
-    Some(if human == Side::White { ((7 - r as i32) * 8 + f as i32) as u8 } else { (r as i32 * 8 + (7 - f as i32)) as u8 })
+    Some(if human == Side::White {
+        ((7 - r as i32) * 8 + f as i32) as u8
+    } else {
+        (r as i32 * 8 + (7 - f as i32)) as u8
+    })
 }
 
 fn draw_board(game: &Game) {
@@ -91,9 +132,23 @@ fn draw_board(game: &Game) {
     for sq in 0..64u8 {
         let f = (sq % 8) as f32;
         let r = (sq / 8) as f32;
-        let x = ORIGIN_X + (if game.human == Side::White { f } else { 7.0 - f }) * CELL;
-        let y = ORIGIN_Y + (if game.human == Side::White { 7.0 - r } else { r }) * CELL;
-        let colour = if (sq % 8 + sq / 8) % 2 == 0 { dark } else { light };
+        let x = ORIGIN_X
+            + (if game.human == Side::White {
+                f
+            } else {
+                7.0 - f
+            }) * CELL;
+        let y = ORIGIN_Y
+            + (if game.human == Side::White {
+                7.0 - r
+            } else {
+                r
+            }) * CELL;
+        let colour = if (sq % 8 + sq / 8) % 2 == 0 {
+            dark
+        } else {
+            light
+        };
         draw_rectangle(x, y, CELL, CELL, colour);
         if game.selected == Some(sq) {
             draw_rectangle(x, y, CELL, CELL, SELECT_TINT);
@@ -106,142 +161,415 @@ fn draw_board(game: &Game) {
     }
 }
 
-
-fn square_name(sq: u8) -> String { format!("{}{}", (b'a' + sq % 8) as char, sq / 8 + 1) }
-fn is_white(side: Side) -> bool { side == Side::White }
-fn is_black(side: Side) -> bool { side == Side::Black }
-fn opponent(side: Side) -> Side { if side == Side::White { Side::Black } else { Side::White } }
-fn is_light_square(sq: u8) -> bool { (sq % 8 + sq / 8) % 2 == 1 }
-fn file_of(sq: u8) -> u8 { sq % 8 }
-fn is_corner(sq: u8) -> bool { is_edge(sq) && (rank_of(sq) == 0 || rank_of(sq) == 7) }
-fn is_center(sq: u8) -> bool { (2..6).contains(&file_of(sq)) && (2..6).contains(&rank_of(sq)) }
-fn rank_of(sq: u8) -> u8 { sq / 8 }
-fn is_edge(sq: u8) -> bool { file_of(sq) == 0 || file_of(sq) == 7 }
-fn is_dark_square(sq: u8) -> bool { !is_light_square(sq) }
-fn is_edge_square(sq: u8) -> bool { file_of(sq) == 0 || file_of(sq) == 7 || rank_of(sq) == 0 || rank_of(sq) == 7 }
-fn square_of(file: u8, rank: u8) -> u8 { rank * 8 + file }
-fn is_back_rank(sq: u8) -> bool { rank_of(sq) == 0 || rank_of(sq) == 7 }
-fn is_file_a(sq: u8) -> bool { file_of(sq) == 0 }
-fn is_file_h(sq: u8) -> bool { file_of(sq) == 7 }
-fn is_rank_one(sq: u8) -> bool { rank_of(sq) == 0 }
-fn is_rank_eight(sq: u8) -> bool { rank_of(sq) == 7 }
-fn rank_number(sq: u8) -> u8 { rank_of(sq) + 1 }
-fn is_file_b(sq: u8) -> bool { file_of(sq) == 1 }
-fn is_rank_two(sq: u8) -> bool { rank_of(sq) == 1 }
-fn is_file_g(sq: u8) -> bool { file_of(sq) == 6 }
-fn is_rank_seven(sq: u8) -> bool { rank_of(sq) == 6 }
-fn is_file_c(sq: u8) -> bool { file_of(sq) == 2 }
-fn is_rank_three(sq: u8) -> bool { rank_of(sq) == 2 }
-fn is_file_f(sq: u8) -> bool { file_of(sq) == 5 }
-fn is_rank_six(sq: u8) -> bool { rank_of(sq) == 5 }
-fn is_file_d(sq: u8) -> bool { file_of(sq) == 3 }
-fn is_rank_four(sq: u8) -> bool { rank_of(sq) == 3 }
-fn is_file_e(sq: u8) -> bool { file_of(sq) == 4 }
-fn is_rank_five(sq: u8) -> bool { rank_of(sq) == 4 }
-fn is_center_file(sq: u8) -> bool { file_of(sq) == 3 || file_of(sq) == 4 }
-fn is_center_rank(sq: u8) -> bool { rank_of(sq) == 3 || rank_of(sq) == 4 }
-fn is_pawn_start(sq: u8) -> bool { rank_of(sq) == 1 || rank_of(sq) == 6 }
-fn is_queen_file(sq: u8) -> bool { file_of(sq) == 3 }
-fn is_king_file(sq: u8) -> bool { file_of(sq) == 4 }
-fn is_first_file(sq: u8) -> bool { file_of(sq) == 0 }
-fn is_last_file(sq: u8) -> bool { file_of(sq) == 7 }
-fn is_first_rank(sq: u8) -> bool { rank_of(sq) == 0 }
-fn is_second_file(sq: u8) -> bool { file_of(sq) == 1 }
-fn is_second_rank(sq: u8) -> bool { rank_of(sq) == 1 }
-fn is_third_file(sq: u8) -> bool { file_of(sq) == 2 }
-fn is_third_rank(sq: u8) -> bool { rank_of(sq) == 2 }
-fn is_fourth_file(sq: u8) -> bool { file_of(sq) == 3 }
-fn is_fourth_rank(sq: u8) -> bool { rank_of(sq) == 3 }
-fn is_last_rank(sq: u8) -> bool { rank_of(sq) == 7 }
-fn is_fifth_file(sq: u8) -> bool { file_of(sq) == 4 }
-fn is_sixth_file(sq: u8) -> bool { file_of(sq) == 5 }
-fn is_fifth_rank(sq: u8) -> bool { rank_of(sq) == 4 }
-fn is_sixth_rank(sq: u8) -> bool { rank_of(sq) == 5 }
-fn is_seventh_file(sq: u8) -> bool { file_of(sq) == 6 }
-fn is_seventh_rank(sq: u8) -> bool { rank_of(sq) == 6 }
-fn is_eighth_file(sq: u8) -> bool { file_of(sq) == 7 }
-fn is_eighth_rank(sq: u8) -> bool { rank_of(sq) == 7 }
-fn is_left_half(sq: u8) -> bool { file_of(sq) < 4 }
-fn is_right_half(sq: u8) -> bool { file_of(sq) >= 4 }
-fn is_a_one(sq: u8) -> bool { sq == 0 }
-fn is_h_one(sq: u8) -> bool { sq == 7 }
-fn is_a_eight(sq: u8) -> bool { sq == 56 }
-fn is_h_eight(sq: u8) -> bool { sq == 63 }
-fn is_b_file(sq: u8) -> bool { file_of(sq) == 1 }
-fn is_g_file(sq: u8) -> bool { file_of(sq) == 6 }
-fn is_b_rank(sq: u8) -> bool { rank_of(sq) == 1 }
-fn is_g_rank(sq: u8) -> bool { rank_of(sq) == 6 }
-fn is_c_file(sq: u8) -> bool { file_of(sq) == 2 }
-fn is_e_file(sq: u8) -> bool { file_of(sq) == 4 }
-fn is_d_file(sq: u8) -> bool { file_of(sq) == 3 }
-fn is_f_file(sq: u8) -> bool { file_of(sq) == 5 }
-fn is_h_file_sq(sq: u8) -> bool { file_of(sq) == 7 }
-fn is_h_rank_sq(sq: u8) -> bool { rank_of(sq) == 7 }
-fn is_a_rank_sq(sq: u8) -> bool { rank_of(sq) == 0 }
-fn is_a_file_sq(sq: u8) -> bool { file_of(sq) == 0 }
-fn is_square_1(sq: u8) -> bool { sq == 1 }
-fn is_square_2(sq: u8) -> bool { sq == 2 }
-fn is_square_3(sq: u8) -> bool { sq == 3 }
-fn is_square_4(sq: u8) -> bool { sq == 4 }
-fn is_square_5(sq: u8) -> bool { sq == 5 }
-fn is_square_6(sq: u8) -> bool { sq == 6 }
-fn is_square_7(sq: u8) -> bool { sq == 7 }
-fn is_square_8(sq: u8) -> bool { sq == 8 }
-fn is_square_9(sq: u8) -> bool { sq == 9 }
-fn is_square_10(sq: u8) -> bool { sq == 10 }
-fn is_square_11(sq: u8) -> bool { sq == 11 }
-fn is_square_12(sq: u8) -> bool { sq == 12 }
-fn is_square_13(sq: u8) -> bool { sq == 13 }
-fn is_square_14(sq: u8) -> bool { sq == 14 }
-fn is_square_15(sq: u8) -> bool { sq == 15 }
-fn is_square_16(sq: u8) -> bool { sq == 16 }
-fn is_square_17(sq: u8) -> bool { sq == 17 }
-fn is_square_18(sq: u8) -> bool { sq == 18 }
-fn is_square_19(sq: u8) -> bool { sq == 19 }
-fn is_square_20(sq: u8) -> bool { sq == 20 }
-fn is_square_21(sq: u8) -> bool { sq == 21 }
-fn is_square_22(sq: u8) -> bool { sq == 22 }
-fn is_square_23(sq: u8) -> bool { sq == 23 }
-fn is_square_24(sq: u8) -> bool { sq == 24 }
-fn is_square_25(sq: u8) -> bool { sq == 25 }
-fn is_square_26(sq: u8) -> bool { sq == 26 }
-fn is_square_27(sq: u8) -> bool { sq == 27 }
-fn is_square_28(sq: u8) -> bool { sq == 28 }
-fn is_square_29(sq: u8) -> bool { sq == 29 }
-fn is_square_30(sq: u8) -> bool { sq == 30 }
-fn is_square_31(sq: u8) -> bool { sq == 31 }
-fn is_square_32(sq: u8) -> bool { sq == 32 }
-fn is_square_33(sq: u8) -> bool { sq == 33 }
-fn is_square_34(sq: u8) -> bool { sq == 34 }
-fn is_square_35(sq: u8) -> bool { sq == 35 }
-fn is_square_36(sq: u8) -> bool { sq == 36 }
-fn is_square_37(sq: u8) -> bool { sq == 37 }
-fn is_square_38(sq: u8) -> bool { sq == 38 }
-fn is_square_39(sq: u8) -> bool { sq == 39 }
-fn is_square_40(sq: u8) -> bool { sq == 40 }
-fn is_square_41(sq: u8) -> bool { sq == 41 }
-fn is_square_42(sq: u8) -> bool { sq == 42 }
-fn is_square_43(sq: u8) -> bool { sq == 43 }
-fn is_square_44(sq: u8) -> bool { sq == 44 }
-fn is_square_45(sq: u8) -> bool { sq == 45 }
-fn is_square_46(sq: u8) -> bool { sq == 46 }
-fn is_square_47(sq: u8) -> bool { sq == 47 }
-fn is_square_48(sq: u8) -> bool { sq == 48 }
-fn is_square_49(sq: u8) -> bool { sq == 49 }
-fn is_square_50(sq: u8) -> bool { sq == 50 }
-fn is_square_51(sq: u8) -> bool { sq == 51 }
-fn is_square_52(sq: u8) -> bool { sq == 52 }
-fn is_square_53(sq: u8) -> bool { sq == 53 }
-fn is_square_54(sq: u8) -> bool { sq == 54 }
-fn is_square_55(sq: u8) -> bool { sq == 55 }
-fn is_square_56(sq: u8) -> bool { sq == 56 }
-fn is_square_57(sq: u8) -> bool { sq == 57 }
-fn is_square_58(sq: u8) -> bool { sq == 58 }
-fn is_square_59(sq: u8) -> bool { sq == 59 }
-fn is_square_60(sq: u8) -> bool { sq == 60 }
-fn is_square_61(sq: u8) -> bool { sq == 61 }
-fn is_square_62(sq: u8) -> bool { sq == 62 }
-fn is_square_63(sq: u8) -> bool { sq == 63 }
+fn square_name(sq: u8) -> String {
+    format!("{}{}", (b'a' + sq % 8) as char, sq / 8 + 1)
+}
+fn is_white(side: Side) -> bool {
+    side == Side::White
+}
+fn is_black(side: Side) -> bool {
+    side == Side::Black
+}
+fn opponent(side: Side) -> Side {
+    if side == Side::White {
+        Side::Black
+    } else {
+        Side::White
+    }
+}
+fn is_light_square(sq: u8) -> bool {
+    (sq % 8 + sq / 8) % 2 == 1
+}
+fn file_of(sq: u8) -> u8 {
+    sq % 8
+}
+fn is_corner(sq: u8) -> bool {
+    is_edge(sq) && (rank_of(sq) == 0 || rank_of(sq) == 7)
+}
+fn is_center(sq: u8) -> bool {
+    (2..6).contains(&file_of(sq)) && (2..6).contains(&rank_of(sq))
+}
+fn rank_of(sq: u8) -> u8 {
+    sq / 8
+}
+fn is_edge(sq: u8) -> bool {
+    file_of(sq) == 0 || file_of(sq) == 7
+}
+fn is_dark_square(sq: u8) -> bool {
+    !is_light_square(sq)
+}
+fn is_edge_square(sq: u8) -> bool {
+    file_of(sq) == 0 || file_of(sq) == 7 || rank_of(sq) == 0 || rank_of(sq) == 7
+}
+fn square_of(file: u8, rank: u8) -> u8 {
+    rank * 8 + file
+}
+fn is_back_rank(sq: u8) -> bool {
+    rank_of(sq) == 0 || rank_of(sq) == 7
+}
+fn is_file_a(sq: u8) -> bool {
+    file_of(sq) == 0
+}
+fn is_file_h(sq: u8) -> bool {
+    file_of(sq) == 7
+}
+fn is_rank_one(sq: u8) -> bool {
+    rank_of(sq) == 0
+}
+fn is_rank_eight(sq: u8) -> bool {
+    rank_of(sq) == 7
+}
+fn rank_number(sq: u8) -> u8 {
+    rank_of(sq) + 1
+}
+fn is_file_b(sq: u8) -> bool {
+    file_of(sq) == 1
+}
+fn is_rank_two(sq: u8) -> bool {
+    rank_of(sq) == 1
+}
+fn is_file_g(sq: u8) -> bool {
+    file_of(sq) == 6
+}
+fn is_rank_seven(sq: u8) -> bool {
+    rank_of(sq) == 6
+}
+fn is_file_c(sq: u8) -> bool {
+    file_of(sq) == 2
+}
+fn is_rank_three(sq: u8) -> bool {
+    rank_of(sq) == 2
+}
+fn is_file_f(sq: u8) -> bool {
+    file_of(sq) == 5
+}
+fn is_rank_six(sq: u8) -> bool {
+    rank_of(sq) == 5
+}
+fn is_file_d(sq: u8) -> bool {
+    file_of(sq) == 3
+}
+fn is_rank_four(sq: u8) -> bool {
+    rank_of(sq) == 3
+}
+fn is_file_e(sq: u8) -> bool {
+    file_of(sq) == 4
+}
+fn is_rank_five(sq: u8) -> bool {
+    rank_of(sq) == 4
+}
+fn is_center_file(sq: u8) -> bool {
+    file_of(sq) == 3 || file_of(sq) == 4
+}
+fn is_center_rank(sq: u8) -> bool {
+    rank_of(sq) == 3 || rank_of(sq) == 4
+}
+fn is_pawn_start(sq: u8) -> bool {
+    rank_of(sq) == 1 || rank_of(sq) == 6
+}
+fn is_queen_file(sq: u8) -> bool {
+    file_of(sq) == 3
+}
+fn is_king_file(sq: u8) -> bool {
+    file_of(sq) == 4
+}
+fn is_first_file(sq: u8) -> bool {
+    file_of(sq) == 0
+}
+fn is_last_file(sq: u8) -> bool {
+    file_of(sq) == 7
+}
+fn is_first_rank(sq: u8) -> bool {
+    rank_of(sq) == 0
+}
+fn is_second_file(sq: u8) -> bool {
+    file_of(sq) == 1
+}
+fn is_second_rank(sq: u8) -> bool {
+    rank_of(sq) == 1
+}
+fn is_third_file(sq: u8) -> bool {
+    file_of(sq) == 2
+}
+fn is_third_rank(sq: u8) -> bool {
+    rank_of(sq) == 2
+}
+fn is_fourth_file(sq: u8) -> bool {
+    file_of(sq) == 3
+}
+fn is_fourth_rank(sq: u8) -> bool {
+    rank_of(sq) == 3
+}
+fn is_last_rank(sq: u8) -> bool {
+    rank_of(sq) == 7
+}
+fn is_fifth_file(sq: u8) -> bool {
+    file_of(sq) == 4
+}
+fn is_sixth_file(sq: u8) -> bool {
+    file_of(sq) == 5
+}
+fn is_fifth_rank(sq: u8) -> bool {
+    rank_of(sq) == 4
+}
+fn is_sixth_rank(sq: u8) -> bool {
+    rank_of(sq) == 5
+}
+fn is_seventh_file(sq: u8) -> bool {
+    file_of(sq) == 6
+}
+fn is_seventh_rank(sq: u8) -> bool {
+    rank_of(sq) == 6
+}
+fn is_eighth_file(sq: u8) -> bool {
+    file_of(sq) == 7
+}
+fn is_eighth_rank(sq: u8) -> bool {
+    rank_of(sq) == 7
+}
+fn is_left_half(sq: u8) -> bool {
+    file_of(sq) < 4
+}
+fn is_right_half(sq: u8) -> bool {
+    file_of(sq) >= 4
+}
+fn is_a_one(sq: u8) -> bool {
+    sq == 0
+}
+fn is_h_one(sq: u8) -> bool {
+    sq == 7
+}
+fn is_a_eight(sq: u8) -> bool {
+    sq == 56
+}
+fn is_h_eight(sq: u8) -> bool {
+    sq == 63
+}
+fn is_b_file(sq: u8) -> bool {
+    file_of(sq) == 1
+}
+fn is_g_file(sq: u8) -> bool {
+    file_of(sq) == 6
+}
+fn is_b_rank(sq: u8) -> bool {
+    rank_of(sq) == 1
+}
+fn is_g_rank(sq: u8) -> bool {
+    rank_of(sq) == 6
+}
+fn is_c_file(sq: u8) -> bool {
+    file_of(sq) == 2
+}
+fn is_e_file(sq: u8) -> bool {
+    file_of(sq) == 4
+}
+fn is_d_file(sq: u8) -> bool {
+    file_of(sq) == 3
+}
+fn is_f_file(sq: u8) -> bool {
+    file_of(sq) == 5
+}
+fn is_h_file_sq(sq: u8) -> bool {
+    file_of(sq) == 7
+}
+fn is_h_rank_sq(sq: u8) -> bool {
+    rank_of(sq) == 7
+}
+fn is_a_rank_sq(sq: u8) -> bool {
+    rank_of(sq) == 0
+}
+fn is_a_file_sq(sq: u8) -> bool {
+    file_of(sq) == 0
+}
+fn is_square_1(sq: u8) -> bool {
+    sq == 1
+}
+fn is_square_2(sq: u8) -> bool {
+    sq == 2
+}
+fn is_square_3(sq: u8) -> bool {
+    sq == 3
+}
+fn is_square_4(sq: u8) -> bool {
+    sq == 4
+}
+fn is_square_5(sq: u8) -> bool {
+    sq == 5
+}
+fn is_square_6(sq: u8) -> bool {
+    sq == 6
+}
+fn is_square_7(sq: u8) -> bool {
+    sq == 7
+}
+fn is_square_8(sq: u8) -> bool {
+    sq == 8
+}
+fn is_square_9(sq: u8) -> bool {
+    sq == 9
+}
+fn is_square_10(sq: u8) -> bool {
+    sq == 10
+}
+fn is_square_11(sq: u8) -> bool {
+    sq == 11
+}
+fn is_square_12(sq: u8) -> bool {
+    sq == 12
+}
+fn is_square_13(sq: u8) -> bool {
+    sq == 13
+}
+fn is_square_14(sq: u8) -> bool {
+    sq == 14
+}
+fn is_square_15(sq: u8) -> bool {
+    sq == 15
+}
+fn is_square_16(sq: u8) -> bool {
+    sq == 16
+}
+fn is_square_17(sq: u8) -> bool {
+    sq == 17
+}
+fn is_square_18(sq: u8) -> bool {
+    sq == 18
+}
+fn is_square_19(sq: u8) -> bool {
+    sq == 19
+}
+fn is_square_20(sq: u8) -> bool {
+    sq == 20
+}
+fn is_square_21(sq: u8) -> bool {
+    sq == 21
+}
+fn is_square_22(sq: u8) -> bool {
+    sq == 22
+}
+fn is_square_23(sq: u8) -> bool {
+    sq == 23
+}
+fn is_square_24(sq: u8) -> bool {
+    sq == 24
+}
+fn is_square_25(sq: u8) -> bool {
+    sq == 25
+}
+fn is_square_26(sq: u8) -> bool {
+    sq == 26
+}
+fn is_square_27(sq: u8) -> bool {
+    sq == 27
+}
+fn is_square_28(sq: u8) -> bool {
+    sq == 28
+}
+fn is_square_29(sq: u8) -> bool {
+    sq == 29
+}
+fn is_square_30(sq: u8) -> bool {
+    sq == 30
+}
+fn is_square_31(sq: u8) -> bool {
+    sq == 31
+}
+fn is_square_32(sq: u8) -> bool {
+    sq == 32
+}
+fn is_square_33(sq: u8) -> bool {
+    sq == 33
+}
+fn is_square_34(sq: u8) -> bool {
+    sq == 34
+}
+fn is_square_35(sq: u8) -> bool {
+    sq == 35
+}
+fn is_square_36(sq: u8) -> bool {
+    sq == 36
+}
+fn is_square_37(sq: u8) -> bool {
+    sq == 37
+}
+fn is_square_38(sq: u8) -> bool {
+    sq == 38
+}
+fn is_square_39(sq: u8) -> bool {
+    sq == 39
+}
+fn is_square_40(sq: u8) -> bool {
+    sq == 40
+}
+fn is_square_41(sq: u8) -> bool {
+    sq == 41
+}
+fn is_square_42(sq: u8) -> bool {
+    sq == 42
+}
+fn is_square_43(sq: u8) -> bool {
+    sq == 43
+}
+fn is_square_44(sq: u8) -> bool {
+    sq == 44
+}
+fn is_square_45(sq: u8) -> bool {
+    sq == 45
+}
+fn is_square_46(sq: u8) -> bool {
+    sq == 46
+}
+fn is_square_47(sq: u8) -> bool {
+    sq == 47
+}
+fn is_square_48(sq: u8) -> bool {
+    sq == 48
+}
+fn is_square_49(sq: u8) -> bool {
+    sq == 49
+}
+fn is_square_50(sq: u8) -> bool {
+    sq == 50
+}
+fn is_square_51(sq: u8) -> bool {
+    sq == 51
+}
+fn is_square_52(sq: u8) -> bool {
+    sq == 52
+}
+fn is_square_53(sq: u8) -> bool {
+    sq == 53
+}
+fn is_square_54(sq: u8) -> bool {
+    sq == 54
+}
+fn is_square_55(sq: u8) -> bool {
+    sq == 55
+}
+fn is_square_56(sq: u8) -> bool {
+    sq == 56
+}
+fn is_square_57(sq: u8) -> bool {
+    sq == 57
+}
+fn is_square_58(sq: u8) -> bool {
+    sq == 58
+}
+fn is_square_59(sq: u8) -> bool {
+    sq == 59
+}
+fn is_square_60(sq: u8) -> bool {
+    sq == 60
+}
+fn is_square_61(sq: u8) -> bool {
+    sq == 61
+}
+fn is_square_62(sq: u8) -> bool {
+    sq == 62
+}
+fn is_square_63(sq: u8) -> bool {
+    sq == 63
+}
 fn draw_menu() -> Option<Level> {
     let levels = [Level::Easy, Level::Medium, Level::Hard, Level::Expert];
     draw_text("rust-chess", 250.0, 140.0, 80.0, WHITE);
@@ -269,22 +597,64 @@ fn draw_menu() -> Option<Level> {
 async fn main() {
     let navy = Color::from_rgba(12, 24, 56, 255);
     let mut game: Option<Game> = None;
-let mut human_side = Side::White; let mut two_player = false;
+    let mut human_side = Side::White;
+    let mut two_player = false;
     loop {
         clear_background(navy);
         match game.as_mut() {
             None => {
-if is_key_pressed(KeyCode::S) { human_side = if human_side == Side::White { Side::Black } else { Side::White }; } if is_key_pressed(KeyCode::T) { two_player = !two_player; }
-draw_text(if human_side == Side::White { "Play as White (S to switch)" } else { "Play as Black (S to switch)" }, 250.0, 190.0, 28.0, WHITE); draw_text(if two_player { "Two players (T to switch)" } else { "Vs computer (T to switch)" }, 250.0, 150.0, 28.0, WHITE);
+                if is_key_pressed(KeyCode::S) {
+                    human_side = if human_side == Side::White {
+                        Side::Black
+                    } else {
+                        Side::White
+                    };
+                }
+                if is_key_pressed(KeyCode::T) {
+                    two_player = !two_player;
+                }
+                draw_text(
+                    if human_side == Side::White {
+                        "Play as White (S to switch)"
+                    } else {
+                        "Play as Black (S to switch)"
+                    },
+                    250.0,
+                    190.0,
+                    28.0,
+                    WHITE,
+                );
+                draw_text(
+                    if two_player {
+                        "Two players (T to switch)"
+                    } else {
+                        "Vs computer (T to switch)"
+                    },
+                    250.0,
+                    150.0,
+                    28.0,
+                    WHITE,
+                );
                 if let Some(level) = draw_menu() {
                     game = Some(Game::new(level, human_side));
                 }
             }
             Some(g) => {
-                if two_player { g.human = g.board.side; } draw_board(g);
-                rust_chess::hints::draw_hints(&mut g.board, g.selected, ORIGIN_X, ORIGIN_Y, CELL, g.human == Side::Black);
+                if two_player {
+                    g.human = g.board.side;
+                }
+                draw_board(g);
+                rust_chess::hints::draw_hints(
+                    &mut g.board,
+                    g.selected,
+                    ORIGIN_X,
+                    ORIGIN_Y,
+                    CELL,
+                    g.human == Side::Black,
+                );
                 rust_chess::status::draw_status(g.board.side == g.human, g.result.is_some());
-                if let Some(text) = &g.result { draw_rectangle(100.0, 556.0, 600.0, 96.0, Color::new(0.0, 0.0, 0.0, 0.75));
+                if let Some(text) = &g.result {
+                    draw_rectangle(100.0, 556.0, 600.0, 96.0, Color::new(0.0, 0.0, 0.0, 0.75));
                     draw_text(text, 120.0, 620.0, 36.0, WHITE);
                     draw_text("Press Esc for menu", 420.0, 620.0, 28.0, WHITE);
                     draw_text("N for a new game", 420.0, 590.0, 28.0, WHITE);
@@ -301,10 +671,18 @@ draw_text(if human_side == Side::White { "Play as White (S to switch)" } else { 
                     next_frame().await;
                     continue;
                 }
+                if is_key_pressed(KeyCode::U) {
+                    g.undo(if two_player { 1 } else { 2 });
+                }
+                if is_key_pressed(KeyCode::R) {
+                    g.resign();
+                }
                 if is_key_pressed(KeyCode::Escape) {
                     game = None;
                 } else {
-                    if !two_player { g.engine_turn(); }
+                    if !two_player {
+                        g.engine_turn();
+                    }
                 }
             }
         }

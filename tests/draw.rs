@@ -44,3 +44,17 @@ fn fifty_move_rule_triggers_at_one_hundred_plies() {
     shuffle(&mut b, &mut keys);
     assert!(is_fifty_move(&b));
 }
+#[test]
+fn unmaking_plies_restores_earlier_position_keys() {
+    let mut b = Board::startpos();
+    let mut keys = vec![position_key(&b)];
+    shuffle(&mut b, &mut keys);
+    for _ in 0..2 {
+        b.unmake_move();
+        keys.pop();
+    }
+    assert_eq!(keys.len(), 3);
+    assert_eq!(keys.last().unwrap(), &position_key(&b));
+    assert_eq!(keys[2], position_key(&b));
+    assert!(!is_threefold(&keys));
+}
