@@ -93,3 +93,19 @@ let rook = Board::from_fen("4k3/8/8/8/8/8/8/R3K3 w - - 0 1").unwrap();
 let both = Board::from_fen("4k3/8/8/8/8/8/8/R1B1K3 w - - 0 1").unwrap();
 assert!(both.evaluate() > rook.evaluate());
 }
+
+
+#[test]
+fn extra_rook_is_positive_for_its_owner() { let b = Board::from_fen("4k3/8/8/8/8/8/8/R3K3 w - - 0 1").unwrap(); assert!(b.evaluate() > 0); }
+
+#[test]
+fn queen_beats_rook_in_plain_eval() { let q = Board::from_fen("4k3/8/8/8/8/8/8/Q3K3 w - - 0 1").unwrap(); let r = Board::from_fen("4k3/8/8/8/8/8/8/R3K3 w - - 0 1").unwrap(); assert!(q.evaluate() > r.evaluate()); }
+
+#[test]
+fn black_extra_rook_is_negative_for_white_to_move() { let b = Board::from_fen("r3k3/8/8/8/8/8/8/4K3 w - - 0 1").unwrap(); assert!(b.evaluate() < 0); }
+
+#[test]
+fn black_extra_rook_is_positive_for_black_to_move() { let b = Board::from_fen("r3k3/8/8/8/8/8/8/4K3 b - - 0 1").unwrap(); assert!(b.evaluate() > 0); }
+
+#[test]
+fn extra_knight_and_extra_bishop_are_both_positive() { let n = Board::from_fen("4k3/8/8/8/8/8/8/N3K3 w - - 0 1").unwrap(); let b = Board::from_fen("4k3/8/8/8/8/8/8/B3K3 w - - 0 1").unwrap(); assert!(n.evaluate() > 0); assert!(b.evaluate() > 0); }
