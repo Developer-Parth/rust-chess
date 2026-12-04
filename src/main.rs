@@ -2,7 +2,7 @@ mod pieces;
 use macroquad::prelude::*;
 use rust_chess::board::Board;
 use rust_chess::level::Level;
-use rust_chess::types::{Color as Side, PieceKind};
+use rust_chess::types::{Color as Side, Move, PieceKind};
 
 const CELL: f32 = 70.0;
 const ORIGIN_X: f32 = 120.0;
@@ -25,6 +25,7 @@ struct Game {
     selected: Option<u8>,
     result: Option<String>,
     keys: Vec<String>,
+    pending: Option<(u8, u8)>,
 }
 
 impl Game {
@@ -36,10 +37,12 @@ impl Game {
             selected: None,
             result: None,
             keys: vec![rust_chess::draw::position_key(&Board::startpos())],
+            pending: None,
         }
     }
     fn undo(&mut self, plies: usize) {
         for _ in 0..plies {
+            self.pending = None;
             if !self.board.history.is_empty() {
                 self.board.unmake_move();
                 self.keys.pop();
@@ -83,10 +86,20 @@ impl Game {
     }
 
     fn click(&mut self, sq: u8) {
-        if self.result.is_some() || self.board.side != self.human {
+        if self.result.is_some() || self.board.side != self.human || self.pending.is_some() {
             return;
         }
         if let Some(from) = self.selected {
+            if self
+                .board
+                .legal_moves()
+                .iter()
+                .any(|m| m.from == from && m.to == sq && m.promotion.is_some())
+            {
+                self.pending = Some((from, sq));
+                self.selected = None;
+                return;
+            }
             let moves = self.board.legal_moves();
             let found = moves.iter().find(|m| {
                 m.from == from && m.to == sq && m.promotion.is_none_or(|p| p == PieceKind::Queen)
@@ -103,6 +116,12 @@ impl Game {
             _ => self.selected = None,
         }
     }
+    fn promote(&mut self, piece: PieceKind) {
+        if let Some((from, to)) = self.pending.take() {
+            self.board.make_move(Move::with_promotion(from, to, piece));
+            self.refresh_result();
+        }
+    }
     fn engine_turn(&mut self) {
         if self.result.is_none() && self.board.side != self.human {
             if let Some(m) = self.board.choose_move(self.level) {
@@ -112,7 +131,6 @@ impl Game {
         }
     }
 }
-
 fn square_at(x: f32, y: f32, human: Side) -> Option<u8> {
     let f = ((x - ORIGIN_X) / CELL).floor();
     let r = ((y - ORIGIN_Y) / CELL).floor();
@@ -127,6 +145,19 @@ fn square_at(x: f32, y: f32, human: Side) -> Option<u8> {
 }
 
 fn draw_board(game: &Game) {
+    fn draw_picker(game: &Game) {
+        if game.pending.is_some() {
+            draw_rectangle(
+                220.0,
+                250.0,
+                360.0,
+                110.0,
+                Color::new(0.08, 0.08, 0.1, 0.95),
+            );
+            draw_text("Promote to:", 240.0, 285.0, 30.0, WHITE);
+            draw_text("Q   R   B   N", 240.0, 330.0, 40.0, SELECT_TINT);
+        }
+    }
     let light = Color::from_rgba(226, 232, 245, 255);
     let dark = Color::from_rgba(70, 100, 160, 255);
     for sq in 0..64u8 {
@@ -159,6 +190,7 @@ fn draw_board(game: &Game) {
             crate::pieces::draw_piece(white, letter, x + 5.0, y + 5.0, CELL - 10.0);
         }
     }
+    draw_picker(game);
 }
 
 fn square_name(sq: u8) -> String {
@@ -671,10 +703,22 @@ async fn main() {
                     next_frame().await;
                     continue;
                 }
-                if is_key_pressed(KeyCode::U) {
+                if g.pending.is_some() {
+                    for (k, p) in [
+                        (KeyCode::Q, PieceKind::Queen),
+                        (KeyCode::R, PieceKind::Rook),
+                        (KeyCode::B, PieceKind::Bishop),
+                        (KeyCode::N, PieceKind::Knight),
+                    ] {
+                        if is_key_pressed(k) {
+                            g.promote(p);
+                        }
+                    }
+                }
+                if is_key_pressed(KeyCode::U) && g.pending.is_none() {
                     g.undo(if two_player { 1 } else { 2 });
                 }
-                if is_key_pressed(KeyCode::R) {
+                if is_key_pressed(KeyCode::R) && g.pending.is_none() {
                     g.resign();
                 }
                 if is_key_pressed(KeyCode::Escape) {
