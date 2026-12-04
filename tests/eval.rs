@@ -8,6 +8,8 @@ assert_eq!(Board::startpos().evaluate(), 0);
 #[test]
 fn bare_kings_evaluate_to_zero() {
 
+#[test] fn developed_knight_scores_above_home_knight() { let home = Board::from_fen("4k3/8/8/8/8/8/8/4KN2 w - - 0 1").unwrap(); let out = Board::from_fen("4k3/8/8/8/8/5N2/8/4K3 w - - 0 1").unwrap(); assert_eq!(home.development_bonus(), 0); assert_eq!(out.development_bonus(), 15); assert_eq!(Board::startpos().development_bonus(), 0); }
+
 #[test] fn bishop_pair_beats_bishop_and_knight() { let pair = Board::from_fen("4k3/8/8/8/8/8/8/2B1KB2 w - - 0 1").unwrap(); let mixed = Board::from_fen("4k3/8/8/8/8/8/8/2B1KN2 w - - 0 1").unwrap(); assert_eq!(pair.bishop_pair_bonus(), 40); assert_eq!(mixed.bishop_pair_bonus(), 0); assert!(pair.evaluate() > mixed.evaluate() + 40); }
 let b = Board::from_fen("4k3/8/8/8/8/8/8/4K3 w - - 0 1").unwrap();
 assert_eq!(b.evaluate(), 0);

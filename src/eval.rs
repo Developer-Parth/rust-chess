@@ -50,11 +50,13 @@ impl Board {
             }
         }
 score += self.bishop_pair_bonus();
+score += self.development_bonus();
         if self.side == Color::White {
             score
         } else {
             -score
-        }
-    }
+     }  
+}
+pub fn development_bonus(&self) -> i32 { let mut s = 0; for sq in 0..64u8 { if let Some(p) = self.piece_at(sq) { if p.kind == PieceKind::Knight || p.kind == PieceKind::Bishop { let home = if p.color == Color::White { 0 } else { 7 }; if (sq / 8) as i32 != home { if p.color == Color::White { s += 15; } else { s -= 15; } } } } } s }
 pub fn bishop_pair_bonus(&self) -> i32 { let mut w = 0; let mut b = 0; for sq in 0..64u8 { if let Some(p) = self.piece_at(sq) { if p.kind == PieceKind::Bishop { if p.color == Color::White { w += 1; } else { b += 1; } } } } (if w >= 2 { 40 } else { 0 }) - (if b >= 2 { 40 } else { 0 }) }
 }
