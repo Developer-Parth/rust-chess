@@ -105,3 +105,16 @@ fn fen_missing_fields_is_rejected_cleanly() {
 assert!(Board::from_fen("8/8/8/8/8/8/8/8").is_err());
 assert!(Board::from_fen("").is_err());
 }
+
+
+#[test]
+fn partial_castling_rights_round_trip() { let f = "r3k2r/8/8/8/8/8/8/R3K2R w Kq - 0 1"; assert_eq!(Board::from_fen(f).unwrap().to_fen(), f); }
+
+#[test]
+fn no_castling_rights_round_trip_as_dash() { let f = "r3k2r/8/8/8/8/8/8/R3K2R b - - 12 40"; assert_eq!(Board::from_fen(f).unwrap().to_fen(), f); }
+
+#[test]
+fn unknown_side_to_move_is_rejected() { assert!(Board::from_fen("4k3/8/8/8/8/8/8/4K3 x - - 0 1").is_err()); }
+
+#[test]
+fn lone_kings_fen_round_trips() { let f = "4k3/8/8/8/8/8/8/4K3 w - - 0 1"; assert_eq!(Board::from_fen(f).unwrap().to_fen(), f); }
