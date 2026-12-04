@@ -1,0 +1,48 @@
+use rust_chess::board::Board;
+
+fn from_square(fen: &str, prefix: &str) -> usize {
+let mut b = Board::from_fen(fen).unwrap();
+b.legal_moves().iter().filter(|m| m.to_uci().starts_with(prefix)).count()
+}
+
+#[test]
+fn knight_move_counts() {
+assert_eq!(from_square("4k3/8/8/8/3N4/8/8/4K3 w - - 0 1", "d4"), 8);
+assert_eq!(from_square("4k3/8/8/8/8/8/8/N3K3 w - - 0 1", "a1"), 2);
+assert_eq!(from_square("4k3/8/8/8/8/8/8/1N2K3 w - - 0 1", "b1"), 3);
+}
+
+#[test]
+fn sliding_piece_move_counts() {
+assert_eq!(from_square("4k3/8/8/8/3B4/8/8/4K3 w - - 0 1", "d4"), 13);
+assert_eq!(from_square("4k3/8/8/8/3R4/8/8/4K3 w - - 0 1", "d4"), 14);
+assert_eq!(from_square("4k3/8/8/8/3Q4/8/8/4K3 w - - 0 1", "d4"), 27);
+assert_eq!(from_square("4k3/8/8/8/8/8/8/R3K3 w - - 0 1", "a1"), 10);
+}
+
+#[test]
+fn pawn_move_counts() {
+assert_eq!(from_square("4k3/8/8/8/8/8/4P3/K7 w - - 0 1", "e2"), 2);
+assert_eq!(from_square("4k3/8/8/8/8/4p3/4P3/K7 w - - 0 1", "e2"), 0);
+assert_eq!(from_square("4k3/8/8/8/8/3p1p2/4P3/K7 w - - 0 1", "e2"), 4);
+assert_eq!(from_square("4k3/4p3/8/8/8/8/8/K7 b - - 0 1", "e7"), 2);
+assert_eq!(from_square("4k3/8/8/8/8/4P3/8/K7 w - - 0 1", "e3"), 1);
+}
+
+#[test]
+fn king_move_counts() {
+assert_eq!(from_square("4k3/8/8/8/8/8/8/K7 w - - 0 1", "a1"), 3);
+assert_eq!(from_square("4k3/8/8/8/8/8/8/3K4 w - - 0 1", "d1"), 5);
+assert_eq!(from_square("4k3/8/8/8/3K4/8/8/8 w - - 0 1", "d4"), 8);
+assert_eq!(from_square("4k3/8/8/8/8/8/r7/K7 w - - 0 1", "a1"), 2);
+}
+
+#[test]
+fn pinned_piece_cannot_leave_the_line() {
+let fen = "4k3/8/8/8/8/8/4R3/r3K3 w - - 0 1";
+assert_eq!(from_square(fen, "e2"), 0);
+let pinned = "4r1k1/8/8/8/8/8/4N3/4K3 w - - 0 1";
+assert_eq!(from_square(pinned, "e2"), 0);
+let rook = "4r1k1/8/8/8/8/8/4R3/4K3 w - - 0 1";
+assert_eq!(from_square(rook, "e2"), 6);
+}
