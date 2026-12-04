@@ -46,3 +46,10 @@ assert_eq!(from_square(pinned, "e2"), 0);
 let rook = "4r1k1/8/8/8/8/8/4R3/4K3 w - - 0 1";
 assert_eq!(from_square(rook, "e2"), 6);
 }
+
+#[test]
+fn knight_and_bishop_move_counts() {
+assert_eq!(from_square("4k3/8/8/8/3N4/8/8/K7 w - - 0 1", "d4"), 8);
+assert_eq!(from_square("4k3/8/8/8/8/8/8/N6K w - - 0 1", "a1"), 2);
+assert_eq!(from_square("4k3/8/8/8/3B4/8/8/7K w - - 0 1", "d4"), 13);
+}
