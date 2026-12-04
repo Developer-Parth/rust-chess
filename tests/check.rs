@@ -70,3 +70,21 @@ let m = b.parse_move("a1a2").unwrap_or_else(|| b.parse_move("e1d1").unwrap());
 b.make_move(m);
 assert!(!b.in_check());
 }
+
+#[test]
+fn bishop_gives_check_along_diagonal() { let b = Board::from_fen("4k3/8/8/8/B7/8/8/4K3 b - - 0 1").unwrap(); assert!(b.in_check()); }
+
+#[test]
+fn knight_gives_check_from_a_distance() { let b = Board::from_fen("4k3/8/3N4/8/8/8/8/4K3 b - - 0 1").unwrap(); assert!(b.in_check()); }
+
+#[test]
+fn pawn_attacks_diagonally_for_check() { let b = Board::from_fen("4k3/3P4/8/8/8/8/8/4K3 b - - 0 1").unwrap(); assert!(b.in_check()); }
+
+#[test]
+fn lone_kings_are_not_in_check() { let b = Board::from_fen("4k3/8/8/8/8/8/8/4K3 w - - 0 1").unwrap(); assert!(!b.in_check()); }
+
+#[test]
+fn blocked_rook_line_gives_no_check() { let b = Board::from_fen("4r2k/8/8/8/4P3/8/8/4K3 w - - 0 1").unwrap(); assert!(!b.in_check()); }
+
+#[test]
+fn queen_gives_check_on_long_diagonal() { let b = Board::from_fen("7k/8/8/8/8/8/8/Q3K3 b - - 0 1").unwrap(); assert!(b.in_check()); }
