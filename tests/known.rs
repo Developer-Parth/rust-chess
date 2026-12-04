@@ -36,3 +36,9 @@ assert_eq!(count(PROMOS, 1), 6);
 assert_eq!(count(PROMOS, 2), 264);
 assert_eq!(count(PROMOS, 3), 9467);
 }
+
+#[test]
+fn endgame_and_promotion_depth_four() {
+assert_eq!(count(ENDGAME, 4), 43238);
+assert_eq!(count(PROMOS, 4), 422333);
+}
