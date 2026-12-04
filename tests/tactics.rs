@@ -89,3 +89,15 @@ let mut b = board("7k/8/8/8/8/8/p7/4K3 b - - 0 1");
 let r = b.search(3);
 assert!(r.best.unwrap().to_uci().starts_with("a2a1"));
 }
+
+#[test]
+fn black_back_rank_mate_is_found() { let mut b = board("r3k3/8/8/8/8/8/5PPP/6K1 b - - 0 1"); let r = b.search(2); assert_eq!(r.best.unwrap().to_uci(), "a8a1"); }
+
+#[test]
+fn fools_mate_leaves_no_legal_moves() { let mut b = board("rnb1kbnr/pppp1ppp/8/4p3/6Pq/5P2/PPPPP2P/RNBQKBNR w KQkq - 1 3"); assert!(b.in_check()); assert!(b.legal_moves().is_empty()); }
+
+#[test]
+fn king_attacked_by_loose_rook_can_capture_it() { let mut b = board("4k3/8/8/8/8/8/4r3/4K3 w - - 0 1"); assert!(b.in_check()); assert!(b.legal_moves().iter().any(|m| m.to_uci() == "e1e2")); }
+
+#[test]
+fn startpos_search_returns_a_move() { let mut b = Board::startpos(); let r = b.search(2); assert!(r.best.is_some()); }
