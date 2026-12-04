@@ -113,3 +113,9 @@ fn extra_knight_and_extra_bishop_are_both_positive() { let n = Board::from_fen("
 fn two_knights_beat_one_knight() { let two = Board::from_fen("4k3/8/8/8/8/8/8/2N1KN2 w - - 0 1").unwrap(); let one = Board::from_fen("4k3/8/8/8/8/8/8/4KN2 w - - 0 1").unwrap(); assert!(two.evaluate() > one.evaluate()); }
 #[test]
 fn two_bishops_beat_one_bishop() { let two = Board::from_fen("4k3/8/8/8/8/8/8/2B1KB2 w - - 0 1").unwrap(); let one = Board::from_fen("4k3/8/8/8/8/8/8/4KB2 w - - 0 1").unwrap(); assert!(two.evaluate() > one.evaluate()); }
+
+#[test]
+fn mirrored_rook_advantage_scores_equal() { let w = Board::from_fen("4k3/8/8/8/8/8/8/R3K3 w - - 0 1").unwrap(); let b = Board::from_fen("r3k3/8/8/8/8/8/8/4K3 b - - 0 1").unwrap(); assert_eq!(w.evaluate(), b.evaluate()); }
+
+#[test]
+fn queen_down_is_negative_for_side_to_move() { let b = Board::from_fen("4k3/8/8/8/8/8/8/3QK3 b - - 0 1").unwrap(); assert!(b.evaluate() < 0);  }
