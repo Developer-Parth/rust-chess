@@ -229,3 +229,15 @@ fn divide_counts_sum_to_perft() {
     let total: u64 = b.divide(2).into_iter().map(|pair| pair.1).sum();
     assert_eq!(total, 2039);
 }
+
+#[test]
+fn position_five_perft_depth_one() {
+let mut b = Board::from_fen("rnbq1k1r/pp1Pbppp/2p5/8/2B5/8/PPP1NnPP/RNBQK2R w KQ - 1 8").unwrap();
+assert_eq!(b.perft(1), 44);
+}
+
+#[test]
+fn position_five_perft_depth_two() {
+let mut b = Board::from_fen("rnbq1k1r/pp1Pbppp/2p5/8/2B5/8/PPP1NnPP/RNBQK2R w KQ - 1 8").unwrap();
+assert_eq!(b.perft(2), 1486);
+}
