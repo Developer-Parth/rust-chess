@@ -106,3 +106,12 @@ let r = b.search(3);
 assert!(r.nodes > 0);
 assert_eq!(b.to_fen(), before);
 }
+
+#[test]
+fn startpos_search_returns_a_move() { let mut b = Board::startpos(); assert!(b.search(2).best.is_some()); }
+
+#[test]
+fn search_checkmated_side_has_no_best_move() { let mut b = Board::from_fen("rnb1kbnr/pppp1ppp/8/4p3/6Pq/5P2/PPPPP2P/RNBQKBNR w KQkq - 1 3").unwrap(); assert!(b.search(2).best.is_none()); }
+
+#[test]
+fn deeper_search_keeps_fen_unchanged() { let mut b = Board::startpos(); let before = b.to_fen(); b.search(3); assert_eq!(b.to_fen(), before); }
