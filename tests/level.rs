@@ -138,3 +138,9 @@ fn every_level_finds_legal_move_in_pawn_endgame() { for level in [Level::Easy, L
 
 #[test]
 fn choose_move_does_not_change_position() { let mut b = Board::startpos(); let before = b.to_fen(); let _ = b.choose_move(Level::Expert); assert_eq!(b.to_fen(), before); }
+
+#[test]
+fn every_level_returns_legal_move_with_promotion_available() { for level in [Level::Easy, Level::Medium, Level::Hard, Level::Expert] { let mut b = Board::from_fen("4k3/P7/8/8/8/8/8/4K3 w - - 0 1").unwrap(); let m = b.choose_move(level).unwrap(); assert!(b.legal_moves().contains(&m)); } }
+
+#[test]
+fn every_level_returns_legal_move_with_black_castling_available() { for level in [Level::Easy, Level::Medium, Level::Hard, Level::Expert] { let mut b = Board::from_fen("r3k2r/8/8/8/8/8/8/4K3 b kq - 0 1").unwrap(); let m = b.choose_move(level).unwrap(); assert!(b.legal_moves().contains(&m)); } }
