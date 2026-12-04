@@ -26,3 +26,29 @@ let mut b = Board::from_fen("4k3/8/8/8/8/8/4r3/4K3 w - - 0 1").unwrap();
 assert!(b.in_check());
 assert!(!b.legal_moves().is_empty());
 }
+
+#[test]
+fn double_check_only_king_moves() {
+    let mut b = Board::from_fen("4k3/8/8/7b/8/8/4K3/4r3 w - - 0 1").unwrap();
+    assert!(b.in_check());
+    assert!(!b.legal_moves().is_empty());
+    assert!(b.legal_moves().iter().all(|m| m.to_uci().starts_with("e2")));
+}
+
+#[test]
+fn discovered_check_when_blocker_moves() {
+    let mut b = Board::from_fen("4k3/8/8/8/8/8/4N3/K3R3 w - - 0 1").unwrap();
+    assert!(!b.in_check());
+    let m = b.parse_move("e2d4").unwrap();
+    b.make_move(m);
+    assert!(b.in_check());
+}
+
+#[test]
+fn king_captures_undefended_checker() {
+    let mut b = Board::from_fen("4k3/8/8/8/8/8/4r3/4K3 w - - 0 1").unwrap();
+    assert!(b.in_check());
+    let m = b.parse_move("e1e2").unwrap();
+    b.make_move(m);
+    assert!(!b.in_check());
+}
