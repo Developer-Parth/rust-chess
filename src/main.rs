@@ -158,7 +158,7 @@ fn draw_board(game: &Game) {
             draw_text("Q   R   B   N", 240.0, 330.0, 40.0, SELECT_TINT);
         }
     }
-    let light = Color::from_rgba(226, 232, 245, 255);
+    let light = Color::from_rgba(160, 178, 212, 255);
     let dark = Color::from_rgba(70, 100, 160, 255);
     for sq in 0..64u8 {
         let f = (sq % 8) as f32;
