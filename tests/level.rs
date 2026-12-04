@@ -129,3 +129,12 @@ let u = b.choose_move(level).unwrap().to_uci();
 assert!(b.legal_moves().iter().any(|m| m.to_uci() == u));
 }
 }
+
+#[test]
+fn expert_captures_hanging_knight() { let mut b = Board::from_fen("4k3/8/8/8/8/n7/8/R3K3 w - - 0 1").unwrap(); assert_eq!(b.choose_move(Level::Expert).unwrap().to_uci(), "a1a3"); }
+
+#[test]
+fn every_level_finds_legal_move_in_pawn_endgame() { for level in [Level::Easy, Level::Medium, Level::Hard, Level::Expert] { let mut b = Board::from_fen("4k3/8/8/8/8/8/4P3/4K3 w - - 0 1").unwrap(); let u = b.choose_move(level).unwrap().to_uci(); assert!(b.legal_moves().iter().any(|m| m.to_uci() == u)); } }
+
+#[test]
+fn choose_move_does_not_change_position() { let mut b = Board::startpos(); let before = b.to_fen(); let _ = b.choose_move(Level::Expert); assert_eq!(b.to_fen(), before); }
