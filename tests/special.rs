@@ -96,3 +96,16 @@ fn rook_move_loses_one_castling_right() { let after = play("r3k2r/8/8/8/8/8/8/R3
 
 #[test]
 fn black_double_push_sets_en_passant_square() { let after = play("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 0 1", "e7e5"); assert_eq!(after, "rnbqkbnr/pppp1ppp/8/4p3/8/8/PPPPPPPP/RNBQKBNR w KQkq e6 0 2"); }
+
+
+#[test]
+fn capturing_corner_rook_strips_both_castling_rights() {
+let after = play("r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1", "a1a8");
+assert_eq!(after, "R3k2r/8/8/8/8/8/8/4K2R b Kk - 0 1");
+}
+
+#[test]
+fn en_passant_capture_removes_pawn_and_clears_square() {
+let after = play("4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1", "e5d6");
+assert_eq!(after, "4k3/8/3P4/8/8/8/8/4K3 b - - 0 1");
+}
