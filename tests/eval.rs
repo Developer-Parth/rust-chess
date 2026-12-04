@@ -62,3 +62,18 @@ let black = Board::from_fen("4k3/p7/8/8/8/8/8/4K3 w - - 0 1").unwrap();
 assert!(white.evaluate() > 0);
 assert!(black.evaluate() < 0);
 }
+
+#[test]
+fn bare_kings_score_is_exactly_zero() { assert_eq!(Board::from_fen("4k3/8/8/8/8/8/8/4K3 w - - 0 1").unwrap().evaluate(), 0); }
+
+#[test]
+fn startpos_is_roughly_balanced() { assert!(Board::startpos().evaluate().abs() < 100); }
+
+#[test]
+fn two_rooks_beat_one_rook() { let two = Board::from_fen("4k3/8/8/8/8/8/8/R2RK3 w - - 0 1").unwrap(); let one = Board::from_fen("4k3/8/8/8/8/8/8/3RK3 w - - 0 1").unwrap(); assert!(two.evaluate() > one.evaluate()); }
+
+#[test]
+fn mirrored_material_scores_equal() { let w = Board::from_fen("4k3/8/8/8/8/8/8/3QK3 w - - 0 1").unwrap(); let b = Board::from_fen("3qk3/8/8/8/8/8/8/4K3 b - - 0 1").unwrap(); assert_eq!(w.evaluate(), b.evaluate()); }
+
+#[test]
+fn down_a_queen_is_negative_for_mover() { let b = Board::from_fen("3qk3/8/8/8/8/8/8/4K3 w - - 0 1").unwrap(); assert!(b.evaluate() < 0); }
