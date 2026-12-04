@@ -128,3 +128,6 @@ assert!(b.is_attacked(18, Color::White));
 assert!(b.is_attacked(20, Color::White));
 assert!(!b.is_attacked(19, Color::White));
 }
+
+#[test]
+fn rook_attack_stops_at_first_enemy_piece_on_file() { let b = board("4k3/8/8/8/p7/8/8/R6K w - - 0 1"); assert!(b.is_attacked(24, Color::White)); assert!(!b.is_attacked(32, Color::White)); assert!(b.is_attacked(6, Color::White)); assert!(!b.is_attacked(9, Color::White)); }
