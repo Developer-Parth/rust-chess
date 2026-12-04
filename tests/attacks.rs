@@ -1,0 +1,70 @@
+use rust_chess::board::{offset, Board};
+use rust_chess::types::*;
+
+fn board(fen: &str) -> Board {
+Board::from_fen(fen).unwrap()
+}
+
+#[test]
+fn start_position_attacks() {
+let b = Board::startpos();
+assert!(b.is_attacked(20, Color::White));
+assert!(!b.is_attacked(36, Color::White));
+assert!(b.is_attacked(44, Color::Black));
+assert!(!b.is_attacked(28, Color::Black));
+}
+
+#[test]
+fn rook_attack_stops_at_blockers() {
+let b = board("4k3/8/8/8/8/8/8/R3K3 w - - 0 1");
+assert!(b.is_attacked(56, Color::White));
+assert!(b.is_attacked(3, Color::White));
+assert!(!b.is_attacked(9, Color::White));
+assert!(b.is_attacked(2, Color::White));
+}
+
+#[test]
+fn knight_attacks_eight_squares() {
+let b = board("4k3/8/8/8/3N4/8/8/4K3 w - - 0 1");
+for sq in [44u8, 42, 37, 33, 21, 17, 12, 10] {
+assert!(b.is_attacked(sq, Color::White));
+}
+assert!(!b.is_attacked(28, Color::White));
+assert!(!b.is_attacked(35, Color::White));
+}
+
+#[test]
+fn pawn_attacks_diagonally_only() {
+let b = board("4k3/8/8/8/8/3p4/8/4K3 w - - 0 1");
+assert!(b.is_attacked(10, Color::Black));
+assert!(b.is_attacked(12, Color::Black));
+assert!(!b.is_attacked(11, Color::Black));
+assert!(!b.king_attacked(Color::White));
+}
+
+#[test]
+fn pawn_next_to_king_gives_check() {
+let b = board("4k3/8/8/8/8/8/3p4/4K3 w - - 0 1");
+assert!(b.king_attacked(Color::White));
+assert!(b.in_check());
+assert!(!b.king_attacked(Color::Black));
+}
+
+#[test]
+fn piece_lookup_and_king_squares() {
+let b = Board::startpos();
+assert_eq!(b.piece_at(0).unwrap().to_fen_char(), 'R');
+assert_eq!(b.piece_at(60).unwrap().to_fen_char(), 'k');
+assert!(b.piece_at(27).is_none());
+assert_eq!(b.king_square(Color::White), Some(4));
+assert_eq!(b.king_square(Color::Black), Some(60));
+}
+
+#[test]
+fn offset_moves_by_file_and_rank() {
+assert_eq!(offset(0, 1, 1), Some(9));
+assert_eq!(offset(0, -1, 0), None);
+assert_eq!(offset(63, 1, 0), None);
+assert_eq!(offset(63, 0, 1), None);
+assert_eq!(offset(28, -1, -1), Some(19));
+}
