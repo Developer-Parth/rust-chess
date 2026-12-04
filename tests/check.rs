@@ -123,3 +123,9 @@ fn queen_gives_check_along_open_file() { let b = Board::from_fen("k3q3/8/8/8/8/8
 fn queen_checks_along_open_rank() { let b = Board::from_fen("4k3/8/8/8/8/8/8/q3K3 w - - 0 1").unwrap(); assert!(b.in_check()); }
 #[test]
 fn blocked_queen_rank_gives_no_check() { let b = Board::from_fen("4k3/8/8/8/8/8/8/q1B1K3 w - - 0 1").unwrap(); assert!(!b.in_check()); }
+
+#[test]
+fn knight_on_f6_checks_king_on_e8() { let b = Board::from_fen("4k3/8/5N2/8/8/8/8/4K3 b - - 0 1").unwrap(); assert!(b.in_check()); }
+
+#[test]
+fn bishop_check_is_blocked_by_pawn_on_d7() { let b = Board::from_fen("4k3/3p4/8/8/B7/8/8/4K3 b - - 0 1").unwrap(); assert!(!b.in_check()); }
