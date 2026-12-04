@@ -93,3 +93,15 @@ assert_eq!(Board::from_fen(f).unwrap().to_fen(), f);
 fn oversized_rank_is_rejected() {
 assert!(Board::from_fen("rnbqkbnrr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1").is_err());
 }
+
+#[test]
+fn fen_roundtrip_keeps_en_passant_square_field() {
+let f = "rnbqkbnr/ppp1pppp/8/3pP3/8/8/PPPP1PPP/RNBQKBNR w KQkq d6 0 3";
+assert_eq!(Board::from_fen(f).unwrap().to_fen(), f);
+}
+
+#[test]
+fn fen_missing_fields_is_rejected_cleanly() {
+assert!(Board::from_fen("8/8/8/8/8/8/8/8").is_err());
+assert!(Board::from_fen("").is_err());
+}
