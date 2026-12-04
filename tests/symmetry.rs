@@ -97,4 +97,9 @@ fn queen_outvalues_bishop_and_knight_in_symmetry_eval() { let queen = eval("4k3/
 fn two_rooks_outvalue_one_rook_in_symmetry_eval() { let two = eval("4k3/8/8/8/8/8/8/R3K2R w - - 0 1"); let one = eval("4k3/8/8/8/8/8/8/R3K3 w - - 0 1"); assert!(two > one); }
 
 #[test]
+
 fn knight_and_bishop_are_both_positive_in_symmetry_eval() { let bare = eval("4k3/8/8/8/8/8/8/4K3 w - - 0 1"); let knight = eval("4k3/8/8/8/8/8/8/N3K3 w - - 0 1"); let bishop = eval("4k3/8/8/8/8/8/8/B3K3 w - - 0 1"); assert!(knight > bare); assert!(bishop > bare); }
+#[test]
+fn mirrored_lone_rook_scores_equal_for_each_side() { let white = eval("4k3/8/8/8/8/8/1R6/4K3 w - - 0 1"); let black = eval("4k3/1r6/8/8/8/8/8/4K3 b - - 0 1"); assert_eq!(white, black); }
+#[test]
+fn mirrored_lone_queen_scores_equal_for_each_side() { let white = eval("4k3/8/8/8/8/8/1Q6/4K3 w - - 0 1"); let black = eval("4k3/1q6/8/8/8/8/8/4K3 b - - 0 1"); assert_eq!(white, black); }
