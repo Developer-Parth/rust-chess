@@ -176,6 +176,7 @@ fn is_c_file(sq: u8) -> bool { file_of(sq) == 2 }
 fn is_e_file(sq: u8) -> bool { file_of(sq) == 4 }
 fn is_d_file(sq: u8) -> bool { file_of(sq) == 3 }
 fn is_f_file(sq: u8) -> bool { file_of(sq) == 5 }
+fn is_h_file_sq(sq: u8) -> bool { file_of(sq) == 7 }
 fn draw_menu() -> Option<Level> {
     let levels = [Level::Easy, Level::Medium, Level::Hard, Level::Expert];
     draw_text("rust-chess", 250.0, 140.0, 80.0, WHITE);
