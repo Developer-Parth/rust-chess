@@ -109,3 +109,7 @@ fn black_extra_rook_is_positive_for_black_to_move() { let b = Board::from_fen("r
 
 #[test]
 fn extra_knight_and_extra_bishop_are_both_positive() { let n = Board::from_fen("4k3/8/8/8/8/8/8/N3K3 w - - 0 1").unwrap(); let b = Board::from_fen("4k3/8/8/8/8/8/8/B3K3 w - - 0 1").unwrap(); assert!(n.evaluate() > 0); assert!(b.evaluate() > 0); }
+#[test]
+fn two_knights_beat_one_knight() { let two = Board::from_fen("4k3/8/8/8/8/8/8/2N1KN2 w - - 0 1").unwrap(); let one = Board::from_fen("4k3/8/8/8/8/8/8/4KN2 w - - 0 1").unwrap(); assert!(two.evaluate() > one.evaluate()); }
+#[test]
+fn two_bishops_beat_one_bishop() { let two = Board::from_fen("4k3/8/8/8/8/8/8/2B1KB2 w - - 0 1").unwrap(); let one = Board::from_fen("4k3/8/8/8/8/8/8/4KB2 w - - 0 1").unwrap(); assert!(two.evaluate() > one.evaluate()); }
