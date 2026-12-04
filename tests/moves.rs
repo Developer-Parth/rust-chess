@@ -146,3 +146,9 @@ fn bishop_blocked_by_own_pawn() { let f = "4k3/8/8/8/8/2P5/1B6/4K3 w - - 0 1"; a
 
 #[test]
 fn pawn_blocked_by_piece_ahead_cannot_advance() { let f = "4k3/8/8/4p3/4P3/8/8/4K3 w - - 0 1"; assert!(!has(f, "e4e5")); assert!(!has(f, "e4d5")); }
+
+#[test]
+fn black_both_castles_are_generated() { let f = "r3k2r/8/8/8/8/8/8/4K3 b kq - 0 1"; assert!(has(f, "e8g8")); assert!(has(f, "e8c8")); }
+
+#[test]
+fn black_kingside_only_rights_exclude_queenside() { let f = "4k2r/8/8/8/8/8/8/4K3 b k - 0 1"; assert!(has(f, "e8g8")); assert!(!has(f, "e8c8")); }
