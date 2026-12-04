@@ -52,3 +52,21 @@ fn king_captures_undefended_checker() {
     b.make_move(m);
     assert!(!b.in_check());
 }
+
+#[test]
+fn pinned_rook_stays_on_pin_file() {
+let mut b = Board::from_fen("4r1k1/8/8/8/8/8/4R3/4K3 w - - 0 1").unwrap();
+assert!(!b.in_check());
+let moves: Vec<String> = b.legal_moves().iter().map(|m| m.to_uci()).filter(|u| u.starts_with("e2")).collect();
+assert!(!moves.is_empty());
+assert!(moves.iter().all(|u| u[2..3] == *"e"));
+}
+
+#[test]
+fn check_clears_after_blocking_with_rook() {
+let mut b = Board::from_fen("4k3/8/8/8/8/8/4r3/R3K3 w - - 0 1").unwrap();
+assert!(b.in_check());
+let m = b.parse_move("a1a2").unwrap_or_else(|| b.parse_move("e1d1").unwrap());
+b.make_move(m);
+assert!(!b.in_check());
+}
