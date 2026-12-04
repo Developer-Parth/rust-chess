@@ -90,3 +90,12 @@ fn smothered_knight_mate_is_checkmate() { assert!(mate("6rk/5Npp/8/8/8/8/8/K7 b 
 
 #[test]
 fn protected_queen_mate_in_corner_is_checkmate() { assert!(mate("7k/6Q1/6K1/8/8/8/8/8 b - - 0 1")); }
+
+#[test]
+fn epaulette_mate_is_checkmate() { assert!(mate("3rkr2/8/4Q3/8/8/8/8/4K3 b - - 0 1")); }
+
+#[test]
+fn rook_and_king_stalemate_is_not_mate() { assert!(!mate("k7/1R6/K7/8/8/8/8/8 b - - 0 1")); }
+
+#[test]
+fn supported_queen_mate_on_g7_is_checkmate() { assert!(mate("7k/6Q1/5K2/8/8/8/8/8 b - - 0 1")); }
