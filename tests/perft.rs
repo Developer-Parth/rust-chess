@@ -266,3 +266,13 @@ fn startpos_perft_depth_two_is_400_again() { let mut b = Board::startpos(); asse
 
 #[test]
 fn position_four_perft_depth_one_is_six() { let mut b = Board::from_fen("r3k2r/Pppp1ppp/1b3nbN/nP6/BBP1P3/q4N2/Pp1P2PP/R2Q1RK1 w kq - 0 1").unwrap(); assert_eq!(b.perft(1), 6); }
+
+
+#[test]
+fn rook_endgame_perft_depth_four_is_43238() { let mut b = Board::from_fen("8/2p5/3p4/KP5r/1R3p1k/8/4P1P1/8 w - - 0 1").unwrap(); assert_eq!(b.perft(4), 43238); }
+
+#[test]
+fn kiwipete_perft_depth_three_is_97862() { let mut b = Board::from_fen("r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1").unwrap(); assert_eq!(b.perft(3), 97862); }
+
+#[test]
+fn middlegame_position_six_perft() { check("r4rk1/1pp1qppp/p1np1n2/2b1p1B1/2B1P1b1/P1NP1N2/1PP1QPPP/R4RK1 w - - 0 10", &[46, 2079, 89890]); }
