@@ -53,3 +53,10 @@ assert_eq!(from_square("4k3/8/8/8/3N4/8/8/K7 w - - 0 1", "d4"), 8);
 assert_eq!(from_square("4k3/8/8/8/8/8/8/N6K w - - 0 1", "a1"), 2);
 assert_eq!(from_square("4k3/8/8/8/3B4/8/8/7K w - - 0 1", "d4"), 13);
 }
+
+#[test]
+fn rook_and_queen_move_counts() {
+assert_eq!(from_square("4k3/8/8/8/3R4/8/8/7K w - - 0 1", "d4"), 14);
+assert_eq!(from_square("4k3/8/8/8/3Q4/8/8/7K w - - 0 1", "d4"), 27);
+assert_eq!(from_square("4k3/8/8/8/8/8/P7/R6K w - - 0 1", "a1"), 6);
+}
