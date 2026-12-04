@@ -83,7 +83,7 @@ self.log.pop();
             }
         }
         if self.board.legal_moves().is_empty() {
-            self.result = Some(rust_chess::status::end_text(self.board.in_check()).to_owned());
+            if self.result.is_none() { self.result = Some(rust_chess::status::end_text(self.board.in_check()).to_owned()); rust_chess::sound::play(rust_chess::sound::Sfx::Over); }
         }
     }
 
@@ -126,7 +126,7 @@ self.log.pop();
             self.refresh_result();
         }
     }
-fn note_move(&mut self, m: Move) { let note = square_name(m.from) + &square_name(m.to); let cap = self.board.piece_at(m.to).map(|p| p.kind.to_char()); self.last = Some((m.from, m.to)); self.board.make_move(m); self.log.push((note, cap)); }    fn engine_turn(&mut self) {
+fn note_move(&mut self, m: Move) { let note = square_name(m.from) + &square_name(m.to); let cap = self.board.piece_at(m.to).map(|p| p.kind.to_char()); self.last = Some((m.from, m.to)); self.board.make_move(m); self.log.push((note, cap)); rust_chess::sound::play(if cap.is_some() { rust_chess::sound::Sfx::Capture } else { rust_chess::sound::Sfx::Move }); if self.board.in_check() { rust_chess::sound::play(rust_chess::sound::Sfx::Check); } }    fn engine_turn(&mut self) {
         if self.result.is_none() && self.board.side != self.human {
             if let Some(m) = self.board.choose_move(self.level) {
               self.note_move(m);
@@ -637,7 +637,7 @@ fn draw_menu() -> Option<Level> {
 }
 
 #[macroquad::main(window_conf)]
-async fn main() {
+async fn main() { rust_chess::sound::load().await;
     let navy = Color::from_rgba(22, 21, 18, 255);
     let mut game: Option<Game> = None;
     let mut human_side = Side::White;
