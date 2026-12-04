@@ -172,7 +172,6 @@ fn is_b_file(sq: u8) -> bool { file_of(sq) == 1 }
 fn is_g_file(sq: u8) -> bool { file_of(sq) == 6 }
 fn is_b_rank(sq: u8) -> bool { rank_of(sq) == 1 }
 fn is_g_rank(sq: u8) -> bool { rank_of(sq) == 6 }
-fn is_b_rank_alt(sq: u8) -> bool { is_b_rank(sq) }
 fn draw_menu() -> Option<Level> {
     let levels = [Level::Easy, Level::Medium, Level::Hard, Level::Expert];
     draw_text("rust-chess", 250.0, 140.0, 80.0, WHITE);
