@@ -75,3 +75,13 @@ assert_eq!(from_square("4k3/8/8/8/8/8/PPPPPPPP/3Q3K w - - 0 1", "d1"), 6);
 fn rook_counts_capture_as_last_square_on_line() {
 assert_eq!(from_square("4k3/8/8/8/8/8/7K/R3r3 w - - 0 1", "a1"), 11);
 }
+
+
+#[test]
+fn queen_next_to_own_king_loses_the_blocked_diagonal_square() { assert_eq!(from_square("4k3/8/8/8/3Q4/8/8/K7 w - - 0 1", "d4"), 26); }
+
+#[test]
+fn king_with_both_castling_rights_has_seven_moves() { assert_eq!(from_square("4k3/8/8/8/8/8/8/R3K2R w KQ - 0 1", "e1"), 7); assert_eq!(from_square("4k3/8/8/8/8/8/8/R3K2R w - - 0 1", "e1"), 5); }
+
+#[test]
+fn black_pawn_on_seventh_has_single_and_double_push() { assert_eq!(from_square("4k3/p7/8/8/8/8/8/4K3 b - - 0 1", "a7"), 2); assert_eq!(from_square("4k3/p7/8/8/8/8/8/4K3 b - - 0 1", "a6"), 0); }
