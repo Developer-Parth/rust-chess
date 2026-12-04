@@ -612,7 +612,7 @@ fn is_square_63(sq: u8) -> bool {
 }
 fn draw_menu() -> Option<Level> {
     let levels = [Level::Easy, Level::Medium, Level::Hard, Level::Expert];
-    draw_text("rust-chess", 250.0, 140.0, 80.0, WHITE);
+    draw_text("rust-chess", (screen_width() - measure_text("rust-chess", None, 80, 1.0).width) / 2.0, 140.0, 80.0, WHITE);
     let (mx, my) = mouse_position();
     let mut chosen = None;
     for (i, level) in levels.iter().enumerate() {
