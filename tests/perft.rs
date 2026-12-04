@@ -76,3 +76,40 @@ let mut b = Board::from_fen("7k/5Q2/6K1/8/8/8/8/8 b - - 0 1").unwrap();
 assert!(!b.in_check());
 assert!(b.legal_moves().is_empty());
 }
+
+fn count(fen: &str) -> usize {
+Board::from_fen(fen).unwrap().legal_moves().len()
+}
+
+#[test]
+fn start_position_has_twenty_moves() {
+assert_eq!(count("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"), 20);
+}
+
+#[test]
+fn black_has_twenty_replies_to_e4() {
+assert_eq!(count("rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1"), 20);
+}
+
+#[test]
+fn kiwipete_has_forty_eight_moves() {
+assert_eq!(count("r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1"), 48);
+}
+
+#[test]
+fn position_six_has_forty_six_moves() {
+assert_eq!(count("r4rk1/1pp1qppp/p1np1n2/2b1p1B1/2B1P1b1/P1NP1N2/1PP1QPPP/R4RK1 w - - 0 10"), 46);
+}
+
+#[test]
+fn rook_check_leaves_three_replies() {
+let mut b = Board::from_fen("4k3/8/8/8/8/8/4r3/4K3 w - - 0 1").unwrap();
+assert!(b.in_check());
+assert_eq!(b.legal_moves().len(), 3);
+}
+
+#[test]
+fn lone_kings_are_not_in_check() {
+let b = Board::from_fen("4k3/8/8/8/8/8/8/4K3 w - - 0 1").unwrap();
+assert!(!b.in_check());
+}
