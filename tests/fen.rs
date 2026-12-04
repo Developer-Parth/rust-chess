@@ -36,3 +36,27 @@ assert_eq!(b.legal_moves().len(), 20);
 fn startpos_is_not_check() {
 assert!(!Board::startpos().in_check());
 }
+
+#[test]
+fn fen_after_moves_updates_side_and_counters() {
+    let mut b = Board::startpos();
+    let m = b.parse_move("e2e3").unwrap();
+    b.make_move(m);
+    assert_eq!(b.to_fen(), "rnbqkbnr/pppppppp/8/8/8/4P3/PPPP1PPP/RNBQKBNR b KQkq - 0 1");
+    let m = b.parse_move("e7e6").unwrap();
+    b.make_move(m);
+assert_eq!(b.to_fen(), "rnbqkbnr/pppp1ppp/4p3/8/8/4P3/PPPP1PPP/RNBQKBNR w KQkq - 0 2");
+}
+#[test]
+fn castling_right_subsets_round_trip() {
+    let fens = ["r3k2r/8/8/8/8/8/8/R3K2R w Kq - 0 1", "r3k2r/8/8/8/8/8/8/R3K2R b Q - 0 1", "r3k2r/8/8/8/8/8/8/R3K2R w k - 0 1"];
+    for f in fens {
+        assert_eq!(Board::from_fen(f).unwrap().to_fen(), f);
+    }
+}
+
+#[test]
+fn malformed_fens_rejected() {
+    assert!(Board::from_fen("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR").is_err());
+    assert!(Board::from_fen("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR x KQkq - 0 1").is_err());
+}
