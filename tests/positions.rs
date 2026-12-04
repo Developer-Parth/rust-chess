@@ -85,3 +85,8 @@ fn position_five_counts_through_depth_two_in_positions() { let fen = "rnbq1k1r/p
 
 #[test]
 fn startpos_counts_through_depth_three_in_positions() { let fen = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"; assert_eq!(count(fen, 1), 20); assert_eq!(count(fen, 2), 400); assert_eq!(count(fen, 3), 8902); }
+#[test]
+fn position_four_counts_through_depth_three_in_positions() { let fen = "r3k2r/Pppp1ppp/1b3nbN/nP6/BBP1P3/q4N2/Pp1P2PP/R2Q1RK1 w kq - 0 1"; assert_eq!(count(fen, 1), 6); assert_eq!(count(fen, 2), 264); assert_eq!(count(fen, 3), 9467); }
+
+#[test]
+fn kiwipete_counts_to_depth_three_in_positions() { let fen = "r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1"; assert_eq!(count(fen, 3), 97862); }
