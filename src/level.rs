@@ -50,7 +50,7 @@ fn random_below(n: usize) -> usize {
 impl Board {
     pub fn ranked_moves(&mut self, depth: u32) -> Vec<(Move, i32)> {
         crate::search::start_clock();
-let mut ranked = Vec::new();
+        let mut ranked = Vec::new();
         for m in self.legal_moves() {
             self.make_move(m);
             let reply = self.legal_moves();
