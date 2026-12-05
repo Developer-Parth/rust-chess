@@ -21,7 +21,7 @@ fn ordered_moves(board: &mut Board) -> Vec<Move> {
 }
 fn quiesce(board: &mut Board, ply: i32, mut alpha: i32, beta: i32, nodes: &mut u64) -> i32 { *nodes += 1; let stand = board.evaluate(); if stand >= beta { return beta; } if stand > alpha { alpha = stand; } if stand + 1000 < alpha { return alpha; } let moves: Vec<Move> = ordered_moves(board).into_iter().filter(|m| m.promotion.is_some() || board.piece_at(m.to).is_some()).collect(); for m in moves { board.make_move(m); let score = -quiesce(board, ply + 1, -beta, -alpha, nodes); board.unmake_move(); if score >= beta { return beta; } if score > alpha { alpha = score; } } alpha }
 fn alpha_beta(board: &mut Board, depth: u32, ply: i32, mut alpha: i32, beta: i32, nodes: &mut u64) -> i32 {
-    *nodes += 1;
+    *nodes += 1; if *nodes > 1_500_000 { return board.evaluate(); }
     if depth == 0 {
         return quiesce(board, ply, alpha, beta, nodes);
     }
