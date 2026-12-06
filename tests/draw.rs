@@ -1,5 +1,7 @@
 use rust_chess::board::Board;
-use rust_chess::draw::{is_fifty_move, is_threefold, position_key, repetition_count};
+use rust_chess::draw::{
+    is_fifty_move, is_insufficient_material, is_threefold, position_key, repetition_count,
+};
 fn play(b: &mut Board, keys: &mut Vec<String>, from: u8, to: u8) {
     let m = *b
         .legal_moves()
@@ -57,4 +59,36 @@ fn unmaking_plies_restores_earlier_position_keys() {
     assert_eq!(keys.last().unwrap(), &position_key(&b));
     assert_eq!(keys[2], position_key(&b));
     assert!(!is_threefold(&keys));
+}
+#[test]
+fn insufficient_material_kings_only() {
+    let b = Board::from_fen("8/8/8/8/8/8/8/K6k w - - 0 1").unwrap();
+    assert!(is_insufficient_material(&b));
+}
+#[test]
+fn insufficient_material_bishop_or_knight() {
+    let b = Board::from_fen("8/8/8/8/8/8/8/KB5k w - - 0 1").unwrap();
+    assert!(is_insufficient_material(&b));
+    let b = Board::from_fen("8/8/8/8/8/8/8/KN5k w - - 0 1").unwrap();
+    assert!(is_insufficient_material(&b));
+}
+#[test]
+fn insufficient_material_same_color_bishops() {
+    let b = Board::from_fen("5B1k/8/8/8/8/8/8/K1B5 w - - 0 1").unwrap();
+    assert!(is_insufficient_material(&b));
+}
+#[test]
+fn sufficient_material_major_pieces() {
+    let b = Board::from_fen("8/8/8/8/8/8/8/KQ5k w - - 0 1").unwrap();
+    assert!(!is_insufficient_material(&b));
+    let b = Board::from_fen("8/8/8/8/8/8/8/KR5k w - - 0 1").unwrap();
+    assert!(!is_insufficient_material(&b));
+    let b = Board::from_fen("8/8/8/8/8/8/8/KP5k w - - 0 1").unwrap();
+    assert!(!is_insufficient_material(&b));
+    assert!(!is_insufficient_material(&Board::startpos()));
+}
+#[test]
+fn sufficient_material_opposite_bishops() {
+    let b = Board::from_fen("6Bk/8/8/8/8/8/8/K1B5 w - - 0 1").unwrap();
+    assert!(!is_insufficient_material(&b));
 }

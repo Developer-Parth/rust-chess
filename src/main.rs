@@ -81,6 +81,10 @@ self.log.pop();
                 self.result = Some("Draw by fifty-move rule".to_owned());
                 return;
             }
+        if rust_chess::draw::is_insufficient_material(&self.board) {
+            self.result = Some("Draw by insufficient material".to_owned());
+            return;
+        }
         }
         if self.board.legal_moves().is_empty() {
             if self.result.is_none() { self.result = Some(rust_chess::status::end_text(self.board.in_check()).to_owned()); rust_chess::sound::play(rust_chess::sound::Sfx::Over); }
