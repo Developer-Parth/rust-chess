@@ -154,3 +154,21 @@ fn no_move_for_any_level_when_mated() { for level in [Level::Easy, Level::Medium
 #[test] fn choose_move_leaves_the_board_unchanged_at_every_level() { for level in [Level::Easy, Level::Medium, Level::Hard, Level::Expert] { let mut b = Board::from_fen("r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3").unwrap(); let before = b.legal_moves(); let _ = b.choose_move(level); assert_eq!(b.legal_moves(), before); } }
 #[test] fn hard_takes_an_undefended_rook_and_expert_takes_a_queen_as_black() { let mut a = Board::from_fen("4k3/8/8/3r4/8/8/8/3RK3 w - - 0 1").unwrap(); let m = a.choose_move(Level::Hard).unwrap(); assert_eq!(m.to_uci(), "d1d5"); let mut b = Board::from_fen("3qk3/8/8/3Q4/8/8/8/4K3 b - - 0 1").unwrap(); let n = b.choose_move(Level::Expert).unwrap(); assert_eq!(n.to_uci(), "d8d5"); }
 #[test]fn expert_plays_a_full_game_against_easy_within_time_limits() { let mut b = Board::startpos(); let mut worst = std::time::Duration::ZERO; let mut total = std::time::Duration::ZERO; let mut n = 0u32; for ply in 0..160 { if b.legal_moves().is_empty() { break; } let expert = ply % 2 == 0; let lvl = if expert { Level::Expert } else { Level::Easy }; let t = std::time::Instant::now(); let m = b.choose_move(lvl); let e = t.elapsed(); if expert { if e > worst { worst = e; } total += e; n += 1; } match m { Some(m) => { b.make_move(m); } None => break } } println!("expert replies {} worst {:?} average {:?}", n, worst, total / n.max(1)); assert!(n > 0); assert!(worst < std::time::Duration::from_secs(5)); }
+
+#[test]
+fn aborted_search_sets_deadline_flag_and_start_clock_resets_it() {
+    let mut b = Board::from_fen("4k3/8/8/3q4/8/8/3RK3 w - - 0 1").unwrap();
+    rust_chess::search::start_clock();
+    std::thread::sleep(std::time::Duration::from_secs(3));
+    let _ = b.search(1);
+    assert!(rust_chess::search::deadline_aborted());
+    rust_chess::search::start_clock();
+    assert!(!rust_chess::search::deadline_aborted());
+}
+
+#[test]
+fn expert_iterative_deepening_returns_legal_move() {
+    let mut b = Board::startpos();
+    let m = b.choose_move(Level::Expert).unwrap();
+    assert!(b.legal_moves().iter().any(|x| x.to_uci() == m.to_uci()));
+}

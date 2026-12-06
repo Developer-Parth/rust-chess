@@ -50,6 +50,10 @@ fn random_below(n: usize) -> usize {
 impl Board {
     pub fn ranked_moves(&mut self, depth: u32) -> Vec<(Move, i32)> {
         crate::search::start_clock();
+        self.ranked_moves_with_deadline(depth)
+    }
+
+    fn ranked_moves_with_deadline(&mut self, depth: u32) -> Vec<(Move, i32)> {
         let mut ranked = Vec::new();
         for m in self.legal_moves() {
             self.make_move(m);
@@ -72,7 +76,26 @@ impl Board {
         ranked
     }
     pub fn choose_move(&mut self, level: Level) -> Option<Move> {
+        if matches!(level, Level::Expert) {
+            return self.choose_move_iterative(level);
+        }
         let ranked = self.ranked_moves(level.depth());
+        if ranked.is_empty() {
+            return None;
+        }
+        let pool = level.pool().min(ranked.len());
+        Some(ranked[random_below(pool)].0)
+    }
+    fn choose_move_iterative(&mut self, level: Level) -> Option<Move> {
+        crate::search::start_clock();
+        let mut ranked = self.ranked_moves_with_deadline(1);
+        for depth in 2..=level.depth() {
+            let next = self.ranked_moves_with_deadline(depth);
+            if crate::search::deadline_aborted() {
+                break;
+            }
+            ranked = next;
+        }
         if ranked.is_empty() {
             return None;
         }
