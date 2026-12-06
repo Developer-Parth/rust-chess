@@ -117,7 +117,8 @@ impl Board {
                 'Q' => board.castling |= CASTLE_WQ,
                 'k' => board.castling |= CASTLE_BK,
                 'q' => board.castling |= CASTLE_BQ,
-                _ => {}
+                '-' => {}
+                _ => return Err("bad castling rights in fen".to_string()),
             }
         }
         if parts[3] != "-" {
