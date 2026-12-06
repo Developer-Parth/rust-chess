@@ -157,7 +157,7 @@ fn no_move_for_any_level_when_mated() { for level in [Level::Easy, Level::Medium
 
 #[test]
 fn aborted_search_sets_deadline_flag_and_start_clock_resets_it() {
-    let mut b = Board::from_fen("4k3/8/8/3q4/8/8/3RK3 w - - 0 1").unwrap();
+    let mut b = Board::from_fen("4k3/8/8/3q4/8/8/3RK3/8 w - - 0 1").unwrap();
     rust_chess::search::start_clock();
     std::thread::sleep(std::time::Duration::from_secs(3));
     let _ = b.search(1);

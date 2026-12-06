@@ -127,3 +127,15 @@ fn startpos_has_black_king_on_e8() { assert_eq!(Board::startpos().king_square(Co
 
 #[test]
 fn king_square_follows_custom_fen_placement() { let b = Board::from_fen("7k/8/8/8/8/8/8/K7 w - - 0 1").unwrap(); assert_eq!(b.king_square(Color::White), Some(0)); assert_eq!(b.king_square(Color::Black), Some(63)); }
+
+#[test]
+fn from_fen_rejects_missing_or_extra_ranks() {
+    assert!(Board::from_fen("8/8/8/8/8/8/8 w - - 0 1").is_err());
+    assert!(Board::from_fen("8/8/8/8/8/8/8/8/8 w - - 0 1").is_err());
+}
+
+#[test]
+fn from_fen_rejects_incomplete_rank() {
+    assert!(Board::from_fen("8/8/8/8/8/8/8/K5k w - - 0 1").is_err());
+    assert!(Board::from_fen("8/8/8/8/8/8/8/8 w - - 0 1").is_ok());
+}

@@ -86,7 +86,10 @@ impl Board {
         let mut file: i8 = 0;
         for c in parts[0].chars() {
             if c == '/' {
-                rank -= 1;
+                if file != 8 {
+                    return Err("incomplete rank in fen".to_string());
+                }   
+             rank -= 1;
                 file = 0;
             } else if let Some(d) = c.to_digit(10) {
                 file += d as i8;
@@ -98,6 +101,10 @@ impl Board {
                 board.squares[(rank * 8 + file) as usize] = Some(piece);
                 file += 1;
             }
+        }
+
+        if rank != 0 || file != 8 {
+                return Err("fen must have 8 full ranks".to_string());
         }
         board.side = match parts[1] {
             "w" => Color::White,
