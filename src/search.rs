@@ -21,6 +21,20 @@ fn ordered_moves(board: &mut Board) -> Vec<Move> {
     moves.sort_by_cached_key(|m| -order_score(board, *m));
     moves
 }
+fn ordered_moves_with_killers(board: &mut Board, ply: i32) -> Vec<Move> {
+    let mut moves = board.legal_moves();
+    let p = (ply as usize).min(127);
+    let (k1, k2) = KILLERS.with(|k| {
+        let t = k.borrow();
+        (t[p][0], t[p][1])
+    });
+    moves.sort_by_cached_key(|m| {
+        let s = order_score(board, *m);
+        let b = if Some(*m) == k1 || Some(*m) == k2 { 500 } else { 0 };
+        -(s + b)
+    });
+    moves
+}
 fn quiesce(board: &mut Board, ply: i32, mut alpha: i32, beta: i32, nodes: &mut u64) -> i32 { *nodes += 1; let stand = board.evaluate(); if stand >= beta { return beta; } if stand > alpha { alpha = stand; } if stand + 1000 < alpha { return alpha; } let moves: Vec<Move> = ordered_moves(board).into_iter().filter(|m| m.promotion.is_some() || board.piece_at(m.to).is_some()).collect(); for m in moves { board.make_move(m); let score = -quiesce(board, ply + 1, -beta, -alpha, nodes); board.unmake_move(); if score >= beta { return beta; } if score > alpha { alpha = score; } } alpha }
 fn alpha_beta(board: &mut Board, depth: u32, ply: i32, mut alpha: i32, beta: i32, nodes: &mut u64) -> i32  {
         if DL.with(|d| *nodes & 1023 == 0 && std::time::Instant::now() > d.get()) { ABORTED.with(|a| a.set(true)); return board.evaluate(); }
@@ -28,7 +42,7 @@ fn alpha_beta(board: &mut Board, depth: u32, ply: i32, mut alpha: i32, beta: i32
     if depth == 0 {
         return quiesce(board, ply, alpha, beta, nodes);
     }
-    let moves = ordered_moves(board);
+    let moves = ordered_moves_with_killers(board, ply);
     if moves.is_empty() {
         return if board.in_check() { -MATE + ply } else { 0 };
     }
@@ -37,6 +51,16 @@ fn alpha_beta(board: &mut Board, depth: u32, ply: i32, mut alpha: i32, beta: i32
         let score = -alpha_beta(board, depth - 1, ply + 1, -beta, -alpha, nodes);
         board.unmake_move();
         if score >= beta {
+            if order_score(board, m) == 0 {
+                KILLERS.with(|k| {
+                    let mut t = k.borrow_mut();
+                    let p = (ply as usize).min(127);
+                    if t[p][0] != Some(m) {
+                        t[p][1] = t[p][0];
+                        t[p][0] = Some(m);
+                    }
+                });
+            }
             return beta;
         }
         if score > alpha {
@@ -76,3 +100,23 @@ let mut best = None;
 }
 pub fn deadline_aborted() -> bool { ABORTED.with(|a| a.get()) }
 thread_local! { static ABORTED: std::cell::Cell<bool> = std::cell::Cell::new(false); }
+thread_local! { static KILLERS: std::cell::RefCell<[[Option<Move>; 2]; 128]> = std::cell::RefCell::new([[None, None]; 128]); }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn recorded_killer_leads_quiet_moves() {
+        let mut b = Board::from_fen("r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1").unwrap();
+        let plain = ordered_moves(&mut b);
+        let quiet: Vec<Move> = plain.iter().copied().filter(|&m| order_score(&b, m) == 0).collect();
+        assert!(quiet.len() >= 2, "need at least two quiet moves, got {}", quiet.len());
+        let killer = quiet[quiet.len() - 1];
+        KILLERS.with(|k| k.borrow_mut()[5][0] = Some(killer));
+        let boosted = ordered_moves_with_killers(&mut b, 5);
+        KILLERS.with(|k| k.borrow_mut()[5][0] = None);
+        let first_quiet = boosted.iter().copied().find(|&m| order_score(&b, m) == 0);
+        assert_eq!(first_quiet, Some(killer), "recorded killer should lead the quiet moves");
+    }
+}
