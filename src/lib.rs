@@ -11,3 +11,4 @@ pub mod status; pub mod draw;
 pub mod pieces;
 pub mod sound;
 pub mod book;
+pub mod pgn;
