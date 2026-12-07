@@ -76,6 +76,9 @@ impl Board {
         ranked
     }
     pub fn choose_move(&mut self, level: Level) -> Option<Move> {
+        if let Some(m) = crate::book::book_move(self) {
+            return Some(m);
+        }
         if matches!(level, Level::Expert) {
             return self.choose_move_iterative(level);
         }
