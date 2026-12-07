@@ -28,6 +28,8 @@ struct Game {
     pending: Option<(u8, u8)>,
     last: Option<(u8, u8)>,
 log: Vec<(String, Option<char>)>,
+    clock: [f32; 2],
+
 }
 
 impl Game {
@@ -42,6 +44,8 @@ impl Game {
             pending: None,
             last: None,
 log: Vec::new(),
+            clock: [300.0, 300.0],
+
         }
     }
     fn undo(&mut self, plies: usize) {
@@ -682,6 +686,8 @@ async fn main() { rust_chess::sound::load().await;
                 28.0,
                     WHITE,
                 );
+            
+            
                 if let Some(level) = draw_menu() {
                     game = Some(Game::new(level, human_side));
                 }
@@ -692,7 +698,10 @@ async fn main() { rust_chess::sound::load().await;
                 }
                 draw_board(g);
 draw_panel(g);
+                draw_clock(g);
+
                 rust_chess::hints::draw_hints(
+            
                     &mut g.board,
                     g.selected,
                     ORIGIN_X,
@@ -737,6 +746,20 @@ draw_panel(g);
                 if is_key_pressed(KeyCode::R) && g.pending.is_none() {
                     g.resign();
                 }
+                if g.result.is_none() {
+                    let dt = get_frame_time();
+                    if g.board.side == Side::White {
+                        g.clock[0] -= dt;
+                        if g.clock[0] <= 0.0 {
+                            g.result = Some("Black wins on time".to_owned());
+                        }
+                    } else {
+                        g.clock[1] -= dt;
+                        if g.clock[1] <= 0.0 {
+                            g.result = Some("White wins on time".to_owned());
+                        }
+                    }
+                }
                 if is_key_pressed(KeyCode::Escape) {
                     game = None;
                 } else {
@@ -745,8 +768,19 @@ draw_panel(g);
                     }
                 }
             }
-        }
+}
         next_frame().await;
     }
 }
 fn draw_panel(g: &Game) { let px = ORIGIN_X + CELL * 8.0 + 16.0; let pw = screen_width() - px - 12.0; draw_rectangle(px, ORIGIN_Y, pw, CELL * 8.0, Color::from_rgba(38, 36, 33, 255)); draw_text("Moves", px + 12.0, ORIGIN_Y + 28.0, 28.0, Color::from_rgba(186, 186, 186, 255)); let rows = rust_chess::status::move_rows(&g.log); let fit = ((CELL * 8.0 - 150.0) / 24.0) as usize; for (i, row) in rows.iter().skip(rows.len().saturating_sub(fit)).enumerate() { draw_text(row, px + 12.0, ORIGIN_Y + 58.0 + 24.0 * i as f32, 22.0, Color::from_rgba(222, 222, 222, 255)); } let wy = ORIGIN_Y + CELL * 8.0 - 72.0; let mut wt = Vec::new(); let mut bt = Vec::new(); for (j, e) in g.log.iter().enumerate() { if let Some(k) = e.1 { if j % 2 == 0 { bt.push(k); } else { wt.push(k); } } } for (i, k) in rust_chess::status::captured_summary(&bt).chars().enumerate() { pieces::draw_piece(false, k, px + 12.0 + i as f32 * 26.0, wy, 24.0); } for (i, k) in rust_chess::status::captured_summary(&wt).chars().enumerate() { pieces::draw_piece(true, k, px + 12.0 + i as f32 * 26.0, wy + 34.0, 24.0); } }
+fn fmt_clock(secs: f32) -> String {
+    let total = if secs < 0.0 { 0 } else { secs as u32 };
+    format!("{}:{:02}", total / 60, total % 60)
+}
+
+fn draw_clock(g: &Game) {
+    let px = ORIGIN_X + CELL * 8.0 + 16.0;
+    let (top, bot) = if g.human == Side::White { (1, 0) } else { (0, 1) };
+    draw_text(&fmt_clock(g.clock[top]), px + 8.0, ORIGIN_Y + 24.0, 28.0, WHITE);
+    draw_text(&fmt_clock(g.clock[bot]), px + 8.0, ORIGIN_Y + CELL * 8.0 - 8.0, 28.0, WHITE);
+}
