@@ -42,6 +42,11 @@ fn alpha_beta(board: &mut Board, depth: u32, ply: i32, mut alpha: i32, beta: i32
     if depth == 0 {
         return quiesce(board, ply, alpha, beta, nodes);
     }
+    let key = position_key(board);
+    let alpha_start = alpha;
+    if let Some(hit) = tt_probe(key, depth, ply, alpha, beta) {
+        return hit;
+    }
     let moves = ordered_moves_with_killers(board, ply);
     if moves.is_empty() {
         return if board.in_check() { -MATE + ply } else { 0 };
@@ -61,11 +66,18 @@ fn alpha_beta(board: &mut Board, depth: u32, ply: i32, mut alpha: i32, beta: i32
                     }
                 });
             }
+            if !deadline_aborted() {
+                tt_store(key, depth, ply, beta, TtFlag::Lower);
+            }
             return beta;
         }
         if score > alpha {
             alpha = score;
         }
+    }
+    if !deadline_aborted() {
+        let flag = if alpha > alpha_start { TtFlag::Exact } else { TtFlag::Upper };
+        tt_store(key, depth, ply, alpha, flag);
     }
     alpha
 }
@@ -119,4 +131,84 @@ mod tests {
         let first_quiet = boosted.iter().copied().find(|&m| order_score(&b, m) == 0);
         assert_eq!(first_quiet, Some(killer), "recorded killer should lead the quiet moves");
     }
+}
+
+#[derive(Clone, Copy, PartialEq)]
+enum TtFlag {
+    Exact,
+    Lower,
+    Upper,
+}
+
+#[derive(Clone, Copy)]
+struct TtEntry {
+    depth: u32,
+    score: i32,
+    flag: TtFlag,
+}
+
+thread_local! {
+    static TT: std::cell::RefCell<std::collections::HashMap<u64, TtEntry>> = std::cell::RefCell::new(std::collections::HashMap::new());
+}
+fn zobrist_rand(index: usize) -> u64 {
+    let mut x = (index as u64).wrapping_add(0x9E3779B97F4A7C15);
+    x = (x ^ (x >> 30)).wrapping_mul(0xBF58476D1CE4E5B9);
+    x = (x ^ (x >> 27)).wrapping_mul(0x94D049BB133111EB);
+    x ^ (x >> 31)
+}
+
+fn position_key(board: &Board) -> u64 {
+    let mut key = 0u64;
+    for sq in 0..64 {
+        if let Some(p) = board.squares[sq] {
+            let pi = p.kind.index() as usize * 2 + p.color.index() as usize;
+            key ^= zobrist_rand(pi * 64 + sq);
+        }
+    }
+    if board.side == crate::types::Color::Black {
+        key ^= zobrist_rand(768);
+    }
+    key ^= zobrist_rand(769 + board.castling as usize);
+    if let Some(ep) = board.ep {
+        key ^= zobrist_rand(785 + (ep % 8) as usize);
+    }
+    key
+}
+fn tt_probe(key: u64, depth: u32, ply: i32, alpha: i32, beta: i32) -> Option<i32> {
+    TT.with(|t| {
+        let entry = match t.borrow().get(&key) {
+            Some(e) => *e,
+            None => return None,
+        };
+        if entry.depth < depth {
+            return None;
+        }
+        let mut score = entry.score;
+        if score > MATE - 1000 {
+            score -= ply;
+        } else if score < -(MATE - 1000) {
+            score += ply;
+        }
+        match entry.flag {
+            TtFlag::Exact => Some(score),
+            TtFlag::Lower if score >= beta => Some(score),
+            TtFlag::Upper if score <= alpha => Some(score),
+            _ => None,
+        }
+    })
+}
+fn tt_store(key: u64, depth: u32, ply: i32, score: i32, flag: TtFlag) {
+    let mut adjusted = score;
+    if adjusted > MATE - 1000 {
+        adjusted += ply;
+    } else if adjusted < -(MATE - 1000) {
+        adjusted -= ply;
+    }
+    TT.with(|t| {
+        let mut table = t.borrow_mut();
+        if table.len() >= 1_000_000 {
+            table.clear();
+        }
+        table.insert(key, TtEntry { depth, score: adjusted, flag });
+    })
 }
