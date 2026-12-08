@@ -699,6 +699,7 @@ async fn main() { rust_chess::sound::load().await;
                 draw_board(g);
 draw_panel(g);
                 draw_clock(g);
+                draw_material(g);
 
                 rust_chess::hints::draw_hints(
             
@@ -783,4 +784,21 @@ fn draw_clock(g: &Game) {
     let (top, bot) = if g.human == Side::White { (1, 0) } else { (0, 1) };
     draw_text(&fmt_clock(g.clock[top]), px + 8.0, ORIGIN_Y + 24.0, 28.0, WHITE);
     draw_text(&fmt_clock(g.clock[bot]), px + 8.0, ORIGIN_Y + CELL * 8.0 - 8.0, 28.0, WHITE);
+}
+
+fn draw_material(g: &Game) {
+    let d = rust_chess::status::material_diff(&g.log);
+    if d == 0 { return; }
+    let px = ORIGIN_X + CELL * 8.0 + 16.0;
+    let wy = ORIGIN_Y + CELL * 8.0 - 72.0;
+    let mut bt = Vec::new();
+    let mut wt = Vec::new();
+    for (j, e) in g.log.iter().enumerate() {
+        if let Some(k) = e.1 {
+            if j % 2 == 0 { bt.push(k); } else { wt.push(k); }
+        }
+    }
+    let (row, n) = if d > 0 { (wy, bt.len()) } else { (wy + 34.0, wt.len()) };
+    let s = format!("+{}", if d > 0 { d } else { -d });
+    draw_text(&s, px + 12.0 + n as f32 * 26.0 + 6.0, row + 18.0, 20.0, WHITE);
 }
