@@ -31,7 +31,8 @@ fn ordered_moves_with_killers(board: &mut Board, ply: i32) -> Vec<Move> {
     moves.sort_by_cached_key(|m| {
         let s = order_score(board, *m);
         let b = if Some(*m) == k1 || Some(*m) == k2 { 500 } else { 0 };
-        -(s + b)
+        let h = HISTORY.with(|t| t.borrow()[m.from as usize][m.to as usize]);
+                -(s + b + h)
     });
     moves
 }
@@ -66,6 +67,7 @@ fn alpha_beta(board: &mut Board, depth: u32, ply: i32, mut alpha: i32, beta: i32
         board.unmake_move();
         if score >= beta {
             if order_score(board, m) == 0 {
+HISTORY.with(|t| { let mut t = t.borrow_mut(); let e = &mut t[m.from as usize][m.to as usize]; *e = (*e + (depth * depth) as i32).min(400); });
                 KILLERS.with(|k| {
                     let mut t = k.borrow_mut();
                     let p = (ply as usize).min(127);
@@ -122,6 +124,7 @@ let mut best = None;
 pub fn deadline_aborted() -> bool { ABORTED.with(|a| a.get()) }
 thread_local! { static ABORTED: std::cell::Cell<bool> = std::cell::Cell::new(false); }
 thread_local! { static KILLERS: std::cell::RefCell<[[Option<Move>; 2]; 128]> = std::cell::RefCell::new([[None, None]; 128]); }
+thread_local! { static HISTORY: std::cell::RefCell<[[i32; 64]; 64]> = std::cell::RefCell::new([[0; 64]; 64]); }
 
 #[cfg(test)]
 mod tests {
@@ -139,6 +142,18 @@ mod tests {
         KILLERS.with(|k| k.borrow_mut()[5][0] = None);
         let first_quiet = boosted.iter().copied().find(|&m| order_score(&b, m) == 0);
         assert_eq!(first_quiet, Some(killer), "recorded killer should lead the quiet moves");
+    }
+
+    #[test]
+    fn history_bonus_leads_quiet_moves() {
+        let mut b = Board::from_fen("4k3/8/8/8/8/8/PPPP4/4K3 w - - 0 1").unwrap();
+        let quiet: Vec<Move> = ordered_moves(&mut b).into_iter().filter(|&m| order_score(&b, m) == 0).collect();
+        let pick = quiet[quiet.len() - 1];
+        HISTORY.with(|h| h.borrow_mut()[pick.from as usize][pick.to as usize] = 300);
+        let boosted = ordered_moves_with_killers(&mut b, 7);
+        HISTORY.with(|h| h.borrow_mut()[pick.from as usize][pick.to as usize] = 0);
+        let first = boosted.iter().copied().find(|&m| order_score(&b, m) == 0);
+        assert_eq!(first, Some(pick));
     }
 }
 
