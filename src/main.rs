@@ -28,6 +28,8 @@ struct Game {
     pending: Option<(u8, u8)>,
     last: Option<(u8, u8)>,
 log: Vec<(String, Option<char>)>,
+    hist: Vec<Board>,
+    view: Option<usize>,
     clock: [f32; 2],
 
 }
@@ -44,6 +46,8 @@ impl Game {
             pending: None,
             last: None,
 log: Vec::new(),
+            hist: Vec::new(),
+            view: None,
             clock: [300.0, 300.0],
 
         }
@@ -55,11 +59,13 @@ log: Vec::new(),
                 self.board.unmake_move();
                 self.keys.pop();
 self.log.pop();
+                self.hist.pop();
             }
         }
         self.result = None;
         self.last = None;
         self.selected = None;
+        self.view = None;
         if plies == 1 {
             self.human = self.board.side;
         }
@@ -134,7 +140,7 @@ self.log.pop();
             self.refresh_result();
         }
     }
-fn note_move(&mut self, m: Move) { let note = square_name(m.from) + &square_name(m.to); let cap = self.board.piece_at(m.to).map(|p| p.kind.to_char()); self.last = Some((m.from, m.to)); self.board.make_move(m); self.log.push((note, cap)); rust_chess::sound::play(if cap.is_some() { rust_chess::sound::Sfx::Capture } else { rust_chess::sound::Sfx::Move }); if self.board.in_check() { rust_chess::sound::play(rust_chess::sound::Sfx::Check); } }    fn engine_turn(&mut self) {
+fn note_move(&mut self, m: Move) { let note = square_name(m.from) + &square_name(m.to); let cap = self.board.piece_at(m.to).map(|p| p.kind.to_char()); self.last = Some((m.from, m.to)); self.board.make_move(m); self.log.push((note, cap)); self.hist.push(self.board.clone()); self.view = None; rust_chess::sound::play(if cap.is_some() { rust_chess::sound::Sfx::Capture } else { rust_chess::sound::Sfx::Move }); if self.board.in_check() { rust_chess::sound::play(rust_chess::sound::Sfx::Check); } }    fn engine_turn(&mut self) {
         if self.result.is_none() && self.board.side != self.human {
             if let Some(m) = self.board.choose_move(self.level) {
               self.note_move(m);
@@ -173,6 +179,7 @@ fn draw_board(game: &Game) {
     }
     let light = Color::from_rgba(240, 217, 181, 255);
     let dark = Color::from_rgba(181, 136, 99, 255);
+    let board = if let Some(i) = game.view { &game.hist[i] } else { &game.board };
     for sq in 0..64u8 {
         let f = (sq % 8) as f32;
         let r = (sq / 8) as f32;
@@ -194,16 +201,16 @@ fn draw_board(game: &Game) {
             light
         };
         draw_rectangle(x, y, CELL, CELL, colour);
-        if game.selected == Some(sq) {
+        if game.view.is_none() && game.selected == Some(sq) {
             draw_rectangle(x, y, CELL, CELL, SELECT_TINT);
         }
-        if rust_chess::status::is_last_move_square(game.last, sq) {
+        if game.view.is_none() && rust_chess::status::is_last_move_square(game.last, sq) {
             draw_rectangle(x, y, CELL, CELL, Color::new(0.608, 0.78, 0.0, 0.41));
         }
         let label = if (sq % 8 + sq / 8) % 2 == 0 { Color::from_rgba(240, 217, 181, 255) } else { Color::from_rgba(181, 136, 99, 255) };
         if let Some(c) = rust_chess::status::rank_label(sq, game.human == Side::White) { draw_text(&c.to_string(), x + 4.0, y + 16.0, 20.0, label); }
         if let Some(c) = rust_chess::status::file_label(sq, game.human == Side::White) { draw_text(&c.to_string(), x + CELL - 14.0, y + CELL - 6.0, 20.0, label); }
-        if let Some(p) = game.board.piece_at(sq) {
+        if let Some(p) = board.piece_at(sq) {
             let white = p.color == Side::White;
             let letter = p.kind.to_char();
             crate::pieces::draw_piece(white, letter, x + 5.0, y + 5.0, CELL - 10.0);
@@ -700,6 +707,7 @@ async fn main() { rust_chess::sound::load().await;
 draw_panel(g);
                 draw_clock(g);
                 draw_material(g);
+        if g.view.is_none() {
 
                 rust_chess::hints::draw_hints(
             
@@ -710,6 +718,7 @@ draw_panel(g);
                     CELL,
                     g.human == Side::Black,
                 );
+    }
                 rust_chess::status::draw_status(g.board.side == g.human, g.result.is_some(), g.board.in_check());
                 if let Some(text) = &g.result {
                     draw_rectangle(100.0, 556.0, 600.0, 96.0, Color::from_rgba(38, 36, 33, 240));
@@ -720,7 +729,16 @@ draw_panel(g);
                 if is_mouse_button_pressed(MouseButton::Left) {
                     let (mx, my) = mouse_position();
                     if let Some(sq) = square_at(mx, my, g.human) {
-                        g.click(sq);
+                        if g.view.is_some() {
+                            g.view = None;
+                        } else {
+                            g.click(sq);
+                        }
+                    } else if mx >= ORIGIN_X + CELL * 8.0 + 16.0 {
+                        let fit = ((CELL * 8.0 - 150.0) / 24.0) as usize;
+                        if let Some(v) = rust_chess::status::view_row(my, ORIGIN_Y + 58.0, fit, g.log.len()) {
+                            g.view = Some(v);
+                        }
                     }
                 }
                 if is_key_pressed(KeyCode::N) {

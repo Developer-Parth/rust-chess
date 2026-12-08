@@ -31,3 +31,30 @@ pub fn material_diff(log: &[(String, Option<char>)]) -> i32 {
     }
     d
 }
+
+pub fn view_row(y: f32, top: f32, fit: usize, plies: usize) -> Option<usize> {
+    if plies == 0 || fit == 0 {
+        return None;
+    }
+    let rows = (plies + 1) / 2;
+    let skip = rows.saturating_sub(fit);
+    let i = ((y - top) / 24.0).floor() as i32;
+    if i < 0 || i as usize >= rows - skip {
+        return None;
+    }
+    Some((2 * (skip + i as usize) + 2).min(plies) - 1)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn view_row_maps_rows_to_plies() {
+        assert_eq!(view_row(70.0, 58.0, 10, 4), Some(1));
+        assert_eq!(view_row(94.0, 58.0, 10, 4), Some(3));
+        assert_eq!(view_row(94.0, 58.0, 10, 3), Some(2));
+        assert_eq!(view_row(10.0, 58.0, 10, 4), None);
+        assert_eq!(view_row(70.0, 58.0, 10, 0), None);
+    }
+}
