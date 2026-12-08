@@ -140,3 +140,6 @@ fn search_wins_hanging_rook() { let mut b = board("r3k3/8/8/8/8/8/8/R3K3 w - - 0
 
 #[test]
 fn black_search_wins_hanging_rook() { let mut b = board("r3k3/8/8/8/8/8/8/R3K3 b - - 0 1"); let r = b.search(2); assert_eq!(r.best.unwrap().to_uci(), "a8a1"); }
+
+#[test]
+fn terminal_root_scores_match_the_result() { let mut s = board("7k/5Q2/6K1/8/8/8/8/8 b - - 0 1"); assert_eq!(s.search(2).score, 0); let mut m = board("R5k1/5ppp/8/8/8/8/8/6K1 b - - 0 1"); assert_eq!(m.search(2).score, -MATE); }

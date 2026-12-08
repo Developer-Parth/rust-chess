@@ -119,7 +119,7 @@ let mut best = None;
         }
         SearchResult {
             best,
-            score: alpha,
+                        score: if best.is_none() { if self.in_check() { -MATE } else { 0 } } else { alpha },
             nodes,
         }
     }
