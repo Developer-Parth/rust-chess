@@ -51,9 +51,18 @@ fn alpha_beta(board: &mut Board, depth: u32, ply: i32, mut alpha: i32, beta: i32
     if moves.is_empty() {
         return if board.in_check() { -MATE + ply } else { 0 };
     }
-    for m in moves {
+    let in_check = board.in_check();
+    for (i, m) in moves.into_iter().enumerate() {
+        let quiet = order_score(board, m) == 0;
         board.make_move(m);
-        let score = -alpha_beta(board, depth - 1, ply + 1, -beta, -alpha, nodes);
+        let mut score = if i >= 4 && depth >= 3 && quiet && !in_check {
+            -alpha_beta(board, depth - 2, ply + 1, -alpha - 1, -alpha, nodes)
+        } else {
+            alpha + 1
+        };
+        if score > alpha {
+            score = -alpha_beta(board, depth - 1, ply + 1, -beta, -alpha, nodes);
+        }
         board.unmake_move();
         if score >= beta {
             if order_score(board, m) == 0 {
