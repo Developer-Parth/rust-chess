@@ -61,7 +61,10 @@ fn alpha_beta(board: &mut Board, depth: u32, ply: i32, mut alpha: i32, beta: i32
         } else {
             alpha + 1
         };
-        if score > alpha {
+                if score > alpha && i > 0 {
+            score = -alpha_beta(board, depth - 1, ply + 1, -alpha - 1, -alpha, nodes);
+        }
+        if score > alpha && (i == 0 || score < beta) {
             score = -alpha_beta(board, depth - 1, ply + 1, -beta, -alpha, nodes);
         }
         board.unmake_move();
@@ -154,6 +157,15 @@ mod tests {
         HISTORY.with(|h| h.borrow_mut()[pick.from as usize][pick.to as usize] = 0);
         let first = boosted.iter().copied().find(|&m| order_score(&b, m) == 0);
         assert_eq!(first, Some(pick));
+    }
+
+    #[test]
+    fn pvs_keeps_forced_mate() {
+        let mut b = Board::from_fen("6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1").unwrap();
+        let r = b.search(3);
+        let m = r.best.unwrap();
+        assert_eq!((m.from, m.to), (0, 56));
+        assert!(r.score > MATE - 10);
     }
 }
 
