@@ -72,7 +72,7 @@ self.log.pop();
     }
     fn resign(&mut self) {
         if self.result.is_none() {
-            let who = if self.human == Side::White {
+            let who = if self.board.side == Side::White {
                 "White"
             } else {
                 "Black"
