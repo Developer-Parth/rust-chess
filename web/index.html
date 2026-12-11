@@ -1,1 +1,65 @@
-<body style="margin:0"><canvas id="glcanvas" tabindex="1" style="width:100%;height:100vh"></canvas><script src="mq_js_bundle.js"></script><script>load("rust-chess.wasm")</script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Chess in Rust</title>
+<style>
+  html, body {
+    margin: 0; padding: 0; height: 100%; width: 100%;
+    background: #1b1b1f; overflow: hidden;
+    -webkit-user-select: none; user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  #stage { position: fixed; inset: 0; overflow: hidden; }
+  #glcanvas {
+    display: block; outline: none;
+    width: 800px; height: 640px;
+    transform-origin: 0 0;
+    touch-action: none;
+  }
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="glcanvas" tabindex="1"></canvas></div>
+<script src="mq_js_bundle.js"></script>
+<script>
+(function () {
+  var W = 800, H = 640;
+  var stage = document.getElementById('stage');
+  var canvas = document.getElementById('glcanvas');
+
+  function fit() {
+    var vw = stage.clientWidth || window.innerWidth;
+    var vh = stage.clientHeight || window.innerHeight;
+    var s = Math.min(vw / W, vh / H, 1);
+    var tx = (vw - W * s) / 2;
+    var ty = (vh - H * s) / 2;
+    canvas.style.transform = 'translate(' + tx + 'px, ' + ty + 'px) scale(' + s + ')';
+  }
+
+  window.addEventListener('resize', fit);
+  window.addEventListener('orientationchange', function () { setTimeout(fit, 80); });
+  if (window.visualViewport) { window.visualViewport.addEventListener('resize', fit); }
+
+  function synth(type, touch) {
+    canvas.dispatchEvent(new MouseEvent(type, {
+      bubbles: true, cancelable: true, view: window,
+      clientX: touch.clientX, clientY: touch.clientY,
+      screenX: touch.screenX, screenY: touch.screenY,
+      button: 0, buttons: type === 'mousedown' ? 1 : 0
+    }));
+  }
+  canvas.addEventListener('touchstart', function (e) {
+    for (var i = 0; i < e.changedTouches.length; i++) { synth('mousedown', e.changedTouches[i]); }
+  }, { passive: true });
+  canvas.addEventListener('touchend', function (e) {
+    for (var i = 0; i < e.changedTouches.length; i++) { synth('mouseup', e.changedTouches[i]); }
+  }, { passive: true });
+
+  fit();
+  load("rust-chess.wasm");
+})();
+</script>
+</body>
+</html>
