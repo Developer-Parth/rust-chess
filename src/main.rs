@@ -1,3 +1,4 @@
+
 mod pieces;
 use macroquad::prelude::*;
 use rust_chess::board::Board;
@@ -721,10 +722,10 @@ draw_panel(g);
     }
                 rust_chess::status::draw_status(g.board.side == g.human, g.result.is_some(), g.board.in_check());
                 if let Some(text) = &g.result {
-                    draw_rectangle(100.0, 556.0, 600.0, 96.0, Color::from_rgba(38, 36, 33, 240));
-                    draw_text(text, 120.0, 590.0, 34.0, WHITE);
-                    draw_text("Press Esc for menu", 120.0, 632.0, 24.0, Color::from_rgba(186, 186, 186, 255));
-                    draw_text("N for a new game", 420.0, 632.0, 24.0, Color::from_rgba(186, 186, 186, 255));
+                    draw_rectangle(100.0, 540.0, 600.0, 96.0, Color::from_rgba(38, 36, 33, 240));
+                    draw_text(text, 120.0, 578.0, 34.0, WHITE);
+                    draw_text("Press Esc for menu", 120.0, 620.0, 24.0, Color::from_rgba(186, 186, 186, 255));
+                    draw_text("N for a new game", 420.0, 620.0, 24.0, Color::from_rgba(186, 186, 186, 255));
                 }
                 if is_mouse_button_pressed(MouseButton::Left) {
                     let (mx, my) = mouse_position();
@@ -791,17 +792,46 @@ draw_panel(g);
         next_frame().await;
     }
 }
-fn draw_panel(g: &Game) { let px = ORIGIN_X + CELL * 8.0 + 16.0; let pw = screen_width() - px - 12.0; draw_rectangle(px, ORIGIN_Y, pw, CELL * 8.0, Color::from_rgba(38, 36, 33, 255)); draw_text("Moves", px + 12.0, ORIGIN_Y + 28.0, 28.0, Color::from_rgba(186, 186, 186, 255)); let rows = rust_chess::status::move_rows(&g.log); let fit = ((CELL * 8.0 - 150.0) / 24.0) as usize; for (i, row) in rows.iter().skip(rows.len().saturating_sub(fit)).enumerate() { draw_text(row, px + 12.0, ORIGIN_Y + 58.0 + 24.0 * i as f32, 22.0, Color::from_rgba(222, 222, 222, 255)); } let wy = ORIGIN_Y + CELL * 8.0 - 72.0; let mut wt = Vec::new(); let mut bt = Vec::new(); for (j, e) in g.log.iter().enumerate() { if let Some(k) = e.1 { if j % 2 == 0 { bt.push(k); } else { wt.push(k); } } } for (i, k) in rust_chess::status::captured_summary(&bt).chars().enumerate() { pieces::draw_piece(false, k, px + 12.0 + i as f32 * 26.0, wy, 24.0); } for (i, k) in rust_chess::status::captured_summary(&wt).chars().enumerate() { pieces::draw_piece(true, k, px + 12.0 + i as f32 * 26.0, wy + 34.0, 24.0); } }
+fn draw_panel(g: &Game) {
+    let px = ORIGIN_X + CELL * 8.0 + 16.0;
+    let pw = screen_width() - px - 12.0;
+    draw_rectangle(px, ORIGIN_Y, pw, CELL * 8.0, Color::from_rgba(38, 36, 33, 255));
+    draw_text("Moves", px + 12.0, ORIGIN_Y + 28.0, 28.0, Color::from_rgba(186, 186, 186, 255));
+    let rows = rust_chess::status::move_rows(&g.log);
+    let fit = ((CELL * 8.0 - 150.0) / 24.0) as usize;
+    let maxw = pw - 24.0;
+    for (i, row) in rows.iter().skip(rows.len().saturating_sub(fit)).enumerate() {
+        let mut t = row.clone();
+        while !t.is_empty() && measure_text(&t, None, 22, 1.0).width > maxw {
+            t.pop();
+        }
+        draw_text(&t, px + 12.0, ORIGIN_Y + 58.0 + 24.0 * i as f32, 22.0, Color::from_rgba(222, 222, 222, 255));
+    }
+    let wy = ORIGIN_Y + CELL * 8.0 - 72.0;
+    let mut wt = Vec::new();
+    let mut bt = Vec::new();
+    for (j, e) in g.log.iter().enumerate() {
+        if let Some(k) = e.1 {
+            if j % 2 == 0 { bt.push(k); } else { wt.push(k); }
+        }
+    }
+    for (i, k) in rust_chess::status::captured_summary(&bt).chars().enumerate() {
+        pieces::draw_piece(false, k, px + 12.0 + i as f32 * 26.0, wy, 24.0);
+    }
+    for (i, k) in rust_chess::status::captured_summary(&wt).chars().enumerate() {
+        pieces::draw_piece(true, k, px + 12.0 + i as f32 * 26.0, wy + 34.0, 24.0);
+    }
+}
+
 fn fmt_clock(secs: f32) -> String {
     let total = if secs < 0.0 { 0 } else { secs as u32 };
     format!("{}:{:02}", total / 60, total % 60)
 }
 
 fn draw_clock(g: &Game) {
-    let px = ORIGIN_X + CELL * 8.0 + 16.0;
     let (top, bot) = if g.human == Side::White { (1, 0) } else { (0, 1) };
-    draw_text(&fmt_clock(g.clock[top]), px + 8.0, ORIGIN_Y + 24.0, 28.0, WHITE);
-    draw_text(&fmt_clock(g.clock[bot]), px + 8.0, ORIGIN_Y + CELL * 8.0 - 8.0, 28.0, WHITE);
+    draw_text(&fmt_clock(g.clock[top]), 10.0, ORIGIN_Y + 30.0, 28.0, WHITE);
+    draw_text(&fmt_clock(g.clock[bot]), 10.0, ORIGIN_Y + CELL * 8.0, 28.0, WHITE);
 }
 
 fn draw_material(g: &Game) {
