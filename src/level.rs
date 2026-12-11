@@ -40,11 +40,10 @@ impl Level {
 }
 
 fn random_below(n: usize) -> usize {
-    let nanos = SystemTime::now()
-        .duration_since(UNIX_EPOCH)
-        .map(|d| d.subsec_nanos() as u64)
-        .unwrap_or(7);
-    let mixed = nanos.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+    let nanos = (macroquad::time::get_time() * 1e9) as u64;
+    let mixed = nanos
+        .wrapping_mul(6364136223846793005)
+        .wrapping_add(1442695040888963407);
     ((mixed >> 33) as usize) % n.max(1)
 }
 impl Board {
@@ -105,4 +104,10 @@ impl Board {
         let pool = level.pool().min(ranked.len());
         Some(ranked[random_below(pool)].0)
     }
-} #[test] fn expert_searches_deeper_than_every_other_level() { for l in [Level::Easy, Level::Medium, Level::Hard] { assert!(Level::Expert.depth() > l.depth()); } }
+}
+#[test]
+fn expert_searches_deeper_than_every_other_level() {
+    for l in [Level::Easy, Level::Medium, Level::Hard] {
+        assert!(Level::Expert.depth() > l.depth());
+    }
+}
