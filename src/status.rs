@@ -1,11 +1,12 @@
+
 use macroquad::prelude::*;
 
 pub fn draw_status(human_turn: bool, over: bool, in_check: bool) {
     if over {
         return;
     }let text = status_text(human_turn, in_check);
-    draw_text(text, 100.0, 636.0, 28.0, Color::from_rgba(186, 186, 186, 255));
-if let Some(h) = resign_hint(over) { draw_text(h, 420.0, 636.0, 24.0, Color::from_rgba(186, 186, 186, 255)); }
+    draw_text(text, 100.0, 628.0, 26.0, Color::from_rgba(186, 186, 186, 255));
+if let Some(h) = resign_hint(over) { draw_text(h, 420.0, 628.0, 22.0, Color::from_rgba(186, 186, 186, 255)); }
 }
 
 pub fn status_text(human_turn: bool, in_check: bool) -> &'static str { match (human_turn, in_check) { (true, true) => "Check! Your move", (true, false) => "Your move", (false, true) => "Check! Engine thinking", (false, false) => "Engine thinking" } }
