@@ -1,3 +1,5 @@
 /target
 
 .vscode/
+web/*.wasm
+web/*.zip
