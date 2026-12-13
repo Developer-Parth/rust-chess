@@ -31,6 +31,10 @@ The bit that makes it look like it is thinking is quiescence search. A plain fix
 
 I wanted a chess game I could actually sit down and play — a friend on the same laptop, or the bot — with its own menu and its own art, and not somebody else's sloppy UI glued on top.
 
+
+## AI usage
+
+AI was used for ideation and bug fixes.
 ## Challenges I faced
 
 The first Expert bot lost to me, and I do not even have a 500 rating. That was the honest moment: a fixed-depth search that stops in the middle of a trade is not strong, it is just slow. So Expert got a real search — move ordering, killer moves, a history heuristic, a transposition table, a quiescence pass and a time budget — and then a self-play check, which showed Hard and Expert playing about the same. Fixed, and fixed again.
