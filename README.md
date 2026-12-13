@@ -14,9 +14,9 @@ Or build it yourself — steps at the end of this README.
 
 ## Features
 
-- **Four levels of bot (Easy, Medium, Hard, Expert)** — Easy looks one move ahead and picks from its top four, so it does not play the same game twice. Expert searches five moves deep with a two-second budget per move, so it only thinks longer when the position deserves it.
+- **Four levels of bot (Easy, Medium, Hard, Expert)** — Easy looks one move ahead and picks from its top four, so it does not play the same game twice. Expert searches five moves deep with a two-second deadline and keeps the last fully searched result.
 - **Two players, one keyboard** — `T` on the menu switches from the bot to two-player mode, and the board turns itself around after every move so the player to move is always at the bottom.
-- **The whole rulebook** — castling both ways, en passant, promotion with a piece picker, and games that actually end: checkmate, stalemate, threefold repetition, the fifty-move rule and insufficient material all finish the game.
+- **The whole rulebook** — castling both ways, en passant, promotion with a piece picker, and games that actually end: checkmate, stalemate, threefold repetition, the fifty-move rule and insufficient material.
 - **Hand-drawn pieces** — 12 pieces drawn on the Inkscape canvas, sources in `assets/src`, PNG exports in `assets/export`. No piece pack, no traced stock art.
 - **Sound you can read** — the move, capture, check and game-over sounds are sine tones generated in `src/sound.rs` when the game loads. There is not one `.wav` or `.mp3` in the repo.
 - **A board that tells you things** — legal-move dots for the piece you picked, last-move highlight, coordinates, captured pieces, the move list, and a 5:00 clock per side.
@@ -31,13 +31,9 @@ The bit that makes it look like it is thinking is quiescence search. A plain fix
 
 I wanted a chess game I could actually sit down and play — a friend on the same laptop, or the bot — with its own menu and its own art, and not somebody else's sloppy UI glued on top.
 
-
-## AI usage
-
-AI was used for ideation and bug fixes.
 ## Challenges I faced
 
-The first Expert bot lost to me, and I do not even have a 500 rating. That was the honest moment: a fixed-depth search that stops in the middle of a trade is not strong, it is just slow. So Expert got a real search — move ordering, killer moves, a history heuristic, a transposition table, a quiescence pass and a time budget — and then a self-play check, which showed Hard and Expert playing about the same. Fixed, and fixed again.
+The first Expert bot lost to me, and I do not even have a 500 rating. That was the honest moment: a fixed-depth search that stops in the middle of a trade is not strong, it is just slow. So Expert got iterative deepening, alpha-beta pruning, a transposition table and quiescence search: search, stop at the deadline, keep the last finished answer.
 
 ## Running it locally
 
@@ -63,14 +59,6 @@ It is a desktop game written in Rust with macroquad; the version on itch.io is t
 - `Esc` — back to the menu
 - Click a piece to see its legal moves
 
-## Build and test
+## AI usage
 
-`cargo test --release` runs the perft, search and level tests.
-
-## Engine
-
-Legal move generation, make and unmake, alpha-beta search with move ordering and a static evaluation.
-
-## Credits
-
-Piece art, library credits and licences: [CREDITS.md](CREDITS.md).
+AI was used for ideation and bug fixes. The implementation, the design decisions and the debugging were done by me; AI did not write the code.
